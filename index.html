@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سُلَّم | go2top · إلى القمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* اللوحة الرسمية الثمانية | بلا أزرق */
+  --lav:#78658D; --lav-d:#4E4173; --sage:#7D8167; --camel:#C7A16B;
+  --terra:#B16D4C; --gold:#C8991A; --cream:#F3EEE6; --char:#302D2A;
+  /* درجات مساندة */
+  --paper:#FBF8F2; --lav-l:#A796BE; --lav-tint:#EDE7F1; --sage-tint:#E9ECDF;
+  --terra-tint:#F1E1D8; --gold-tint:#F4E9D6; --muted:#726B62; --line:#DED5C6;
+  --sage-d:#61654E; --gold-d:#8a6a1a;
+  --serif:'Sakkal Majalla','Cairo','Tajawal',serif;
+  --sans:'Sakkal Majalla','Tajawal','Cairo',sans-serif;
+  --en:'Newsreader',Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream); color:var(--char); font-family:var(--sans); font-size:17px; line-height:1.85; -webkit-text-size-adjust:100%}
+.en{font-family:var(--en); direction:ltr; unicode-bidi:isolate}
+.mono{font-family:var(--mono); font-size:.8em}
+button,input,select,textarea{font-family:inherit; font-size:inherit; color:inherit}
+:focus-visible{outline:2px solid var(--lav); outline-offset:2px; border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== غلاف ===== */
+.shell{display:flex; min-height:100vh}
+.rail{width:262px; flex:0 0 262px; background:var(--lav-d); color:#F6F2EA; position:sticky; top:0; height:100vh; overflow-y:auto; padding:20px 15px 34px}
+main{flex:1; min-width:0; padding-bottom:70px}
+.logo{display:flex; align-items:center; gap:10px}
+.logo svg{width:44px; height:34px; flex:0 0 44px}
+.logo b{font-family:var(--serif); font-size:25px; font-weight:900; letter-spacing:-.3px; line-height:1.2}
+.logo span{display:block; font-family:var(--mono); font-size:10px; letter-spacing:.12em; color:var(--camel); text-transform:uppercase}
+.railnote{color:#DCD3E4; font-size:13px; border-bottom:1px solid rgba(243,238,230,.22); padding:10px 0 13px; margin-bottom:14px}
+.railh{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; color:var(--camel); margin:16px 4px 6px; text-transform:uppercase}
+
+.ladder{list-style:none; margin:0 0 6px; padding:0; position:relative}
+.ladder:before{content:""; position:absolute; inset-inline-start:15px; top:16px; bottom:16px; width:2px; background:linear-gradient(180deg,var(--gold),rgba(243,238,230,.2))}
+.rung{display:flex; gap:11px; align-items:flex-start; padding:6px 0; cursor:pointer; background:none; border:0; width:100%; text-align:start; color:inherit}
+.ring{width:32px; height:32px; flex:0 0 32px; border-radius:50%; border:2px solid rgba(243,238,230,.35); background:var(--lav-d); display:grid; place-items:center; font-family:var(--mono); font-size:12px; z-index:1}
+.rung.done .ring{border-color:var(--gold); color:var(--gold); background:rgba(200,153,26,.14)}
+.rung.now .ring{border-color:var(--camel); color:var(--camel); box-shadow:0 0 0 4px rgba(199,161,107,.18)}
+.rung.lock{opacity:.55}
+.rung b{display:block; font-size:15px; font-weight:700; line-height:1.5}
+.rung small{color:#CFC5DA; font-size:11px; font-family:var(--mono)}
+.navlist{list-style:none; margin:0; padding:0}
+.navlist button{display:flex; justify-content:space-between; gap:8px; width:100%; background:none; border:0; padding:8px 10px; border-radius:10px; color:#F2EDE5; cursor:pointer; font-size:15px; text-align:start}
+.navlist button:hover{background:rgba(243,238,230,.1)}
+.navlist button.on{background:var(--cream); color:var(--lav-d); font-weight:700; box-shadow:inset 3px 0 0 var(--gold)}
+.navlist .n{font-family:var(--mono); font-size:10.5px; opacity:.7}
+
+/* ===== شريط أعلى ===== */
+.bar{position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:13px; flex-wrap:wrap; padding:10px 24px; background:rgba(243,238,230,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.lvl{font-family:var(--mono); font-size:11.5px; color:var(--lav-d); background:var(--lav-tint); border:1px solid var(--lav-l); padding:3px 9px; border-radius:99px}
+.pbar{flex:1; min-width:110px; height:7px; border-radius:99px; background:#E6DECF; overflow:hidden}
+.pbar i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--sage),var(--gold))}
+.dial{display:flex; align-items:center; gap:7px; font-size:13px; color:var(--muted)}
+.dial input{width:92px; accent-color:var(--lav)}
+.iconbtn{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:5px 11px; cursor:pointer; font-size:13.5px}
+.iconbtn:hover{border-color:var(--lav)}
+.menutgl{display:none}
+
+/* ===== صفحات ===== */
+.page{display:none; padding:22px 24px 0; max-width:1000px}
+.page.active{display:block}
+h1{font-family:var(--serif); font-size:33px; font-weight:900; margin:4px 0 8px; line-height:1.35; color:var(--lav-d)}
+h2{font-family:var(--serif); font-size:23px; margin:26px 0 8px; color:var(--lav-d)}
+h3{font-size:18px; margin:16px 0 6px; font-weight:700}
+.lead{color:var(--muted); max-width:64ch}
+.eyebrow{font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--sage-d)}
+.hr{height:1px; background:var(--line); border:0; margin:18px 0}
+
+.hero{position:relative; background:radial-gradient(120% 100% at 85% 0%, #EFE9F0, #F3EEE6 62%); border:1px solid var(--line); border-radius:18px; padding:26px 26px 74px; overflow:hidden; margin-bottom:16px}
+.hero .waves{position:absolute; inset-inline:0; bottom:-2px; height:96px; width:100%}
+.hero h1{margin-top:6px}
+.tagline{font-family:var(--mono); font-size:11px; letter-spacing:.12em; color:var(--camel); text-transform:uppercase}
+
+.card{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:17px 19px; margin:13px 0}
+.card.lav{background:var(--lav-tint); border-color:var(--lav-l)}
+.card.sage{background:var(--sage-tint); border-color:#C9CFB4}
+.card.gold{background:var(--gold-tint); border-color:#E2CB9A}
+.card.terra{background:var(--terra-tint); border-color:#E0C0AE}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(236px,1fr)); gap:13px; margin:14px 0}
+.mod{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:15px; cursor:pointer; text-align:start; transition:transform .16s,border-color .16s,box-shadow .16s}
+.mod:hover{transform:translateY(-3px); border-color:var(--lav); box-shadow:0 6px 18px rgba(78,65,115,.09)}
+.mod .k{font-family:var(--mono); font-size:10.5px; color:var(--lav); background:var(--lav-tint); border-radius:99px; padding:2px 8px}
+.mod b{display:block; font-family:var(--serif); font-size:18px; margin:8px 0 4px; color:var(--lav-d)}
+.mod p{margin:0; color:var(--muted); font-size:13.5px; line-height:1.65}
+.btn{background:var(--lav-d); color:#F7F3EC; border:0; border-radius:11px; padding:9px 17px; font-weight:700; cursor:pointer}
+.btn:hover{background:var(--lav)}
+.btn.gold{background:var(--gold); color:#2B2620}
+.btn.ghost{background:transparent; color:var(--lav-d); border:1px solid var(--lav-l)}
+.btn.ghost:hover{background:var(--lav-tint)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.row{display:flex; gap:9px; flex-wrap:wrap; align-items:center; margin-top:12px}
+.tag{font-family:var(--mono); font-size:10.5px; border:1px solid var(--line); border-radius:99px; padding:2px 9px; color:var(--muted); background:#fff}
+.tag.gold{color:var(--gold-d); border-color:#E2CB9A; background:var(--gold-tint)}
+.tag.terra{color:var(--terra); border-color:#E0C0AE; background:var(--terra-tint)}
+.tag.sage{color:var(--sage-d); border-color:#C9CFB4; background:var(--sage-tint)}
+.ok-check{color:var(--sage-d); font-weight:700}
+
+.tabs{display:flex; gap:7px; flex-wrap:wrap; margin:14px 0 4px; border-bottom:1px solid var(--line); padding-bottom:10px}
+.tab{background:transparent; border:1px solid var(--line); border-radius:99px; padding:6px 14px; cursor:pointer; font-size:14px}
+.tab.on{background:var(--lav-d); color:#F7F3EC; border-color:var(--lav-d)}
+
+.line{border-inline-start:3px solid var(--camel); padding:2px 12px; margin:11px 0}
+.line .s{font-family:var(--en); font-size:20px; direction:ltr; line-height:1.5}
+.line .g{color:var(--muted); font-size:14.5px}
+.say{background:var(--lav-tint); border:1px solid var(--lav-l); border-radius:11px; padding:10px 14px; font-size:15px}
+.say b{color:var(--lav-d)}
+.entry{background:#fff; border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:var(--r); padding:15px 18px; margin:11px 0}
+.entry .w{font-family:var(--en); font-size:30px; line-height:1.2; direction:ltr; color:var(--lav-d)}
+.entry .ipa{font-family:var(--mono); color:var(--muted); font-size:13px; direction:ltr}
+.entry .m{font-weight:700; margin-top:5px}
+.entry .ex{font-family:var(--en); font-size:18px; direction:ltr; margin-top:7px; color:var(--sage-d)}
+.entry .hook{font-size:14px; color:var(--muted); border-top:1px dashed var(--line); margin-top:9px; padding-top:8px}
+.speak{background:var(--sage); color:#F7F3EC; border:0; border-radius:9px; padding:4px 11px; font-size:12.5px; cursor:pointer; margin-top:5px}
+.speak:hover{background:var(--sage-d)}
+
+/* أسئلة */
+.q{margin:15px 0}
+.q .qt{font-weight:700; margin-bottom:8px}
+.opt{display:block; width:100%; text-align:start; background:#fff; border:1px solid var(--line); border-radius:11px; padding:10px 13px; margin:6px 0; cursor:pointer}
+.opt:hover{border-color:var(--lav)}
+.opt.ok{border-color:var(--sage); background:var(--sage-tint)}
+.opt.no{border-color:var(--terra); background:var(--terra-tint)}
+.txt{width:100%; background:#fff; border:1px solid var(--line); border-radius:11px; padding:10px 13px}
+.fb{margin-top:8px; font-size:14.5px; border-radius:11px; padding:9px 13px; display:none}
+.fb.show{display:block}
+.fb.good{background:var(--sage-tint); border:1px solid #C9CFB4}
+.fb.bad{background:var(--terra-tint); border:1px solid #E0C0AE}
+.gate{border:1px dashed var(--gold); background:var(--gold-tint); border-radius:var(--r); padding:14px 17px; margin-top:16px}
+.gate b{color:var(--gold-d)}
+
+/* محادثة */
+.msg{max-width:84%; padding:10px 14px; border-radius:16px; margin:8px 0; line-height:1.6}
+.msg.them{background:#fff; border:1px solid var(--line); border-start-start-radius:5px}
+.msg.me{background:var(--lav-tint); border:1px solid var(--lav-l); margin-inline-start:auto; border-start-end-radius:5px}
+.msg .en{font-size:18px; display:block}
+.msg .tr{font-size:13.5px; color:var(--muted); margin-top:3px}
+.coach{border-inline-start:3px solid var(--terra); background:var(--terra-tint); padding:9px 13px; border-radius:10px; margin:8px 0; font-size:14.5px}
+.coach b{color:var(--terra)}
+.coach.good{border-color:var(--sage); background:var(--sage-tint)}
+.coach.good b{color:var(--sage-d)}
+
+table{width:100%; border-collapse:collapse; margin-top:11px; font-size:15px; background:#fff}
+th,td{border:1px solid var(--line); padding:8px 10px; text-align:start; vertical-align:top}
+th{background:var(--sage-tint); font-size:13.5px}
+.wk{color:var(--gold-d); font-family:var(--mono); font-size:12.5px}
+.metric{display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:11px}
+.metric div{background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px; text-align:center}
+.metric b{display:block; font-size:23px; font-family:var(--mono); color:var(--lav-d)}
+.metric small{color:var(--muted)}
+.passage{background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:15px 18px; font-family:var(--en); font-size:17.5px; direction:ltr; text-align:left; line-height:1.8}
+.timer{font-family:var(--mono); font-size:23px; color:var(--lav-d)}
+.timer.warn{color:var(--terra)}
+.ar-gloss.hidden{display:none!important}
+.dim{opacity:.42}
+.rec{display:flex; gap:8px; flex-wrap:wrap; align-items:center; background:var(--sage-tint); border:1px solid #C9CFB4; border-radius:12px; padding:10px 12px; margin-top:10px}
+.rec audio{height:34px}
+.dot{width:10px; height:10px; border-radius:50%; background:var(--terra); display:inline-block}
+.chip{display:inline-block; background:#fff; border:1px solid var(--line); border-radius:9px; padding:4px 9px; margin:3px; font-family:var(--en); direction:ltr; font-size:15px; cursor:pointer}
+.chip:hover{border-color:var(--lav); background:var(--lav-tint)}
+.diffok{color:var(--sage-d); font-weight:700}
+.diffno{color:var(--terra); text-decoration:line-through}
+
+/* مودال وتنبيه */
+.mask{position:fixed; inset:0; background:rgba(48,45,42,.5); display:none; z-index:60; align-items:center; justify-content:center; padding:20px}
+.mask.on{display:flex}
+.modal{background:var(--paper); border:1px solid var(--line); border-top:4px solid var(--gold); border-radius:16px; max-width:430px; width:100%; padding:20px}
+.modal h3{margin:0 0 8px}
+.toast{position:fixed; inset-inline:0; bottom:22px; display:flex; justify-content:center; z-index:70; pointer-events:none}
+.toast span{background:var(--lav-d); color:#F7F3EC; border-radius:12px; padding:9px 16px; font-size:14.5px; opacity:0; transition:opacity .25s}
+.toast.on span{opacity:1}
+
+@media (max-width:880px){
+  .rail{position:fixed; inset-block:0; inset-inline-end:0; z-index:50; transform:translateX(-102%); transition:transform .24s}
+  .rail.open{transform:translateX(0)}
+  .menutgl{display:inline-block}
+  .page{padding:18px 15px 0}
+  h1{font-size:26px}
+  .msg{max-width:93%}
+  .hero{padding:20px 18px 62px}
+}
+@media print{
+  body{background:#fff}
+  .rail,.bar,.toast,.mask,.tabs,.btn,.speak,.iconbtn{display:none!important}
+  .page{display:none!important; max-width:none}
+  .page.active{display:block!important; padding:0}
+  .card,table,.metric div{break-inside:avoid; page-break-inside:avoid; background:#fff}
+  a[href]:after{content:""}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail" id="rail">
+    <div class="logo">
+      <svg viewBox="0 0 46 36" fill="none" aria-hidden="true">
+        <path d="M2 32L16 12l9 20H2z" fill="#78658D" opacity=".85"/>
+        <path d="M25 32L33 16l11 16H25z" fill="#B16D4C" opacity=".6"/>
+        <path d="M2 32L14 8l7 12 5-9 8 14 8-5" stroke="#EDE7F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div><b>سُلَّم</b><span>go2top · The English Ladder</span></div>
+    </div>
+    <div class="railnote">درجة واحدة في كل مرة. لا تُفتح الدرجة التالية قبل إتقان الحالية.</div>
+    <div class="railh">درجات المسار</div>
+    <ul class="ladder" id="ladder"></ul>
+    <div class="railh">التدريب</div>
+    <ul class="navlist" id="nav1"></ul>
+    <div class="railh">المسار المهني</div>
+    <ul class="navlist" id="nav2"></ul>
+    <div class="railh">القياس</div>
+    <ul class="navlist" id="nav3"></ul>
+  </aside>
+
+  <main>
+    <div class="bar">
+      <button class="iconbtn menutgl" data-act="rail" aria-label="القائمة">☰</button>
+      <span class="lvl" id="barLvl">A1</span>
+      <div class="pbar" role="progressbar"><i id="barFill"></i></div>
+      <div class="dial">
+        <label for="dial">الانغماس</label>
+        <input id="dial" type="range" min="0" max="3" step="1" value="0" aria-label="مقياس الانغماس">
+        <span class="mono" id="dialLbl">عربي كامل</span>
+      </div>
+      <button class="iconbtn" data-act="go" data-p="progress">تقدّمي</button>
+    </div>
+
+    <section class="page active" id="p-home"></section>
+    <section class="page" id="p-lesson"></section>
+    <section class="page" id="p-plan"></section>
+    <section class="page" id="p-vocab"></section>
+    <section class="page" id="p-grammar"></section>
+    <section class="page" id="p-native"></section>
+    <section class="page" id="p-listen"></section>
+    <section class="page" id="p-pron"></section>
+    <section class="page" id="p-write"></section>
+    <section class="page" id="p-talk"></section>
+    <section class="page" id="p-career"></section>
+    <section class="page" id="p-immerse"></section>
+    <section class="page" id="p-field"></section>
+    <section class="page" id="p-review"></section>
+    <section class="page" id="p-progress"></section>
+  </main>
+</div>
+
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"><span id="toastT"></span></div>
+<script>
+/* ===== سُلَّم | بيانات المنهج ===== */
+const LEVELS=[
+ {id:1,code:"A1",t:"الأساس",d:"الجُمَل الأولى والحضور اللغوي"},
+ {id:2,code:"A2",t:"البناء",d:"الزمن الماضي والمستقبل والمقارنة"},
+ {id:3,code:"B1",t:"التمكين",d:"الربط والمودالات والأفعال المركبة"},
+ {id:4,code:"B2",t:"التوسّع",d:"المبني للمجهول والشروط والوصل"},
+ {id:5,code:"C1",t:"الإتقان",d:"السجل الأكاديمي والتحفّظ العلمي"},
+ {id:6,code:"C1+",t:"الميدان",d:"قراءة الدراسات والمقابلات وعرض المشروع"}
+];
+
+const LESSONS=[
+/* ===== L1 ===== */
+{id:"L1-1",lvl:1,t:"من أنا: فعل be",goal:"تكوين أول ست جُمَل صحيحة عن نفسك.",
+ lines:[
+  {s:"I am Haneen. I am a founder.",g:"أنا هنين. أنا مؤسِّسة."},
+  {s:"She is an engineer. He is a student.",g:"هي مهندسة. هو طالب."},
+  {s:"We are in Riyadh. They are at work.",g:"نحن في الرياض. هم في العمل."},
+  {s:"I am not tired. It is not easy.",g:"لستُ متعبة. الأمر ليس سهلاً."},
+  {s:"Are you ready? Yes, I am.",g:"هل أنت مستعدة؟ نعم."}
+ ],
+ say:"الاختصارات هي النطق الطبيعي: I am تُقال I'm، she is تُقال she's، they are تُقال they're. الصوت يميل للدمج لا للتقطيع.",
+ checks:[
+  {type:"mcq",q:"أكملي: My name ___ Haneen.",opts:["am","is","are","be"],a:1,why:"الفاعل مفرد غائب (name) فيأخذ is. الضمير I وحده يأخذ am."},
+  {type:"fill",q:"اكتبي بالإنجليزية: نحن لسنا في المكتب.",a:["we are not in the office","we aren't in the office","we're not in the office"],why:"النفي يُبنى بإضافة not بعد فعل be مباشرة."},
+  {type:"order",q:"رتّبي الجملة:",words:["Are","you","a","student","?"],a:"Are you a student ?",why:"السؤال بفعل be يبدأ بالفعل قبل الفاعل."}
+ ]},
+{id:"L1-2",lvl:1,t:"الأسماء والتعريف: a / an / the",goal:"التمييز بين النكرة والمعرفة والجمع.",
+ lines:[
+  {s:"I have a laptop and an idea.",g:"لديّ حاسب وفكرة."},
+  {s:"The laptop is new. The idea is big.",g:"الحاسب جديد. الفكرة كبيرة."},
+  {s:"I need two files and three reports.",g:"أحتاج ملفين وثلاثة تقارير."},
+  {s:"Ideas need work. Work needs time.",g:"الأفكار تحتاج عملاً. العمل يحتاج وقتاً."}
+ ],
+ say:"an تأتي قبل الصوت المتحرك لا قبل الحرف: an hour لأن الـ h صامتة، a university لأن نطقها يبدأ بـ yu.",
+ checks:[
+  {type:"mcq",q:"اختاري الصحيح: She works at ___ university.",opts:["a","an","the","بلا أداة"],a:0,why:"نطق university يبدأ بصوت yu وهو صوت ساكن سمعياً فتأتي a."},
+  {type:"mcq",q:"أيّ جملة صحيحة؟",opts:["I need informations.","I need an information.","I need information.","I need the informations."],a:2,why:"information اسم غير معدود فلا يُجمع ولا يأخذ a."},
+  {type:"fill",q:"اكتبي: الملف على الطاولة.",a:["the file is on the table"],why:"شيء محدد معروف للطرفين يأخذ the."}
+ ]},
+{id:"L1-3",lvl:1,t:"الحاضر البسيط: روتيني",goal:"وصف يومك بستّ جُمَل متصلة.",
+ lines:[
+  {s:"I wake up at five and pray.",g:"أستيقظ الخامسة وأصلّي."},
+  {s:"She starts work at eight.",g:"تبدأ العمل الثامنة."},
+  {s:"He checks his email every morning.",g:"يتحقق من بريده كل صباح."},
+  {s:"We usually finish at four.",g:"ننتهي عادةً الرابعة."},
+  {s:"They never work on Fridays.",g:"لا يعملون أبداً يوم الجمعة."}
+ ],
+ say:"الـ s في النهاية لها ثلاثة أصوات: works تُنطق s، needs تُنطق z، watches تُنطق iz. القاعدة صوتية لا كتابية.",
+ checks:[
+  {type:"mcq",q:"أكملي: He ___ to the office by car.",opts:["go","goes","going","is go"],a:1,why:"الفاعل مفرد غائب في الحاضر البسيط يأخذ es مع go."},
+  {type:"fill",q:"اكتبي: لا أعمل في المساء.",a:["i do not work in the evening","i don't work in the evening"],why:"النفي في الحاضر البسيط يحتاج do/does مع not والفعل مجرد."},
+  {type:"mcq",q:"موضع usually الصحيح:",opts:["I finish usually at four.","Usually I at four finish.","I usually finish at four.","I finish at four usually not."],a:2,why:"ظروف التكرار تقع قبل الفعل الرئيس وبعد فعل be."}
+ ]},
+{id:"L1-4",lvl:1,t:"السؤال والنفي: do / does",goal:"صناعة خمسة أسئلة تفتح حواراً.",
+ lines:[
+  {s:"Do you speak English at work?",g:"هل تتحدثين الإنجليزية في العمل؟"},
+  {s:"Does she know the system?",g:"هل تعرف النظام؟"},
+  {s:"What do you do?",g:"ما عملك؟"},
+  {s:"Where does he live?",g:"أين يسكن؟"},
+  {s:"Why do you need this file?",g:"لماذا تحتاجين هذا الملف؟"}
+ ],
+ say:"في السؤال الحقيقي يصعد الصوت في النهاية. أسئلة الاستفهام بـ wh ينزل صوتها في النهاية.",
+ checks:[
+  {type:"mcq",q:"أكملي: ___ she work here?",opts:["Do","Does","Is","Has"],a:1,why:"الفاعل she مع فعل عادي في الحاضر يأخذ Does والفعل يبقى مجرداً."},
+  {type:"order",q:"رتّبي:",words:["What","time","do","you","start","?"],a:"What time do you start ?",why:"أداة الاستفهام أولاً ثم المساعد ثم الفاعل ثم الفعل."},
+  {type:"fill",q:"اكتبي سؤالاً عن مكان سكن أحدهم:",a:["where do you live","where do you live?"],why:"سؤال الحاضر البسيط للمخاطب يأخذ do."}
+ ]},
+/* ===== L2 ===== */
+{id:"L2-1",lvl:2,t:"الماضي البسيط: ما حدث",goal:"سرد حدث انتهى بثلاث جُمَل مترابطة.",
+ lines:[
+  {s:"I joined the ministry in 2016.",g:"انضممتُ للوزارة عام 2016."},
+  {s:"We built the app in three weeks.",g:"بنينا التطبيق في ثلاثة أسابيع."},
+  {s:"The team won first place.",g:"فاز الفريق بالمركز الأول."},
+  {s:"I did not expect that result.",g:"لم أتوقع ذلك الناتج."},
+  {s:"Did you present the idea yourself?",g:"هل عرضتِ الفكرة بنفسك؟"}
+ ],
+ say:"نهاية ed لها ثلاثة أصوات: worked تُنطق t، joined تُنطق d، needed تُنطق id. الصوت الأخير في الفعل هو من يحكم.",
+ checks:[
+  {type:"mcq",q:"أكملي: She ___ the report yesterday.",opts:["write","writes","wrote","written"],a:2,why:"الماضي البسيط من write هو wrote. أما written فتحتاج فعلاً مساعداً."},
+  {type:"fill",q:"اكتبي: لم نستخدم النظام القديم.",a:["we did not use the old system","we didn't use the old system"],why:"النفي في الماضي يأتي بـ did not والفعل يعود إلى صورته المجردة."},
+  {type:"mcq",q:"أيّ جملة صحيحة؟",opts:["Did you finished it?","Did you finish it?","Do you finished it?","You did finished it?"],a:1,why:"بعد did يأتي الفعل مجرداً لأن الزمن حُمِل على المساعد."}
+ ]},
+{id:"L2-2",lvl:2,t:"المستقبل: will و going to",goal:"التمييز بين القرار اللحظي والخطة المسبقة.",
+ lines:[
+  {s:"I am going to launch the company this year.",g:"سأطلق الشركة هذا العام، وهي خطة قائمة."},
+  {s:"I will send you the file now.",g:"سأرسل لك الملف الآن، قرار في اللحظة."},
+  {s:"The meeting starts at ten tomorrow.",g:"الاجتماع يبدأ العاشرة غداً، موعد مثبّت."},
+  {s:"She will probably accept the offer.",g:"ستقبل العرض على الأرجح."}
+ ],
+ say:"going to تُنطق في الحديث السريع gonna. تُسمع كثيراً وتُكتب فقط في السياق غير الرسمي.",
+ checks:[
+  {type:"mcq",q:"خطة مرتبة سابقاً تُعبَّر بـ:",opts:["will","going to","present simple","would"],a:1,why:"going to تدل على نية مسبقة قائمة قبل لحظة الكلام."},
+  {type:"fill",q:"اكتبي: سأرد عليك غداً.",a:["i will reply to you tomorrow","i'll reply to you tomorrow","i will answer you tomorrow"],why:"وعد أو قرار لحظي يأخذ will."},
+  {type:"mcq",q:"أيّها الأدق لموعد رحلة مثبَّت؟",opts:["The flight will leave at six.","The flight leaves at six.","The flight is leave at six.","The flight would leave at six."],a:1,why:"الجداول الرسمية تأخذ الحاضر البسيط."}
+ ]},
+{id:"L2-3",lvl:2,t:"المقارنة والتفضيل",goal:"مقارنة خيارين وتفضيل واحد بلغة دقيقة.",
+ lines:[
+  {s:"This option is faster than the old one.",g:"هذا الخيار أسرع من القديم."},
+  {s:"Power Apps is more flexible than a fixed form.",g:"باور آبس أكثر مرونة من نموذج ثابت."},
+  {s:"It is the most useful tool in the team.",g:"هي الأداة الأنفع في الفريق."},
+  {s:"The results are as good as we expected.",g:"النتائج بجودة ما توقعناه."}
+ ],
+ say:"than تُنطق مختزلة than بصوت خفيف قريب من thn في الحديث الطبيعي.",
+ checks:[
+  {type:"mcq",q:"أكملي: This report is ___ than the last one.",opts:["more clear","clearer","clearest","the clearer"],a:1,why:"الصفة القصيرة تأخذ er ولا تأخذ more."},
+  {type:"fill",q:"اكتبي: هذا أصعب اختبار واجهته.",a:["this is the hardest test i have taken","this is the most difficult test i have taken"],why:"التفضيل يحتاج the قبل الصفة."},
+  {type:"mcq",q:"للتساوي نستخدم:",opts:["as ... as","so ... as","more ... as","than ... as"],a:0,why:"صيغة التساوي هي as + صفة + as."}
+ ]},
+{id:"L2-4",lvl:2,t:"الكميات: much / many / a few",goal:"ضبط الكمية مع المعدود وغير المعدود.",
+ lines:[
+  {s:"I have a lot of experience in HR.",g:"لديّ خبرة كثيرة في الموارد البشرية."},
+  {s:"There are many applications in the portfolio.",g:"يوجد تطبيقات كثيرة في ملف الأعمال."},
+  {s:"We do not have much time before the test.",g:"ليس لدينا وقت كثير قبل الاختبار."},
+  {s:"A few clients asked for the same feature.",g:"عدد قليل من العملاء طلبوا الخصيصة نفسها."}
+ ],
+ say:"much وmany تكثران في النفي والسؤال، وa lot of هي الأشيع في الإثبات المحكي.",
+ checks:[
+  {type:"mcq",q:"أكملي: How ___ data do you need?",opts:["many","much","few","a lot"],a:1,why:"data تُعامل غير معدودة في الاستخدام الشائع فتأخذ much."},
+  {type:"mcq",q:"القليل بمعنى إيجابي:",opts:["few","a few","little","much"],a:1,why:"a few تعني عدداً قليلاً كافياً، وfew وحدها تحمل معنى النقص."},
+  {type:"fill",q:"اكتبي: لا يوجد وقت كافٍ.",a:["there is not enough time","there isn't enough time"],why:"enough تقع قبل الاسم وبعد الصفة."}
+ ]},
+/* ===== L3 ===== */
+{id:"L3-1",lvl:3,t:"المضارع التام: الخبرة والأثر",goal:"التحدث عن خبرتك بصيغة تُقنع لجنة مقابلة.",
+ lines:[
+  {s:"I have worked in government HR for ten years.",g:"عملتُ في الموارد البشرية الحكومية عشر سنوات، والعمل مستمر أثره."},
+  {s:"I have built more than twenty internal systems.",g:"بنيتُ أكثر من عشرين نظاماً داخلياً."},
+  {s:"She has just sent the file.",g:"أرسلت الملف قبل قليل."},
+  {s:"We have not launched the platform yet.",g:"لم نطلق المنصة بعد."},
+  {s:"Have you ever presented in English?",g:"هل عرضتِ يوماً بالإنجليزية؟"}
+ ],
+ say:"have تُختزل إلى ve وhas إلى s: I've worked، she's sent. أهل اللغة يسمعون الاختزال ويفهمون الزمن منه.",
+ checks:[
+  {type:"mcq",q:"أكملي: I ___ this system since 2019.",opts:["use","used","have used","am using"],a:2,why:"since مع فترة ممتدة حتى الآن تستدعي المضارع التام."},
+  {type:"mcq",q:"أيّ جملة صحيحة؟",opts:["I have finished it yesterday.","I finished it yesterday.","I have finish it yesterday.","I had finish it yesterday."],a:1,why:"الزمن المحدد المنقضي yesterday يمنع المضارع التام ويستدعي الماضي البسيط."},
+  {type:"fill",q:"اكتبي: لم أزر جدة قبل.",a:["i have not visited jeddah before","i haven't visited jeddah before"],why:"الخبرة المنفية حتى اللحظة تأخذ المضارع التام."}
+ ]},
+{id:"L3-2",lvl:3,t:"المودالات: النصح والالتزام",goal:"طلب ونصح واعتذار بلغة مهنية.",
+ lines:[
+  {s:"You should review the data before the meeting.",g:"ينبغي مراجعة البيانات قبل الاجتماع."},
+  {s:"I have to submit the application this week.",g:"عليّ تقديم الطلب هذا الأسبوع، إلزام خارجي."},
+  {s:"You must not share the credentials.",g:"يُمنع مشاركة بيانات الدخول."},
+  {s:"Could you clarify the second point?",g:"هل يمكنك توضيح النقطة الثانية؟"},
+  {s:"We might need another week.",g:"ربما نحتاج أسبوعاً آخر."}
+ ],
+ say:"must not تعني المنع، وdo not have to تعني عدم الإلزام. الفرق كبير ويُخطئ فيه كثير من المتحدثين.",
+ checks:[
+  {type:"mcq",q:"عدم وجود إلزام يُعبَّر بـ:",opts:["mustn't","don't have to","shouldn't","can't"],a:1,why:"don't have to تنفي الحاجة، وmustn't تنشئ منعاً."},
+  {type:"fill",q:"اكتبي طلباً مهذباً: هل يمكنك إرسال جدول الأعمال؟",a:["could you send the agenda","could you please send the agenda","would you send the agenda"],why:"could وwould أعلى تهذيباً من can في السياق المهني."},
+  {type:"mcq",q:"أكملي: You ___ be tired after that trip.",opts:["must","should","can","have to"],a:0,why:"must تُستخدم للاستنتاج المنطقي القوي كذلك."}
+ ]},
+{id:"L3-3",lvl:3,t:"الربط: السبب والتضاد والنتيجة",goal:"بناء فقرة متصلة المعنى.",
+ lines:[
+  {s:"We changed the process because the old one was slow.",g:"غيّرنا الإجراء لأن القديم كان بطيئاً."},
+  {s:"Although the budget was small, the results were strong.",g:"مع أن الميزانية كانت صغيرة، كانت النتائج قوية."},
+  {s:"The data was incomplete, so we repeated the survey.",g:"كانت البيانات ناقصة، فأعدنا الاستبانة."},
+  {s:"However, the sample remained limited.",g:"غير أن العينة بقيت محدودة."}
+ ],
+ say:"however تُتبع بفاصلة عند بداية الجملة، وso تربط جملتين داخل جملة واحدة.",
+ checks:[
+  {type:"mcq",q:"أكملي: ___ the delay, we met the deadline.",opts:["Although","Despite","Because","So"],a:1,why:"Despite تُتبع باسم، وAlthough تُتبع بجملة كاملة."},
+  {type:"fill",q:"اكتبي بـ because: تأخر المشروع لأن الفريق كان صغيراً.",a:["the project was late because the team was small","the project was delayed because the team was small"],why:"because تُتبع بجملة فيها فاعل وفعل."},
+  {type:"mcq",q:"أيّ استخدام صحيح لـ however؟",opts:["However the cost was high, we continued.","The cost was high, however, we continued.","However, the cost was high.","We continued however the cost."],a:2,why:"however ظرف رابط يفتح جملة مستقلة بعدها فاصلة."}
+ ]},
+{id:"L3-4",lvl:3,t:"الأفعال المركبة الأكثر تكراراً",goal:"استخدام عشرة أفعال مركبة تتكرر في العمل.",
+ lines:[
+  {s:"Let us set up a short call.",g:"لنرتّب اتصالاً قصيراً."},
+  {s:"I will follow up on the request tomorrow.",g:"سأتابع الطلب غداً."},
+  {s:"We need to figure out the root cause.",g:"نحتاج معرفة السبب الجذري."},
+  {s:"The system keeps breaking down.",g:"النظام يتعطل باستمرار."},
+  {s:"She pointed out a gap in the plan.",g:"أشارت إلى فجوة في الخطة."}
+ ],
+ say:"في الأفعال المركبة القابلة للفصل يقع الضمير في الوسط: figure it out لا figure out it.",
+ checks:[
+  {type:"mcq",q:"أكملي: I need to ___ the meeting to Sunday.",opts:["put off","put on","put up","put in"],a:0,why:"put off تعني التأجيل."},
+  {type:"mcq",q:"الصحيح مع الضمير:",opts:["Please fill out it.","Please fill it out.","Please fill out them it.","Please out fill it."],a:1,why:"الضمير يتوسط الفعل المركب القابل للفصل."},
+  {type:"fill",q:"اكتبي: سأتابع معك الأسبوع القادم.",a:["i will follow up with you next week","i'll follow up with you next week"],why:"follow up with شخص، وfollow up on موضوع."}
+ ]},
+/* ===== L4 ===== */
+{id:"L4-1",lvl:4,t:"المبني للمجهول: لغة التقارير",goal:"كتابة إجراء بصيغة تقرير رسمي.",
+ lines:[
+  {s:"The data was collected through an online survey.",g:"جُمعت البيانات عبر استبانة إلكترونية."},
+  {s:"The system is being tested this week.",g:"يجري اختبار النظام هذا الأسبوع."},
+  {s:"Three factors have been identified.",g:"حُدِّدت ثلاثة عوامل."},
+  {s:"The results will be published in June.",g:"ستُنشر النتائج في يونيو."}
+ ],
+ say:"في المجهول يقع التشديد على التصريف الثالث: was collECted. المساعد يُنطق خفيفاً.",
+ checks:[
+  {type:"mcq",q:"حوّلي: They interviewed thirty employees.",opts:["Thirty employees interviewed.","Thirty employees were interviewed.","Thirty employees are interviewed.","Thirty employees have interviewed."],a:1,why:"المجهول في الماضي يحتاج were مع الجمع والتصريف الثالث."},
+  {type:"fill",q:"اكتبي بالمجهول: يُستخدم النظام في أربع إدارات.",a:["the system is used in four departments"],why:"الحاضر المجهول يأخذ is مع التصريف الثالث."},
+  {type:"mcq",q:"لماذا يُفضَّل المجهول في التقارير العلمية؟",opts:["لأنه أقصر دائماً","لتوجيه التركيز إلى الإجراء لا إلى الفاعل","لأنه أسهل نحوياً","لأنه يمنع الأخطاء"],a:1,why:"المجهول يقدّم الإجراء والنتيجة على هوية الفاعل."}
+ ]},
+{id:"L4-2",lvl:4,t:"جُمَل الوصل: which / who / that",goal:"دمج جملتين في جملة واحدة محكمة.",
+ lines:[
+  {s:"The employees who joined last year received new training.",g:"الموظفون الذين انضموا العام الماضي تلقّوا تدريباً جديداً."},
+  {s:"The platform, which was built in-house, saved eight hours a week.",g:"المنصة، التي بُنيت داخلياً، وفّرت ثماني ساعات أسبوعياً."},
+  {s:"This is the report that I mentioned.",g:"هذا هو التقرير الذي ذكرته."}
+ ],
+ say:"الجملة بين فاصلتين تحمل معلومة إضافية، والجملة بلا فواصل تحدد المقصود وتغيّر المعنى عند حذفها.",
+ checks:[
+  {type:"mcq",q:"أكملي: The manager ___ signed the letter is on leave.",opts:["which","who","whom","what"],a:1,why:"who للفاعل العاقل، وwhom للمفعول."},
+  {type:"mcq",q:"أيّ جملة تحمل معلومة إضافية غير محددة؟",opts:["The file that I sent is large.","The file, which I sent yesterday, is large.","The file I sent is large.","The file who I sent is large."],a:1,why:"الفاصلتان علامة الوصل غير المحدد."},
+  {type:"fill",q:"ادمجي: This is the app. I built it in 2024.",a:["this is the app that i built in 2024","this is the app which i built in 2024","this is the app i built in 2024"],why:"ضمير الوصل يحل محل it فيُحذف المفعول المكرر."}
+ ]},
+{id:"L4-3",lvl:4,t:"الشرط الأول والثاني",goal:"التمييز بين الاحتمال الواقعي والافتراضي.",
+ lines:[
+  {s:"If I pass the test, I will apply this term.",g:"إن نجحتُ في الاختبار، سأتقدم هذا الفصل، احتمال واقعي."},
+  {s:"If I had more time, I would rebuild the model.",g:"لو كان لديّ وقت أكثر، لأعدتُ بناء النموذج، افتراض بعيد."},
+  {s:"Unless we test it, we cannot measure the impact.",g:"ما لم نختبره، لا نستطيع قياس الأثر."}
+ ],
+ say:"would تُختزل إلى d بعد الضمير: I'd rebuild. التمييز السمعي بينها وبين had يأتي من الفعل الذي يليها.",
+ checks:[
+  {type:"mcq",q:"أكملي: If the budget increases, we ___ two more staff.",opts:["hired","would hire","will hire","hire"],a:2,why:"الشرط الأول يجمع الحاضر البسيط مع will."},
+  {type:"fill",q:"اكتبي شرطاً ثانياً: لو كنت مسؤولة، لغيّرتُ الإجراء.",a:["if i were responsible i would change the process","if i was responsible i would change the process"],why:"الشرط الثاني يأخذ الماضي في جملة الشرط وwould في الجواب."},
+  {type:"mcq",q:"معنى unless:",opts:["إذا","ما لم","بينما","بما أن"],a:1,why:"unless تعادل if not."}
+ ]},
+{id:"L4-4",lvl:4,t:"الكلام المنقول",goal:"نقل ما قاله غيرك في تقرير أو اجتماع.",
+ lines:[
+  {s:"He said that the deadline had moved.",g:"قال إن الموعد النهائي تغيّر."},
+  {s:"She asked whether the data was complete.",g:"سألت إن كانت البيانات مكتملة."},
+  {s:"They told us to send the file by Sunday.",g:"طلبوا منا إرسال الملف قبل الأحد."},
+  {s:"The report states that adoption increased by 40%.",g:"يذكر التقرير أن التبنّي ارتفع بنسبة أربعين بالمئة."}
+ ],
+ say:"said لا تأخذ مفعولاً غير مباشر مباشرة، وtold تأخذه: he said to me أو he told me.",
+ checks:[
+  {type:"mcq",q:"أكملي: She ___ me that the meeting was cancelled.",opts:["said","told","asked","spoke"],a:1,why:"told تأخذ المخاطب مباشرة بعدها."},
+  {type:"fill",q:"انقلي: I will review it tomorrow. قالت إنها ستراجعه غداً.",a:["she said she would review it the next day","she said that she would review it the next day","she said she would review it tomorrow"],why:"will تنتقل إلى would عند نقل كلام ماضٍ."},
+  {type:"mcq",q:"السؤال المنقول الصحيح:",opts:["He asked me where is the office.","He asked me where the office is.","He asked me where does the office.","He asked where is office."],a:1,why:"السؤال المنقول يستعيد ترتيب الجملة الخبرية."}
+ ]},
+/* ===== L5 ===== */
+{id:"L5-1",lvl:5,t:"السجل الأكاديمي: الاسمية",goal:"تحويل جملة محكية إلى صياغة أكاديمية.",
+ lines:[
+  {s:"Spoken: They changed the system, so the staff worked faster.",g:"صياغة محكية."},
+  {s:"Academic: The system change led to a measurable increase in staff efficiency.",g:"صياغة أكاديمية تعتمد الأسماء لا الأفعال."},
+  {s:"Spoken: We asked people what they think.",g:"صياغة محكية."},
+  {s:"Academic: Perceptions were assessed through a structured questionnaire.",g:"صياغة أكاديمية."}
+ ],
+ say:"التشديد في الأسماء الطويلة يقع مبكراً: imPLEmentation، evaLUation، parTIcipants.",
+ checks:[
+  {type:"mcq",q:"الصياغة الأكاديمية الأدق:",opts:["We looked at how the tool helps people.","The study examines the impact of the tool on user productivity.","The tool is really helpful for people at work.","People say the tool is good."],a:1,why:"السجل الأكاديمي يعتمد أسماء مجردة وأفعالاً محددة ويتجنب المبالغة."},
+  {type:"fill",q:"حوّلي إلى الاسمية: The team improved the process.",a:["the improvement of the process by the team","process improvement by the team","the team's improvement of the process"],why:"الاسمية تنقل الفعل improve إلى الاسم improvement."},
+  {type:"mcq",q:"الكلمة الأكاديمية المقابلة لـ get better:",opts:["improve","fix","boost","go up"],a:0,why:"improve هي الصيغة المحيّدة المناسبة للسجل الرسمي."}
+ ]},
+{id:"L5-2",lvl:5,t:"التحفّظ العلمي: hedging",goal:"صياغة نتيجة دون مبالغة.",
+ lines:[
+  {s:"The findings suggest that participation improves adoption.",g:"تشير النتائج إلى أن المشاركة تحسّن التبنّي."},
+  {s:"This may indicate a partial relationship rather than a cause.",g:"قد يدل هذا على علاقة جزئية لا على سببية."},
+  {s:"The evidence appears to support the second hypothesis.",g:"يبدو أن الدليل يدعم الفرض الثاني."},
+  {s:"Further research is needed to confirm these results.",g:"يحتاج الأمر بحثاً إضافياً لتأكيد النتائج."}
+ ],
+ say:"التحفّظ لا يُضعِف الحجة، بل يوضع في المواضع التي لا يغطيها الدليل.",
+ checks:[
+  {type:"mcq",q:"العبارة الأكثر تحفّظاً:",opts:["This proves the theory.","This clearly shows the theory is right.","The results are consistent with the theory.","The theory is now a fact."],a:2,why:"consistent with تصف التوافق دون ادّعاء إثبات."},
+  {type:"fill",q:"خفّفي الجملة: Training increases performance.",a:["training may increase performance","training appears to increase performance","training is likely to increase performance","training seems to increase performance"],why:"إدخال may أو appears to يضبط قوة الادعاء."},
+  {type:"mcq",q:"أيّ فعل يدّعي أقوى مما يجب في ورقة علمية؟",opts:["suggests","indicates","proves","implies"],a:2,why:"proves تعني إثباتاً قاطعاً ويصعب تحقيقه في العلوم الاجتماعية."}
+ ]},
+{id:"L5-3",lvl:5,t:"التماسك: بناء الفقرة",goal:"كتابة فقرة أكاديمية من خمس جُمَل.",
+ lines:[
+  {s:"Digital transformation in the public sector depends on more than technology.",g:"جملة موضوع تحمل الادعاء."},
+  {s:"In particular, staff readiness shapes the outcome of every rollout.",g:"تخصيص للادعاء."},
+  {s:"A 2023 review of twelve agencies reported similar patterns.",g:"دليل."},
+  {s:"This finding, however, is limited by the size of the sample.",g:"تحفّظ."},
+  {s:"Overall, readiness assessment should precede system design.",g:"استنتاج."}
+ ],
+ say:"عبارات الربط تُقرأ بوقفة قصيرة بعدها: in particular، however، overall.",
+ checks:[
+  {type:"mcq",q:"وظيفة جملة الموضوع:",opts:["إعطاء مثال","إعلان الادعاء الذي تخدمه بقية الفقرة","تلخيص الفقرة السابقة","طرح سؤال"],a:1,why:"جملة الموضوع تحمل الادعاء وتوجّه الفقرة كلها."},
+  {type:"mcq",q:"الرابط المناسب لإضافة دليل مؤيد:",opts:["Nevertheless","Similarly","In contrast","Conversely"],a:1,why:"Similarly تربط دليلاً موافقاً."},
+  {type:"fill",q:"اكتبي جملة استنتاج تبدأ بـ Overall:",a:["overall"],mode:"startswith",why:"جملة الاستنتاج تُعيد الادعاء بصياغة أوسع بعد الدليل."}
+ ]},
+{id:"L5-4",lvl:5,t:"العبارات الاسمية المركبة",goal:"فهم العبارات الطويلة في الدراسات وتفكيكها.",
+ lines:[
+  {s:"a government-wide employee readiness assessment framework",g:"إطار تقييم جاهزية الموظفين على مستوى الحكومة."},
+  {s:"the observed increase in self-reported task completion rates",g:"الزيادة الملحوظة في معدلات إتمام المهام المُبلَّغ عنها ذاتياً."},
+  {s:"a low-cost, high-impact intervention",g:"تدخّل منخفض الكلفة عالي الأثر."}
+ ],
+ say:"القراءة الصحيحة للعبارة الطويلة تبدأ من آخر كلمة وهي النواة، ثم ترجع لليسار في الوصف.",
+ checks:[
+  {type:"mcq",q:"نواة العبارة: a large-scale digital transformation readiness survey",opts:["digital","transformation","readiness","survey"],a:3,why:"الكلمة الأخيرة هي النواة وما قبلها أوصاف لها."},
+  {type:"mcq",q:"معنى self-reported:",opts:["مُدقَّق خارجياً","مُبلَّغ عنه ذاتياً","تلقائي","سرّي"],a:1,why:"self-reported تعني أن المشارك نفسه هو مصدر البيانات."},
+  {type:"fill",q:"اكتبي عبارة اسمية مركبة تصف إطار تشخيص مؤسسي:",a:["framework"],mode:"contains",why:"العبارة المركبة تُبنى بجعل النواة آخر كلمة."}
+ ]},
+/* ===== L6 ===== */
+{id:"L6-1",lvl:6,t:"تشريح الملخّص البحثي",goal:"قراءة abstract واستخراج بنيته في دقيقتين.",
+ lines:[
+  {s:"Purpose: This paper examines how readiness assessment affects digital adoption in public agencies.",g:"الغرض."},
+  {s:"Method: A mixed-methods design combined a survey of 240 employees with eight interviews.",g:"المنهج."},
+  {s:"Findings: Readiness explained 31% of the variance in adoption.",g:"النتائج."},
+  {s:"Limitation: The sample was drawn from a single region.",g:"الحد."},
+  {s:"Implication: Agencies should assess readiness before procurement.",g:"الدلالة العملية."}
+ ],
+ say:"الملخّص يقرأ بترتيب: الغرض، المنهج، النتيجة الرقمية، الحد، الدلالة. هذا الترتيب يمنع تجمّد القراءة.",
+ checks:[
+  {type:"mcq",q:"أين توجد أقوى معلومة قابلة للاقتباس في الملخّص؟",opts:["في الغرض","في المنهج","في النتيجة الرقمية","في المقدمة"],a:2,why:"النتيجة الرقمية هي المعلومة القابلة للاقتباس والمقارنة."},
+  {type:"mcq",q:"معنى variance في سياق النتائج:",opts:["التباين المُفسَّر في المتغير التابع","عدد المشاركين","نسبة الخطأ الكتابي","حجم العينة"],a:0,why:"variance تعني التباين، وexplained variance نسبة ما يفسره المتغير المستقل."},
+  {type:"fill",q:"اكتبي جملة الغرض لدراستك بصيغة This paper examines:",a:["this paper examines"],mode:"startswith",why:"جملة الغرض تُصاغ بفعل واحد محدد بعد This paper."}
+ ]},
+{id:"L6-2",lvl:6,t:"القراءة تحت الوقت",goal:"استخراج الجواب دون قراءة كاملة، ومعالجة تجمّد القراءة.",
+ lines:[
+  {s:"Skim first: read the first and last sentence of each paragraph.",g:"المسح: الجملة الأولى والأخيرة من كل فقرة."},
+  {s:"Scan next: hunt the exact word, number, or name from the question.",g:"البحث: تعقّب الكلمة أو الرقم من نص السؤال."},
+  {s:"Watch the signal words: however, therefore, in contrast, moreover.",g:"كلمات الإشارة تدل على موضع الحجة."},
+  {s:"If the mind freezes, move to the next question and return later.",g:"عند التجمّد يُنتقل للسؤال التالي مباشرة."}
+ ],
+ say:"في الاختبار المتتالي بلا رجوع، سقف الوقت لكل سؤال 90 ثانية. تجاوز السقف يعني اختيار الأقرب والانتقال.",
+ checks:[
+  {type:"mcq",q:"الخطوة الأولى مع نص طويل ووقت ضيق:",opts:["قراءة كل كلمة بترتيبها","مسح الجملة الأولى والأخيرة من كل فقرة","قراءة الأسئلة فقط والتخمين","البدء من آخر فقرة"],a:1,why:"المسح يبني خريطة النص قبل البحث الدقيق."},
+  {type:"mcq",q:"كلمة الإشارة التي تنبئ بانعطاف في الحجة:",opts:["moreover","similarly","however","for example"],a:2,why:"however تعلن تضاداً وغالباً يقع الجواب بعدها."},
+  {type:"mcq",q:"عند تجمّد الاستيعاب أثناء اختبار بلا رجوع:",opts:["إعادة القراءة حتى الفهم","اختيار الأقرب والانتقال فوراً","تخطي القسم كله","التوقف والاستراحة"],a:1,why:"الاختبار المتتالي يعاقب التوقف الطويل، والانتقال يحفظ بقية الأسئلة."}
+ ]},
+{id:"L6-3",lvl:6,t:"عرض مشروعك بالإنجليزية",goal:"شرح go2top في ستين ثانية بلغة مقنعة.",
+ lines:[
+  {s:"I run go2top, a Saudi consultancy for digital transformation and institutional excellence.",g:"التعريف."},
+  {s:"We help public and non-profit entities diagnose readiness before they buy technology.",g:"المشكلة والحل."},
+  {s:"Our first product is a diagnostic instrument that scores institutional readiness across defined dimensions.",g:"المنتج."},
+  {s:"My background combines ten years in government HR with hands-on system building.",g:"المصداقية."},
+  {s:"The gap we address is spending on tools before assessing capability.",g:"الفجوة."}
+ ],
+ say:"عند التعريف بالشركة يقع التشديد على الاسم ثم على الكلمة الوظيفية: go2top، a consultancy FOR digital transformation.",
+ checks:[
+  {type:"mcq",q:"أقوى افتتاح في مقابلة أكاديمية:",opts:["I want to talk about my company.","I run go2top, a consultancy that assesses institutional readiness.","My company is very good in digital things.","I have a company in Riyadh, maybe you know it."],a:1,why:"الافتتاح يحمل الاسم والوظيفة في جملة واحدة محددة."},
+  {type:"fill",q:"اكتبي جملة الفجوة بصيغة The gap we address is:",a:["the gap we address is"],mode:"startswith",why:"جملة الفجوة تحدد المشكلة التي يوجد المشروع لحلها."},
+  {type:"mcq",q:"العبارة الأنسب لوصف الخبرة في مقابلة:",opts:["I know everything about HR.","I have ten years of hands-on experience in government HR.","I worked a lot in HR before.","HR is my life."],a:1,why:"الرقم وصفة hands-on يعطيان الادعاء مرجعاً قابلاً للتحقق."}
+ ]},
+{id:"L6-4",lvl:6,t:"جواب المقابلة ببنية STAR",goal:"إجابة منظمة عن سؤال خبرة في تسعين ثانية.",
+ lines:[
+  {s:"Situation: The department processed leave requests on paper, which took four days.",g:"الموقف."},
+  {s:"Task: I was asked to cut the cycle without new licences.",g:"المهمة."},
+  {s:"Action: I built a Power Apps form with an automated approval flow.",g:"الإجراء."},
+  {s:"Result: The cycle dropped to six hours and 92% of staff adopted it in one month.",g:"الناتج بالأرقام."}
+ ],
+ say:"الناتج يُقال بأرقام، والأرقام تُنطق بوضوح مع وقفة قصيرة قبلها لتثبيت الانتباه.",
+ checks:[
+  {type:"mcq",q:"العنصر الأكثر إغفالاً في إجابات المقابلات:",opts:["الموقف","المهمة","الإجراء","الناتج بالأرقام"],a:3,why:"الناتج المرقّم هو ما يبقى في ذهن اللجنة وأكثر ما يُغفل."},
+  {type:"fill",q:"اكتبي جملة ناتج فيها رقم تبدأ بـ As a result:",a:["as a result"],mode:"startswith",why:"جملة الناتج تربط الإجراء بالأثر القابل للقياس."},
+  {type:"mcq",q:"الزمن المناسب لوصف الإجراء المنقضي:",opts:["الحاضر البسيط","الماضي البسيط","المضارع التام المستمر","المستقبل"],a:1,why:"الإجراء المنجز في موقف محدد يأخذ الماضي البسيط."}
+ ]}
+];
+
+const GRAMMAR=[
+ {lvl:1,t:"be مع الضمائر",r:"am مع I، وis مع he/she/it، وare مع you/we/they.",c:"العربية تُسقط فعل الكون في الحاضر: أنا مهندسة. الإنجليزية تُلزمه دائماً.",ex:[{q:"They ___ ready.",a:["are"],why:"الجمع يأخذ are."},{q:"She ___ my colleague.",a:["is"],why:"المفرد الغائب يأخذ is."}]},
+ {lvl:1,t:"ترتيب الجملة",r:"الفاعل ثم الفعل ثم المفعول، والصفة قبل الاسم.",c:"العربية تُقدّم الفعل وتؤخر الصفة: كتبتُ تقريراً مفصلاً. الإنجليزية تعكس الترتيبين.",ex:[{q:"رتّبي: report / I / a / wrote / long",a:["i wrote a long report"],why:"الصفة تسبق الاسم في الإنجليزية."}]},
+ {lvl:1,t:"الملكية",r:"الفاصلة العليا مع s للمالك العاقل، وof للجامد.",c:"الإضافة العربية تعكس الترتيب: تقرير المدير يصبح the manager's report.",ex:[{q:"تقرير المدير:",a:["the manager's report"],why:"المالك العاقل يأخذ الفاصلة العليا مع s."}]},
+ {lvl:2,t:"الماضي الشائع الشاذ",r:"go صار went، وsee صار saw، وmake صار made، وtake صار took.",c:"العربية تُغيّر الصيغة الداخلية للفعل، وهذا قريب من الأفعال الشاذة.",ex:[{q:"I ___ to the meeting yesterday.",a:["went"],why:"go في الماضي هو went."}]},
+ {lvl:2,t:"الماضي المستمر",r:"was/were مع ing لحدث ممتد قُطع بحدث أقصر.",c:"العربية تقول: كنتُ أكتب حين اتصل. البنية نفسها.",ex:[{q:"I ___ (write) when she called.",a:["was writing"],why:"الحدث الممتد يأخذ was مع ing."}]},
+ {lvl:2,t:"there is و there are",r:"there is مع المفرد وغير المعدود، وthere are مع الجمع.",c:"يوجد وهناك في العربية لا تتغير بالعدد، والإنجليزية تُطابق.",ex:[{q:"___ three options.",a:["there are"],why:"الجمع يأخذ there are."}]},
+ {lvl:3,t:"since و for",r:"since مع نقطة بداية، وfor مع مدة.",c:"العربية تستخدم منذ للحالتين، والإنجليزية تفصل.",ex:[{q:"I have worked here ___ 2016.",a:["since"],why:"2016 نقطة بداية."},{q:"I have worked here ___ ten years.",a:["for"],why:"عشر سنوات مدة."}]},
+ {lvl:3,t:"gerund بعد حروف الجر",r:"كل فعل يقع بعد حرف جر يأخذ ing.",c:"العربية تستخدم المصدر: بعد الانتهاء. الإنجليزية تستخدم ing: after finishing.",ex:[{q:"I am interested in ___ (learn) more.",a:["learning"],why:"in حرف جر فيأخذ ما بعده ing."}]},
+ {lvl:3,t:"used to",r:"used to لعادة ماضية انقطعت، وبعدها الفعل مجرد.",c:"العربية تقول: كنتُ أعمل سابقاً. المعنى مطابق.",ex:[{q:"I ___ work on paper forms.",a:["used to"],why:"عادة ماضية منقطعة."}]},
+ {lvl:3,t:"too و enough",r:"too قبل الصفة بمعنى زائد عن الحد، وenough بعد الصفة وقبل الاسم.",c:"العربية تقول: أكثر من اللازم، وكافٍ. الموضع في الإنجليزية ثابت.",ex:[{q:"The deadline is ___ short.",a:["too"],why:"too تسبق الصفة."},{q:"We do not have ___ time.",a:["enough"],why:"enough تسبق الاسم."}]},
+ {lvl:4,t:"المضارع التام المستمر",r:"have been مع ing لعمل مستمر إلى الآن مع تركيز على الاستمرار.",c:"العربية تقول: ما زلتُ أعمل على الملف. المعنى نفسه.",ex:[{q:"I ___ (work) on this since morning.",a:["have been working"],why:"الاستمرار حتى اللحظة يأخذ have been مع ing."}]},
+ {lvl:4,t:"الماضي التام",r:"had مع التصريف الثالث لحدث سبق حدثاً ماضياً آخر.",c:"العربية تقول: كنتُ قد أرسلتُ. البنية مطابقة.",ex:[{q:"By the time she called, I ___ (send) the file.",a:["had sent"],why:"الأسبق من حدثين ماضيين يأخذ had."}]},
+ {lvl:4,t:"الشرط الثالث",r:"If had مع التصريف الثالث، والجواب would have مع التصريف الثالث.",c:"العربية: لو كنتُ راجعتُ لَنجحتُ. افتراض في ماضٍ انقضى.",ex:[{q:"If I ___ (review) more, I would have passed.",a:["had reviewed"],why:"الشرط الثالث يأخذ had مع التصريف الثالث."}]},
+ {lvl:4,t:"الصفات بترتيبها",r:"الترتيب: رأي ثم حجم ثم عمر ثم لون ثم أصل ثم مادة.",c:"العربية تصف بعد الاسم وبحرية أكبر، والإنجليزية ترتيبها مُلزِم سمعياً.",ex:[{q:"رتّبي: leather / black / a / new / bag",a:["a new black leather bag"],why:"العمر ثم اللون ثم المادة."}]},
+ {lvl:5,t:"الأفعال الأكاديمية",r:"examine وassess وindicate وaddress وderive تحمل معاني محددة لا تُبدَّل.",c:"العربية تكرر يدرس ويبحث، والإنجليزية تفرق بين examine وinvestigate وassess.",ex:[{q:"This paper ___ the relationship between X and Y.",a:["examines","investigates","explores"],why:"examine تصف تحليلاً منظماً لعلاقة."}]},
+ {lvl:5,t:"الروابط الأكاديمية",r:"moreover للإضافة، وnevertheless للتضاد، وthus للنتيجة، وwhereas للمقابلة.",c:"العربية تكرر و والفاء، والأكاديمية الإنجليزية تُلزم رابطاً دلالياً محدداً.",ex:[{q:"The cost was high; ___, the impact justified it.",a:["nevertheless","however"],why:"العلاقة تضادية فتأخذ رابط تضاد."}]},
+ {lvl:5,t:"صيغة الاستشهاد",r:"According to Smith (2021) أو Smith (2021) argues that ...",c:"العربية تقول: يذكر فلان. الإنجليزية الأكاديمية تُلزم السنة بين قوسين.",ex:[{q:"اكتبي استشهاداً بـ Ali عام 2020 يذكر أن الجاهزية تسبق الأداة:",a:["ali (2020) argues that readiness precedes the tool","according to ali (2020), readiness precedes the tool"],why:"اسم المؤلف ثم السنة بين قوسين قبل الفعل."}]},
+ {lvl:6,t:"لغة الأرقام والاتجاهات",r:"increase by نسبة، وincrease to قيمة، وaccount for حصة.",c:"العربية تقول ارتفع بنسبة وارتفع إلى، والإنجليزية تفرق بـ by وto.",ex:[{q:"Adoption increased ___ 40% in one year.",a:["by"],why:"by مع مقدار الزيادة، وto مع القيمة النهائية."}]},
+ {lvl:6,t:"لغة الحدود البحثية",r:"The study is limited by ... وThese findings cannot be generalised to ...",c:"العربية تقول: من حدود الدراسة. الصيغة الإنجليزية تعتمد المجهول.",ex:[{q:"اكتبي حداً: العينة من منطقة واحدة.",a:["the study is limited by a single-region sample","the sample was drawn from a single region"],why:"لغة الحدود تعتمد المجهول والدقة."}]},
+ {lvl:6,t:"عبارات المقابلة",r:"That is a good question، Let me clarify، To build on that point.",c:"العربية تستخدم: سؤال جيد، أوضح، إضافة على ذلك. الوظيفة نفسها بلغة محفوظة.",ex:[{q:"اكتبي عبارة تكسب وقتاً بلا تلعثم:",a:["that is a good question","that's a good question","let me think about that for a moment"],why:"العبارات المحفوظة تشتري وقت تفكير بلا صمت."}]}
+];
+
+/* ===== المفردات: الأكثر نفعاً أولاً، مرتبة بالمواقف ===== */
+const VOCAB=[
+{th:"التحيات والتعريف بالنفس",lvl:1,items:[
+ {w:"Nice to meet you",ipa:"naɪs tə miːt juː",m:"سُررتُ بلقائك",ex:"Nice to meet you. I am Haneen.",hook:"تُقال مرة واحدة عند أول لقاء، وفي اللقاء الثاني تُقال Nice to see you again."},
+ {w:"I work in",ipa:"aɪ wɜːk ɪn",m:"أعمل في مجال",ex:"I work in digital transformation.",hook:"in مع المجال، وat مع جهة العمل، وon مع المشروع."},
+ {w:"based in",ipa:"beɪst ɪn",m:"مقيم في",ex:"I am based in Riyadh.",hook:"العبارة المهنية لبيان المدينة، أعلى رسمية من I live in."},
+ {w:"background",ipa:"ˈbækɡraʊnd",m:"خلفية علمية أو مهنية",ex:"My background is in human resources.",hook:"تُستخدم في المقابلات لتلخيص المسار في جملة."},
+ {w:"currently",ipa:"ˈkʌrəntli",m:"حالياً",ex:"I am currently building a consultancy.",hook:"تسبق الفعل الرئيس وتُغني عن right now في السياق الرسمي."},
+ {w:"colleague",ipa:"ˈkɒliːɡ",m:"زميل عمل",ex:"She is a colleague from the ministry.",hook:"الـ ea تُنطق ee، والـ ue صامتة."},
+ {w:"pleasure",ipa:"ˈpleʒə",m:"من دواعي سروري",ex:"It was a pleasure speaking with you.",hook:"عبارة الختام المهنية بعد اجتماع أو مقابلة."},
+ {w:"Could you repeat that?",ipa:"kʊd juː rɪˈpiːt ðæt",m:"هل يمكنك إعادة ذلك؟",ex:"Sorry, could you repeat that more slowly?",hook:"العبارة التي تحفظ الحوار بلا ارتباك عند عدم السمع."}
+]},
+{th:"السفر والمطار",lvl:2,items:[
+ {w:"boarding pass",ipa:"ˈbɔːdɪŋ pɑːs",m:"بطاقة الصعود",ex:"May I see your boarding pass?",hook:"board تعني الصعود إلى الطائرة، ومنها boarding gate."},
+ {w:"connecting flight",ipa:"kəˈnektɪŋ flaɪt",m:"رحلة متصلة",ex:"I have a connecting flight to Manchester.",hook:"connect تعني الوصل، والرحلة المباشرة تُسمى direct flight."},
+ {w:"delayed",ipa:"dɪˈleɪd",m:"مؤجَّل",ex:"The flight has been delayed by two hours.",hook:"delayed للتأخير، وcancelled للإلغاء."},
+ {w:"check in",ipa:"tʃek ɪn",m:"إتمام إجراءات الوصول",ex:"I need to check in and drop my bag.",hook:"فعل مركب في المطار والفندق، والاسم منه check-in."},
+ {w:"customs",ipa:"ˈkʌstəmz",m:"الجمارك",ex:"Please proceed to customs.",hook:"بالجمع دائماً، وتختلف عن custom بمعنى العُرف."},
+ {w:"baggage claim",ipa:"ˈbæɡɪdʒ kleɪm",m:"استلام الأمتعة",ex:"Baggage claim is on the lower level.",hook:"claim تعني المطالبة، ومنها استلام الحقائب."},
+ {w:"aisle seat",ipa:"aɪl siːt",m:"مقعد الممر",ex:"I prefer an aisle seat.",hook:"الـ s في aisle صامتة، وتُنطق مثل I'll."},
+ {w:"How do I get to",ipa:"haʊ duː aɪ ɡet tuː",m:"كيف أصل إلى",ex:"How do I get to gate 42?",hook:"صيغة السؤال الأكثر نفعاً في أي مدينة."}
+]},
+{th:"التسوق والمال",lvl:2,items:[
+ {w:"How much is it?",ipa:"haʊ mʌtʃ ɪz ɪt",m:"كم سعرها؟",ex:"How much is it in total?",hook:"much مع السعر لأنه غير معدود، وmany مع القطع."},
+ {w:"receipt",ipa:"rɪˈsiːt",m:"إيصال",ex:"Could I have a receipt, please?",hook:"الـ p صامتة، وتُنطق ريسيت."},
+ {w:"refund",ipa:"ˈriːfʌnd",m:"استرداد المال",ex:"I would like a refund for this item.",hook:"refund استرداد نقدي، وexchange استبدال."},
+ {w:"discount",ipa:"ˈdɪskaʊnt",m:"خصم",ex:"Is there a discount on this model?",hook:"التشديد على المقطع الأول في الاسم."},
+ {w:"invoice",ipa:"ˈɪnvɔɪs",m:"فاتورة",ex:"Please send the invoice to my email.",hook:"invoice للعمل والتعاقد، وreceipt للشراء المباشر."},
+ {w:"afford",ipa:"əˈfɔːd",m:"يقدر مالياً",ex:"We cannot afford a delay this quarter.",hook:"تُستخدم للمال وللوقت والمخاطرة."},
+ {w:"quote",ipa:"kwəʊt",m:"عرض سعر",ex:"Can you send me a quote for the project?",hook:"quote عرض سعر، وquotation الصيغة الرسمية منها."},
+ {w:"in cash",ipa:"ɪn kæʃ",m:"نقداً",ex:"Do you accept card or cash only?",hook:"in cash نقداً، وby card بالبطاقة."}
+]},
+{th:"الطعام والمطعم",lvl:2,items:[
+ {w:"a table for two",ipa:"ə ˈteɪbl fə tuː",m:"طاولة لشخصين",ex:"A table for two, please.",hook:"الصيغة الجاهزة عند الدخول بلا حجز."},
+ {w:"I would like",ipa:"aɪ wʊd laɪk",m:"أرغب في",ex:"I would like the grilled chicken.",hook:"أعلى تهذيباً من I want في كل موقف."},
+ {w:"allergic to",ipa:"əˈlɜːdʒɪk tuː",m:"لديّ حساسية من",ex:"I am allergic to nuts.",hook:"معلومة تُقال قبل الطلب لا بعده."},
+ {w:"starter",ipa:"ˈstɑːtə",m:"مقبّلات",ex:"We will skip the starter.",hook:"starter بريطانية، وappetizer أمريكية."},
+ {w:"The bill, please",ipa:"ðə bɪl pliːz",m:"الحساب لو سمحت",ex:"Could we have the bill, please?",hook:"bill بريطانية، وcheck أمريكية."},
+ {w:"medium",ipa:"ˈmiːdiəm",m:"متوسط الاستواء",ex:"Medium, please.",hook:"سلم الاستواء: rare ثم medium ثم well done."},
+ {w:"takeaway",ipa:"ˈteɪkəweɪ",m:"طلب خارجي",ex:"Is this takeaway or eat in?",hook:"takeaway بريطانية، وto go أمريكية."},
+ {w:"recommend",ipa:"ˌrekəˈmend",m:"يُوصي",ex:"What do you recommend?",hook:"السؤال الذي يفتح حواراً طبيعياً مع أي موظف."}
+]},
+{th:"الطوارئ والصحة",lvl:2,items:[
+ {w:"emergency",ipa:"ɪˈmɜːdʒənsi",m:"طارئ",ex:"This is an emergency.",hook:"التشديد على المقطع الثاني mer."},
+ {w:"I need help",ipa:"aɪ niːd help",m:"أحتاج مساعدة",ex:"I need help. Please call an ambulance.",hook:"الجملة الأقصر هي الأنفع تحت الضغط."},
+ {w:"pharmacy",ipa:"ˈfɑːməsi",m:"صيدلية",ex:"Where is the nearest pharmacy?",hook:"pharmacy أمريكية وبريطانية، وchemist بريطانية شائعة."},
+ {w:"prescription",ipa:"prɪˈskrɪpʃn",m:"وصفة طبية",ex:"I have a prescription from my doctor.",hook:"الدواء بوصفة prescription، وبلا وصفة over the counter."},
+ {w:"appointment",ipa:"əˈpɔɪntmənt",m:"موعد",ex:"I have an appointment at four.",hook:"appointment للمواعيد الرسمية، وmeeting للاجتماعات."},
+ {w:"symptom",ipa:"ˈsɪmptəm",m:"عَرَض",ex:"The symptoms started yesterday.",hook:"العلامة التي يشعر بها المريض symptom، والتي يراها الطبيب sign."},
+ {w:"insurance",ipa:"ɪnˈʃʊərəns",m:"تأمين",ex:"Does my insurance cover this?",hook:"cover تعني يغطي مالياً."},
+ {w:"It hurts here",ipa:"ɪt hɜːts hɪə",m:"يؤلمني هنا",ex:"It hurts here when I move.",hook:"الإشارة مع الجملة تُغني عن مفردات الجسم كلها."}
+]},
+{th:"العمل والمكتب",lvl:3,items:[
+ {w:"deadline",ipa:"ˈdedlaɪn",m:"موعد نهائي",ex:"The deadline is Thursday at noon.",hook:"meet a deadline يعني الالتزام به، وmiss it تجاوزه."},
+ {w:"follow up",ipa:"ˈfɒləʊ ʌp",m:"يتابع",ex:"I will follow up on this by Sunday.",hook:"up on موضوع، وup with شخص."},
+ {w:"workflow",ipa:"ˈwɜːkfləʊ",m:"سير عمل",ex:"We automated the approval workflow.",hook:"مفردة أساسية في وصف مشاريعك التقنية."},
+ {w:"stakeholder",ipa:"ˈsteɪkhəʊldə",m:"صاحب مصلحة",ex:"We mapped every stakeholder before the rollout.",hook:"stake حصة أو مصلحة، وholder من يحملها."},
+ {w:"rollout",ipa:"ˈrəʊlaʊt",m:"إطلاق تدريجي",ex:"The rollout starts with two departments.",hook:"launch إطلاق مرة واحدة، وrollout إطلاق مرحلي."},
+ {w:"bottleneck",ipa:"ˈbɒtlnek",m:"عنق زجاجة",ex:"Manual approval was the main bottleneck.",hook:"صورة عنق القارورة تشرح المعنى وتُثبّته."},
+ {w:"on track",ipa:"ɒn træk",m:"سائر وفق الخطة",ex:"The project is on track for June.",hook:"on track ملتزم، وbehind schedule متأخر."},
+ {w:"escalate",ipa:"ˈeskəleɪt",m:"يرفع الأمر لجهة أعلى",ex:"We had to escalate the issue to the director.",hook:"مفردة إدارية أساسية في التقارير."}
+]},
+{th:"الدراسة والجامعة",lvl:3,items:[
+ {w:"apply for",ipa:"əˈplaɪ fɔː",m:"يتقدم لـ",ex:"I am applying for a master's programme.",hook:"apply for برنامج أو وظيفة، وapply to جامعة."},
+ {w:"admission",ipa:"ədˈmɪʃn",m:"قبول",ex:"Admission requires a language certificate.",hook:"admission القبول، وenrolment التسجيل بعده."},
+ {w:"supervisor",ipa:"ˈsuːpəvaɪzə",m:"مشرف علمي",ex:"My supervisor reviewed the proposal.",hook:"المشرف الأكاديمي supervisor، والمدير المهني manager."},
+ {w:"proposal",ipa:"prəˈpəʊzl",m:"خطة بحث",ex:"The proposal outlines the research questions.",hook:"outline تعني يرسم الخطوط العامة."},
+ {w:"literature review",ipa:"ˈlɪtrətʃə rɪˈvjuː",m:"مراجعة الأدبيات",ex:"The literature review covers ten years of studies.",hook:"literature هنا تعني الأدبيات العلمية لا الأدب."},
+ {w:"methodology",ipa:"ˌmeθəˈdɒlədʒi",m:"منهجية",ex:"The methodology combines survey and interviews.",hook:"method إجراء واحد، وmethodology منظومة الإجراءات."},
+ {w:"deadline extension",ipa:"ˈdedlaɪn ɪkˈstenʃn",m:"تمديد موعد",ex:"I requested a deadline extension.",hook:"العبارة الرسمية في الطلبات الأكاديمية."},
+ {w:"transcript",ipa:"ˈtrænskrɪpt",m:"سجل أكاديمي",ex:"Please attach your official transcript.",hook:"transcript السجل الرسمي، وcertificate الشهادة."}
+]},
+{th:"الاجتماعات والعروض",lvl:4,items:[
+ {w:"agenda",ipa:"əˈdʒendə",m:"جدول أعمال",ex:"I have shared the agenda in advance.",hook:"in advance تعني مسبقاً."},
+ {w:"To begin with",ipa:"tə bɪˈɡɪn wɪð",m:"بدايةً",ex:"To begin with, I will outline the problem.",hook:"عبارة فتح العرض التي تعطيك جملة أولى جاهزة."},
+ {w:"walk you through",ipa:"wɔːk juː θruː",m:"أشرح لك خطوة بخطوة",ex:"Let me walk you through the dashboard.",hook:"العبارة الأشيع عند عرض شاشة أو نظام."},
+ {w:"As you can see",ipa:"æz juː kən siː",m:"كما ترون",ex:"As you can see, adoption doubled.",hook:"تُقال عند الإشارة إلى رسم بياني."},
+ {w:"key takeaway",ipa:"kiː ˈteɪkəweɪ",m:"الخلاصة الأهم",ex:"The key takeaway is that readiness comes first.",hook:"تختم العرض بجملة واحدة تُحفظ."},
+ {w:"I would argue that",ipa:"aɪ wʊd ˈɑːɡjuː ðæt",m:"أرى أن",ex:"I would argue that the tool is not the problem.",hook:"صيغة إبداء رأي قوي بأدب أكاديمي."},
+ {w:"That is a fair point",ipa:"ðæts ə feə pɔɪnt",m:"هذه ملاحظة وجيهة",ex:"That is a fair point, and here is the data.",hook:"تُستخدم للاعتراف بالاعتراض قبل الرد عليه."},
+ {w:"circle back",ipa:"ˈsɜːkl bæk",m:"يعود إلى نقطة لاحقاً",ex:"Let us circle back to the budget at the end.",hook:"عبارة تُدير الوقت في الاجتماع بلا رفض مباشر."}
+]},
+{th:"مفردات البحث العلمي",lvl:5,items:[
+ {w:"findings",ipa:"ˈfaɪndɪŋz",m:"نتائج",ex:"The findings indicate a moderate correlation.",hook:"findings ما وجدته الدراسة، وresults الأرقام الخام."},
+ {w:"correlation",ipa:"ˌkɒrəˈleɪʃn",m:"ارتباط",ex:"Correlation does not imply causation.",hook:"الارتباط لا يعني السببية، وهذه الجملة نفسها تُحفظ."},
+ {w:"variable",ipa:"ˈveəriəbl",m:"متغير",ex:"Readiness was the independent variable.",hook:"independent مستقل، وdependent تابع."},
+ {w:"sample",ipa:"ˈsɑːmpl",m:"عينة",ex:"The sample included 240 employees.",hook:"sample العينة، وpopulation المجتمع الكلي."},
+ {w:"significant",ipa:"sɪɡˈnɪfɪkənt",m:"دال إحصائياً",ex:"The difference was statistically significant.",hook:"في السياق العلمي تعني الدلالة الإحصائية لا مجرد الأهمية."},
+ {w:"framework",ipa:"ˈfreɪmwɜːk",m:"إطار",ex:"The study adopts a readiness framework.",hook:"framework إطار نظري، وmodel نموذج قابل للتطبيق."},
+ {w:"gap",ipa:"ɡæp",m:"فجوة بحثية",ex:"This study addresses a gap in the literature.",hook:"address a gap تعني معالجة الفجوة."},
+ {w:"implication",ipa:"ˌɪmplɪˈkeɪʃn",m:"دلالة عملية",ex:"The practical implications concern procurement policy.",hook:"implication ما يترتب على النتيجة عملياً."}
+]},
+{th:"الرأي والمناقشة",lvl:5,items:[
+ {w:"From my perspective",ipa:"frəm maɪ pəˈspektɪv",m:"من منظوري",ex:"From my perspective, the cost is secondary.",hook:"أرقى من I think في الحوار الأكاديمي."},
+ {w:"to some extent",ipa:"tə sʌm ɪkˈstent",m:"إلى حد ما",ex:"I agree to some extent.",hook:"عبارة الموافقة الجزئية التي تحفظ موقفك."},
+ {w:"on the contrary",ipa:"ɒn ðə ˈkɒntrəri",m:"على العكس",ex:"On the contrary, the data shows the opposite.",hook:"للاعتراض المباشر المؤدب."},
+ {w:"it is worth noting",ipa:"ɪts wɜːθ ˈnəʊtɪŋ",m:"يجدر بالذكر",ex:"It is worth noting that the sample was small.",hook:"تُدخِل تحفّظاً دون إضعاف حجتك."},
+ {w:"in other words",ipa:"ɪn ˈʌðə wɜːdz",m:"بعبارة أخرى",ex:"In other words, readiness precedes technology.",hook:"العبارة التي تنجيك عند تعقيد الجملة الأولى."},
+ {w:"I take your point",ipa:"aɪ teɪk jɔː pɔɪnt",m:"أتفهم وجهة نظرك",ex:"I take your point, though the evidence is mixed.",hook:"تُهيّئ للاعتراض بعد الاعتراف."},
+ {w:"broadly speaking",ipa:"ˈbrɔːdli ˈspiːkɪŋ",m:"بشكل عام",ex:"Broadly speaking, adoption improves with training.",hook:"تُعطي حكماً عاماً مع ترك مساحة للاستثناء."},
+ {w:"the underlying issue",ipa:"ði ˌʌndəˈlaɪɪŋ ˈɪʃuː",m:"المشكلة الجذرية",ex:"The underlying issue is capability, not software.",hook:"underlying تعني ما يقع تحت السطح."}
+]}
+];
+
+/* ===== مدرب المحادثة ===== */
+const TALKS=[
+{id:"T1",lvl:1,t:"تعريف بالنفس في ملتقى مهني",scene:"شخص جديد يفتح حديثاً معك في ملتقى أعمال بالرياض.",
+ turns:[
+  {them:{en:"Hi, I do not think we have met. I am Daniel.",tr:"مرحباً، لا أظن أننا تقابلنا. أنا دانيال."},
+   opts:[
+    {en:"Hi Daniel, nice to meet you. I am Haneen.",v:"good",why:"افتتاح كامل: تحية، اسم المخاطب، عبارة اللقاء، اسمك.",n:""},
+    {en:"Hello, I am Haneen and I am founder of consultancy.",v:"ok",why:"المعنى واضح مع نقص أداة التعريف قبل founder وقبل consultancy.",n:"Hello, I am Haneen. I am the founder of a consultancy."},
+    {en:"Me Haneen. You Daniel?",v:"bad",why:"الجملة بلا فعل be فتقرأ كلغة مقطّعة.",n:"I am Haneen. You are Daniel, right?"}
+   ]},
+  {them:{en:"So what do you do, Haneen?",tr:"وما عملك يا هنين؟"},
+   opts:[
+    {en:"I run a consultancy that helps public entities assess digital readiness.",v:"good",why:"جواب مهني في جملة واحدة تحمل العمل والقيمة.",n:""},
+    {en:"I am working in digital transformation since ten years.",v:"bad",why:"العمل الممتد يأخذ المضارع التام، والمدة تأخذ for.",n:"I have been working in digital transformation for ten years."},
+    {en:"I work in digital transformation.",v:"ok",why:"صحيح لكنه لا يفتح الحوار لسؤال تالٍ.",n:"I work in digital transformation, mainly with public sector clients."}
+   ]},
+  {them:{en:"Interesting. How long have you been doing that?",tr:"مثير. منذ متى تعملين في ذلك؟"},
+   opts:[
+    {en:"For about ten years, mostly in government HR.",v:"good",why:"for مع المدة، وإضافة السياق تُغني الجواب.",n:""},
+    {en:"Since ten years.",v:"bad",why:"since تحتاج نقطة بداية مثل 2016 لا مدة.",n:"For ten years."},
+    {en:"Ten years ago.",v:"bad",why:"ago تشير إلى نقطة انقضت والسؤال عن استمرار.",n:"For ten years now."}
+   ]},
+  {them:{en:"We should keep in touch. Are you on LinkedIn?",tr:"يجدر بنا البقاء على تواصل. هل لديك حساب لينكدإن؟"},
+   opts:[
+    {en:"Yes, I am. Let me give you my details.",v:"good",why:"جواب قصير مطابق للسؤال ثم مبادرة عملية.",n:""},
+    {en:"Yes, I have LinkedIn account.",v:"ok",why:"ناقص أداة التعريف a قبل LinkedIn account.",n:"Yes, I have a LinkedIn account."},
+    {en:"Yes, of course I am there since long time.",v:"bad",why:"since مع مدة غير محددة وترتيب مضطرب.",n:"Yes, I have been on LinkedIn for a long time."}
+   ]}
+ ]},
+{id:"T2",lvl:2,t:"في المطار: رحلة متأخرة",scene:"وصلتِ لمنفذ الصعود ووجدتِ الرحلة متأخرة والاتصال القادم قصير.",
+ turns:[
+  {them:{en:"I am afraid your flight is delayed by two hours.",tr:"للأسف رحلتك متأخرة ساعتين."},
+   opts:[
+    {en:"I have a connecting flight. Will I still make it?",v:"good",why:"تُقدّم المعلومة الحرجة ثم السؤال المباشر.",n:""},
+    {en:"Why the flight is delayed?",v:"bad",why:"السؤال يحتاج فعلاً مساعداً قبل الفاعل.",n:"Why is the flight delayed?"},
+    {en:"OK, no problem.",v:"ok",why:"مقبول لكنه يفقدك فرصة حل مشكلة الاتصال.",n:"OK. Could you check my connecting flight, please?"}
+   ]},
+  {them:{en:"Let me check. Which airport is your connection in?",tr:"دعني أتحقق. في أي مطار اتصالك؟"},
+   opts:[
+    {en:"It is in Istanbul, at seven twenty.",v:"good",why:"جواب مطابق مع الوقت بصيغة منطوقة.",n:""},
+    {en:"In Istanbul in the seven twenty.",v:"bad",why:"لا تُدخل the على الساعة، والوقت يأخذ at.",n:"In Istanbul, at seven twenty."},
+    {en:"Istanbul.",v:"ok",why:"مفهوم، وإضافة الوقت تُسرّع الحل.",n:"Istanbul, and the flight leaves at seven twenty."}
+   ]},
+  {them:{en:"That is tight. I can move you to a later connection at no cost.",tr:"الوقت ضيق. أستطيع نقلك لاتصال لاحق بلا كلفة."},
+   opts:[
+    {en:"That would be great. Could you confirm the new time?",v:"good",why:"قبول مؤدب مع طلب تأكيد مكتوب أو منطوق.",n:""},
+    {en:"Yes I want. Give me the ticket.",v:"bad",why:"صيغة آمرة تفتقر لأدوات التهذيب.",n:"Yes, please. Could I have the new ticket?"},
+    {en:"I think yes maybe.",v:"ok",why:"التردد يُطيل الإجراء ويضيّع الفرصة.",n:"Yes, please go ahead."}
+   ]},
+  {them:{en:"Done. Your new boarding pass will be sent to the app.",tr:"تم. ستُرسل بطاقة الصعود الجديدة للتطبيق."},
+   opts:[
+    {en:"Thank you for sorting that out.",v:"good",why:"شكر محدد على الإجراء لا شكر عام.",n:""},
+    {en:"Thanks God.",v:"bad",why:"العبارة الإنجليزية الصحيحة Thank God وهي غير مناسبة للسياق الخدمي.",n:"Thank you very much for your help."},
+    {en:"OK thanks.",v:"ok",why:"مقبول ومختزل في موقف قدّم فيه الموظف خدمة إضافية.",n:"Thank you, I appreciate your help."}
+   ]}
+ ]},
+{id:"T3",lvl:3,t:"اجتماع عمل: عرض حل تقني",scene:"عميل حكومي يسألك عن جدوى نظام تقترحينه.",
+ turns:[
+  {them:{en:"We already have a system. Why should we change it?",tr:"لدينا نظام بالفعل. لماذا نغيّره؟"},
+   opts:[
+    {en:"The current process takes four days. Our workflow reduces it to six hours.",v:"good",why:"الجواب يبدأ بالرقم الحالي ثم البديل، وهذه بنية إقناع.",n:""},
+    {en:"Because your system is very bad and old.",v:"bad",why:"الهجوم على وضع العميل يفقدك الاجتماع.",n:"The current system works, though the manual approval step slows the cycle."},
+    {en:"Our system is better and faster.",v:"ok",why:"ادعاء بلا رقم فلا يُقنع.",n:"Our workflow cuts the approval cycle by about 80%."}
+   ]},
+  {them:{en:"And what about training? Our staff resist new tools.",tr:"وماذا عن التدريب؟ موظفونا يقاومون الأدوات الجديدة."},
+   opts:[
+    {en:"That is a fair point. We assess readiness before rollout, so training targets the actual gap.",v:"good",why:"اعتراف بالاعتراض ثم إجراء محدد يعالجه.",n:""},
+    {en:"They must use it. It is management decision.",v:"bad",why:"التسلط يزيد المقاومة، وناقص أداة التعريف a.",n:"Adoption improves when staff are involved early rather than instructed."},
+    {en:"We will train them for sure.",v:"ok",why:"وعد عام بلا منهج.",n:"We run a two-hour session per team and measure adoption weekly."}
+   ]},
+  {them:{en:"How do you measure success after six months?",tr:"كيف تقيسون النجاح بعد ستة أشهر؟"},
+   opts:[
+    {en:"Three indicators: cycle time, adoption rate, and error rate.",v:"good",why:"جواب مرقّم يسهل تذكره ويظهر انضباطاً منهجياً.",n:""},
+    {en:"We measure if the people are happy with it.",v:"ok",why:"الرضا مؤشر واحد ضعيف بلا قياس كمي.",n:"We track satisfaction alongside cycle time and adoption."},
+    {en:"Success is when system is working good.",v:"bad",why:"ناقص أداة تعريف، وgood صفة في موضع ظرف.",n:"Success means the system works well against defined indicators."}
+   ]},
+  {them:{en:"Send me a proposal by Sunday.",tr:"أرسلي لي عرضاً قبل الأحد."},
+   opts:[
+    {en:"I will send it by Sunday morning and follow up on Monday.",v:"good",why:"التزام بموعد أدق من المطلوب مع متابعة معلنة.",n:""},
+    {en:"OK I send it Sunday.",v:"bad",why:"الفعل يحتاج will لأن الحديث عن التزام مستقبلي.",n:"OK, I will send it on Sunday."},
+    {en:"Sure, no problem.",v:"ok",why:"موافقة بلا تثبيت للموعد.",n:"Sure. You will have it by Sunday morning."}
+   ]}
+ ]},
+{id:"T4",lvl:4,t:"مقابلة قبول ماجستير",scene:"لجنة قبول تسألك عن دافعك وخطتك البحثية.",
+ turns:[
+  {them:{en:"Why do you want to join this programme?",tr:"لماذا ترغبين في الانضمام لهذا البرنامج؟"},
+   opts:[
+    {en:"I have spent ten years applying digital transformation in practice, and I now need the research methods to test what actually works.",v:"good",why:"يربط الخبرة بالحاجة الأكاديمية في جملة واحدة متصلة.",n:""},
+    {en:"Because I want to develop myself and learn new things.",v:"bad",why:"جواب عام يصلح لأي برنامج فلا يميّزك.",n:"Because this programme focuses on public sector transformation, which is exactly my field."},
+    {en:"I like studying and I want a certificate for my career.",v:"bad",why:"يضع الشهادة قبل المعرفة وهو ما تتحرز منه اللجان.",n:"I want the methodological grounding to evaluate transformation projects rigorously."}
+   ]},
+  {them:{en:"What would you research if you joined us?",tr:"ماذا ستبحثين لو انضممتِ إلينا؟"},
+   opts:[
+    {en:"I would examine how institutional readiness affects the success of digital projects in public agencies.",v:"good",why:"شرط ثانٍ صحيح مع سؤال بحثي محدد.",n:""},
+    {en:"I will research about digital transformation.",v:"bad",why:"research فعل متعدٍ بلا about، والموضوع فضفاض.",n:"I would research readiness assessment in public sector transformation."},
+    {en:"Maybe something about technology in government.",v:"ok",why:"الاتجاه صحيح والتحديد غائب.",n:"I would narrow it to readiness assessment before system procurement."}
+   ]},
+  {them:{en:"Your English test score is borderline. How will you cope with the reading load?",tr:"درجتك في اختبار اللغة على الحد. كيف ستتعاملين مع حجم القراءة؟"},
+   opts:[
+    {en:"I read abstracts in a fixed order: purpose, method, findings, limitations. That structure keeps my reading speed stable under pressure.",v:"good",why:"يحوّل نقطة الضعف إلى منهج معلن قابل للتحقق.",n:""},
+    {en:"My English is good actually, the test was not fair.",v:"bad",why:"الجدال مع نتيجة موثقة يُقرأ ضعفاً في الاستبصار.",n:"The score reflects my test speed rather than my reading comprehension, and I am addressing it directly."},
+    {en:"I will study English more before starting.",v:"ok",why:"وعد بلا منهج ولا مقياس.",n:"I am following a structured plan with weekly reading targets."}
+   ]},
+  {them:{en:"Do you have any questions for us?",tr:"هل لديك أسئلة لنا؟"},
+   opts:[
+    {en:"Yes. How are supervisors matched to students in the first term?",v:"good",why:"سؤال يظهر جدية أكاديمية ويخصك عملياً.",n:""},
+    {en:"No, everything is clear, thank you.",v:"ok",why:"مقبول ويهدر فرصة أثر أخير.",n:"Yes, one question: how early do students choose a research track?"},
+    {en:"Yes, how much is the salary after graduation?",v:"bad",why:"السؤال المالي في مقابلة قبول أكاديمي يُقرأ سوء تقدير للسياق.",n:"Yes, what career paths do your graduates usually take?"}
+   ]}
+ ]},
+{id:"T5",lvl:5,t:"مناقشة أكاديمية: نقد نتيجة",scene:"زميل باحث يعترض على نتيجة في ورقتك.",
+ turns:[
+  {them:{en:"Your results show correlation, but you talk about impact. Is that not a leap?",tr:"نتائجك تُظهر ارتباطاً وأنتِ تتحدثين عن أثر. أليس هذا تجاوزاً؟"},
+   opts:[
+    {en:"That is a fair challenge. The design supports association rather than causation, and I have revised the wording accordingly.",v:"good",why:"يقبل النقد ويصحح المصطلح دون تنازل عن العمل.",n:""},
+    {en:"No, my data is strong and it proves the impact.",v:"bad",why:"proves ادعاء قاطع لا يحمله تصميم ارتباطي.",n:"The data is consistent with an effect, though the design cannot establish causation."},
+    {en:"Maybe you are right, I am not sure about my results.",v:"bad",why:"التنازل الكامل يهدم موقفك بلا سبب علمي.",n:"You are right on the terminology; the finding itself remains robust as an association."}
+   ]},
+  {them:{en:"How would you strengthen the causal claim in future work?",tr:"كيف تُقوّين الادعاء السببي في عمل قادم؟"},
+   opts:[
+    {en:"A pre-post design with a comparison group would allow a stronger causal reading.",v:"good",why:"جواب منهجي محدد بمصطلحه الصحيح.",n:""},
+    {en:"I will collect more data next time.",v:"ok",why:"زيادة الحجم لا تُنشئ سببية بلا تغيير في التصميم.",n:"I would change the design rather than only the sample size."},
+    {en:"I would ask people if they feel the impact.",v:"bad",why:"الإدراك الذاتي لا يعالج مشكلة السببية.",n:"I would use a controlled comparison rather than self-reported perception."}
+   ]},
+  {them:{en:"And the sample was from one region only.",tr:"والعينة من منطقة واحدة فقط."},
+   opts:[
+    {en:"Yes, and I state that as a limitation: the findings cannot be generalised beyond similar agencies.",v:"good",why:"إعلان الحد بلغته الأكاديمية الصحيحة.",n:""},
+    {en:"But all regions are the same in this country.",v:"bad",why:"تعميم بلا دليل يُضعف الورقة أكثر من الحد نفسه.",n:"Regional variation is plausible, which is why I flag it as a limitation."},
+    {en:"Yes, it is a problem, sorry.",v:"ok",why:"الاعتذار لا يعالج، والصياغة الأكاديمية تُدرج الحد كجزء من العمل.",n:"Yes, and it is documented in the limitations section."}
+   ]}
+ ]},
+{id:"T6",lvl:6,t:"عرض مشروعك على مستثمر",scene:"مستثمر يسألك عن go2top في ثلاث دقائق.",
+ turns:[
+  {them:{en:"You have sixty seconds. What does your company do?",tr:"لديك ستون ثانية. ماذا تفعل شركتك؟"},
+   opts:[
+    {en:"go2top diagnoses institutional readiness before public entities invest in technology. Our first product scores readiness across defined dimensions.",v:"good",why:"جملتان: المشكلة والمنتج، بلا مقدمات.",n:""},
+    {en:"We are a consultancy that does many services in digital transformation and excellence.",v:"bad",why:"الاتساع بلا تحديد يقرأ غياب موضع سوقي.",n:"We do one thing: readiness diagnosis before technology investment."},
+    {en:"We help organisations to be better in digital things.",v:"bad",why:"لغة غير محددة تفقد المصداقية.",n:"We measure whether an entity is ready for a digital rollout before it spends."}
+   ]},
+  {them:{en:"Who pays for this, and why now?",tr:"من يدفع، ولماذا الآن؟"},
+   opts:[
+    {en:"Public and non-profit entities under transformation mandates. Budgets are already committed, and failed rollouts are the visible cost.",v:"good",why:"يحدد المشتري ثم يربط التوقيت بواقع الميزانيات.",n:""},
+    {en:"Everyone needs this service in the market.",v:"bad",why:"سوق الجميع يعني غياب المشتري المحدد.",n:"Our buyer is the transformation office in mid-size public entities."},
+    {en:"Government entities, I think they have budget.",v:"ok",why:"التخمين يُضعف الجواب، والرقم أو المرجع يقوّيه.",n:"Government entities with allocated transformation budgets."}
+   ]},
+  {them:{en:"What stops a big consultancy from doing the same?",tr:"ما يمنع بيت خبرة كبيراً من فعل الأمر ذاته؟"},
+   opts:[
+    {en:"Two things: our instrument is built on ten years inside government HR systems, and our price point serves entities they do not serve.",v:"good",why:"دفاع مبني على معرفة داخلية وموضع سعري.",n:""},
+    {en:"Nothing, but we are faster and cheaper.",v:"bad",why:"السعر وحده ليس حصناً تنافسياً.",n:"Our defensibility is domain data and access, not price alone."},
+    {en:"They are big and slow, so they will not care.",v:"ok",why:"صحيح جزئياً وغير كافٍ كحجة.",n:"They optimise for large contracts, which leaves our segment unserved."}
+   ]}
+ ]}
+];
+
+/* ===== تعلم مثل أهل اللغة: استماع وتكرار وقصة ===== */
+const NATIVE=[
+{id:"N1",lvl:1,t:"صباح عادي",
+ story:[{s:"I wake up early.",g:"أستيقظ مبكراً."},{s:"I make coffee and open my laptop.",g:"أُعدّ القهوة وأفتح حاسبي."},{s:"I check my messages for ten minutes.",g:"أتحقق من رسائلي عشر دقائق."},{s:"Then I start my first task.",g:"ثم أبدأ مهمتي الأولى."}],
+ shadow:["I wake up early.","I make coffee.","I check my messages.","I start my first task."],
+ recall:[{q:"What do you do first in the morning?",hint:"ابدئي بـ I wake up ..."},{q:"How long do you check messages?",hint:"استخدمي for ten minutes."}]},
+{id:"N2",lvl:2,t:"يوم لم يسر كما خُطط",
+ story:[{s:"Yesterday I planned to finish the report.",g:"أمس خططتُ لإنهاء التقرير."},{s:"The system crashed at nine.",g:"تعطل النظام التاسعة."},{s:"I called support and waited an hour.",g:"اتصلتُ بالدعم وانتظرتُ ساعة."},{s:"In the end, I finished at midnight.",g:"في النهاية أنهيته منتصف الليل."}],
+ shadow:["I planned to finish it.","The system crashed.","I waited an hour.","In the end, I finished it."],
+ recall:[{q:"What went wrong yesterday?",hint:"استخدمي الماضي البسيط: crashed، waited."},{q:"When did you finish?",hint:"ابدئي بـ I finished at ..."}]},
+{id:"N3",lvl:3,t:"شرح إنجاز",
+ story:[{s:"The department used paper forms for leave requests.",g:"كانت الإدارة تستخدم نماذج ورقية لطلبات الإجازة."},{s:"Each request took about four days.",g:"كان كل طلب يستغرق أربعة أيام."},{s:"I have built a digital form with an automated approval flow.",g:"بنيتُ نموذجاً رقمياً بمسار موافقة آلي."},{s:"Now the same request takes six hours.",g:"الآن يستغرق الطلب نفسه ست ساعات."}],
+ shadow:["It took about four days.","I have built a digital form.","Now it takes six hours.","The impact was measurable."],
+ recall:[{q:"What was the problem before?",hint:"استخدمي used to أو الماضي البسيط."},{q:"What is the result now?",hint:"استخدمي Now it takes ..."}]},
+{id:"N4",lvl:4,t:"وصف بيانات ورسم بياني",
+ story:[{s:"Adoption rose from 20% to 65% in four months.",g:"ارتفع التبنّي إلى خمسة وستين بالمئة خلال أربعة أشهر."},{s:"The sharpest increase occurred after the training week.",g:"وقعت أكبر زيادة بعد أسبوع التدريب."},{s:"Error rates fell by almost half.",g:"انخفضت معدلات الخطأ بما يقارب النصف."},{s:"The trend then levelled off.",g:"ثم استقر الاتجاه."}],
+ shadow:["Adoption rose sharply.","The increase occurred after training.","Error rates fell by half.","The trend levelled off."],
+ recall:[{q:"Describe the trend in one sentence.",hint:"استخدمي rose، fell، levelled off."},{q:"What caused the sharpest change?",hint:"استخدمي after the training week."}]},
+{id:"N5",lvl:5,t:"قراءة فقرة أكاديمية بصوت مسموع",
+ story:[{s:"Digital transformation is often treated as a procurement decision.",g:"يُعامل التحول الرقمي غالباً كقرار شرائي."},{s:"This framing overlooks organisational readiness.",g:"هذا التأطير يُغفل الجاهزية المؤسسية."},{s:"Evidence from twelve agencies suggests that readiness predicts adoption.",g:"تشير أدلة من اثنتي عشرة جهة إلى أن الجاهزية تتنبأ بالتبنّي."},{s:"Assessment should therefore precede investment.",g:"لذا ينبغي أن يسبق التقييمُ الاستثمار."}],
+ shadow:["This framing overlooks readiness.","Evidence suggests that readiness predicts adoption.","Assessment should precede investment."],
+ recall:[{q:"Summarise the paragraph in one sentence.",hint:"ابدئي بـ The paragraph argues that ..."},{q:"What is the practical implication?",hint:"استخدمي Assessment should ..."}]},
+{id:"N6",lvl:6,t:"جواب مقابلة كامل",
+ story:[{s:"The department processed leave requests on paper, which took four days.",g:"الموقف."},{s:"I was asked to shorten the cycle without new licences.",g:"المهمة."},{s:"I built a form with an automated approval flow and trained two teams.",g:"الإجراء."},{s:"As a result, the cycle dropped to six hours and adoption reached 92% in one month.",g:"الناتج."}],
+ shadow:["I was asked to shorten the cycle.","I built an automated approval flow.","As a result, the cycle dropped to six hours.","Adoption reached 92% in one month."],
+ recall:[{q:"Answer: Tell me about a process you improved.",hint:"اتبعي الترتيب: Situation، Task، Action، Result."},{q:"State the result with a number.",hint:"ابدئي بـ As a result ..."}]}
+];
+
+/* ===== وضع الانغماس: مواقف حياة واقعية ===== */
+const SCENES=[
+{id:"S1",lvl:2,t:"Hotel check-in",setting:"وصلتِ فندقاً في لندن بعد رحلة طويلة والحجز باسمك.",
+ steps:[
+  {them:"Good evening. Do you have a reservation?",model:"Good evening. Yes, I have a reservation under Al Zakari.",keys:["reservation","yes"],tip:"under + اسم العائلة هي الصيغة المعتادة."},
+  {them:"May I see your passport, please?",model:"Of course. Here you are.",keys:["here","of course","sure"],tip:"Here you are عند تسليم شيء باليد."},
+  {them:"Breakfast is served until ten. Would you like a wake-up call?",model:"Yes, please. At six thirty.",keys:["yes","six","please"],tip:"الوقت يأخذ at ولا يأخذ in."},
+  {them:"Your room is on the fourth floor. Anything else?",model:"Could you tell me the Wi-Fi password?",keys:["wi-fi","password","could"],tip:"Could you يفتح كل طلب بأدب."}
+ ]},
+{id:"S2",lvl:3,t:"Pharmacy visit",setting:"تحتاجين دواءً بلا وصفة، والصيدلي يسأل عن الأعراض.",
+ steps:[
+  {them:"Hello. How can I help you?",model:"I have a bad headache and a sore throat.",keys:["headache","throat","pain","have"],tip:"الأعراض تُقال بـ I have بلا حرف جر."},
+  {them:"How long have you had these symptoms?",model:"Since yesterday morning.",keys:["since","yesterday","for","two"],tip:"since مع نقطة بداية، وfor مع مدة."},
+  {them:"Are you allergic to anything?",model:"Yes, I am allergic to penicillin.",keys:["allergic","no","yes"],tip:"allergic to دائماً بحرف to."},
+  {them:"Take this twice a day after food. Any questions?",model:"How many days should I take it?",keys:["how","days","many","long"],tip:"سؤال المدة بـ How long أو How many days."}
+ ]},
+{id:"S3",lvl:3,t:"Client call",setting:"عميل يطلب تحديثاً على مشروع متأخر أسبوعاً.",
+ steps:[
+  {them:"Where are we on the dashboard?",model:"The data layer is done. The visuals will be ready by Thursday.",keys:["done","ready","thursday","will"],tip:"قدّمي المنجَز قبل المتبقي."},
+  {them:"That is a week later than we agreed.",model:"You are right, and I take responsibility. Here is the recovery plan.",keys:["right","responsibility","plan","sorry"],tip:"الاعتراف ثم الخطة، بلا تبريرات طويلة."},
+  {them:"What caused the delay?",model:"The source data had duplicate records, which required cleaning first.",keys:["data","because","required","duplicate"],tip:"السبب يُقال بلغة الحقائق لا بلغة الأشخاص."},
+  {them:"How do I know Thursday is realistic?",model:"I will send a short update every morning until delivery.",keys:["update","every","daily","send"],tip:"الشفافية المتكررة تعيد الثقة أسرع من الوعد الكبير."}
+ ]},
+{id:"S4",lvl:4,t:"University enquiry",setting:"تتصلين بقسم القبول للسؤال عن اشتراط اللغة.",
+ steps:[
+  {them:"Admissions, how can I help?",model:"I am enquiring about the language requirement for the master's programme.",keys:["language","requirement","master","enquir","ask"],tip:"enquire about صيغة رسمية للسؤال."},
+  {them:"Which programme exactly?",model:"The digital transformation programme starting next term.",keys:["digital","programme","term","transformation"],tip:"التحديد يقصّر المكالمة."},
+  {them:"We require an overall band of six with no section below five.",model:"So a five in writing would still be acceptable?",keys:["five","writing","acceptable","band"],tip:"إعادة الشرط بصياغتك تثبّت الفهم."},
+  {them:"Correct. Do you have a valid certificate?",model:"Not yet. I am sitting the test in September.",keys:["not yet","september","test","will"],tip:"sit a test بريطانية، وtake a test أشيع."}
+ ]},
+{id:"S5",lvl:5,t:"Conference small talk",setting:"استراحة قهوة في مؤتمر أكاديمي، وأمامك باحث من جامعة أخرى.",
+ steps:[
+  {them:"Was that your paper in the second session?",model:"Yes, it was. Did you catch the discussion at the end?",keys:["yes","it was","did you"],tip:"إعادة السؤال تحوّل المجاملة إلى حوار."},
+  {them:"I did. Your readiness measure was interesting. How did you validate it?",model:"Through a pilot with two agencies, followed by expert review.",keys:["pilot","review","validate","through"],tip:"جواب المنهج يُقال في عبارة واحدة مركزة."},
+  {them:"Have you thought about publishing it as an instrument paper?",model:"That is a good idea. Which journals would you suggest?",keys:["good idea","journal","suggest","which"],tip:"تحويل الاقتراح لسؤال يبني علاقة مهنية."},
+  {them:"I will send you two options by email.",model:"Thank you. I would appreciate that.",keys:["thank","appreciate"],tip:"I would appreciate that ختام مهني راقٍ."}
+ ]},
+{id:"S6",lvl:6,t:"IELTS speaking part 3",setting:"الممتحن ينتقل للأسئلة المجردة عن التقنية والعمل.",
+ steps:[
+  {them:"Do you think technology always improves public services?",model:"Not always. Technology improves services only when the organisation is ready to use it.",keys:["not always","only when","ready","depends"],tip:"ابدئي بموقف واضح ثم قيّديه بشرط."},
+  {them:"Why do some digital projects fail?",model:"Mainly because entities buy tools before assessing capability, so adoption stays low.",keys:["because","adoption","capability","before"],tip:"سبب واحد مشروح أقوى من ثلاثة أسباب مبتورة."},
+  {them:"How could governments reduce that risk?",model:"They could make readiness assessment a condition of funding.",keys:["could","assessment","condition","funding"],tip:"could مع المقترحات يحفظ التحفّظ المناسب."},
+  {them:"Is that realistic in the short term?",model:"To some extent. A pilot in a few agencies would be a reasonable first step.",keys:["to some extent","pilot","step","partly"],tip:"To some extent إجابة متوازنة تُقيّم عالياً."}
+ ]}
+];
+
+/* ===== الميدان: محاكي القراءة تحت الوقت ===== */
+const PASSAGES=[
+{id:"P1",t:"Readiness before procurement",
+ text:"Public agencies frequently approach digital transformation as a purchasing exercise. A budget is allocated, a platform is selected, and staff are informed after the contract is signed. A review of twelve agencies found that projects following this sequence reached an average adoption rate of 34% within one year. Where a readiness assessment preceded procurement, average adoption reached 71%. The assessment itself was inexpensive, accounting for less than 3% of total project cost. However, the review relied on self-reported adoption figures, and all twelve agencies operated within a single administrative region. The authors therefore argue that readiness assessment should be treated as a condition of funding rather than an optional preparatory step.",
+ qs:[
+  {q:"What is the main argument of the passage?",opts:["Digital platforms are too expensive for public agencies.","Readiness assessment should precede procurement decisions.","Staff should be informed before contracts are signed.","Adoption rates are impossible to measure reliably."],a:1,why:"الجملة الأخيرة تحمل الادعاء المركزي، وهي موضع الحجة في هذا النوع من النصوص."},
+  {q:"What was the adoption rate when assessment came first?",opts:["34%","3%","71%","12%"],a:2,why:"الرقم مذكور صريحاً، والبحث عنه لا يحتاج قراءة كاملة."},
+  {q:"Which limitation does the passage acknowledge?",opts:["Small budget allocation","Self-reported data and one region","Lack of staff training","Short assessment period"],a:1,why:"الحد يقع بعد however وهي كلمة الإشارة إلى الانعطاف."},
+  {q:"The word accounting for is closest in meaning to:",opts:["representing","explaining","calculating","reducing"],a:0,why:"account for بمعنى يشكّل نسبة من الكل."},
+  {q:"What does the passage NOT claim?",opts:["Assessment cost is low.","Adoption differed between the two sequences.","Assessment causes higher adoption in all contexts.","The evidence comes from twelve agencies."],a:2,why:"النص يقدّم ارتباطاً مع حدود صريحة ولا يدّعي سببية عامة."}
+ ]},
+{id:"P2",t:"The productivity of interruption",
+ text:"Knowledge workers report that fragmented attention is their main obstacle to output. In a study of 320 employees, participants were interrupted on average every eleven minutes and required more than twenty minutes to return to full concentration. Yet the same study observed that teams with the highest interruption rates were not always the least productive. Teams that clustered interruptions into defined windows produced comparable output to teams with fewer total interruptions. This suggests that predictability, rather than volume, drives the cost of interruption. The finding is limited by the fact that productivity was measured through task completion counts, which may favour routine work over complex analysis.",
+ qs:[
+  {q:"What does the study suggest drives the cost of interruption?",opts:["The total number of interruptions","The predictability of interruptions","The length of the working day","The size of the team"],a:1,why:"الجملة التي تبدأ بـ This suggests تحمل الاستنتاج المركزي."},
+  {q:"How long did full concentration take to return?",opts:["Eleven minutes","Twenty minutes or more","Three hundred and twenty minutes","Half a day"],a:1,why:"الرقم يُستخرج بالبحث المباشر عن الكلمة concentration."},
+  {q:"What limitation is stated?",opts:["The sample was too old.","Productivity measurement favoured routine tasks.","Interruptions were not counted.","The study lasted one day."],a:1,why:"الحد يقع في الجملة الأخيرة ويتعلق بأداة القياس."},
+  {q:"Clustered in this passage means:",opts:["removed","grouped together","reduced sharply","recorded"],a:1,why:"cluster تعني التجميع في مجموعة واحدة."},
+  {q:"Which statement matches the passage?",opts:["Fewer interruptions always mean higher output.","Some high-interruption teams matched low-interruption teams.","Interruptions had no measurable effect.","Complex analysis was measured accurately."],a:1,why:"النص يذكر تطابق الناتج بين الفريقين وهو موضع المفارقة."}
+ ]}
+];
+
+const BANK=[
+ {q:"Choose the correct form: The findings ___ that readiness matters.",opts:["suggests","suggest","suggesting","is suggesting"],a:1,why:"findings جمع فيأخذ الفعل بلا s."},
+ {q:"The study was limited ___ a single-region sample.",opts:["with","by","of","from"],a:1,why:"limited by هي الصيغة الثابتة في لغة الحدود."},
+ {q:"Adoption increased ___ 40% last year.",opts:["by","to","in","at"],a:0,why:"by مع مقدار الزيادة."},
+ {q:"Correlation does not ___ causation.",opts:["explain","imply","measure","reduce"],a:1,why:"العبارة المحفوظة في الكتابة العلمية imply causation."},
+ {q:"She asked me where the office ___.",opts:["is","was located","is located","locating"],a:2,why:"السؤال المنقول يستعيد ترتيب الجملة الخبرية."},
+ {q:"By the time we arrived, the session ___.",opts:["started","has started","had started","was starting"],a:2,why:"الأسبق من حدثين ماضيين يأخذ الماضي التام."},
+ {q:"___ the high cost, the project continued.",opts:["Although","Despite","Because","However"],a:1,why:"Despite تُتبع باسم لا بجملة."},
+ {q:"The data ___ collected through an online survey.",opts:["were","was being","was","have"],a:2,why:"المجهول في الماضي مع اسم يُعامل مفرداً يأخذ was."},
+ {q:"This paper ___ the relationship between readiness and adoption.",opts:["examines","examine","examining","is examine"],a:0,why:"الفاعل مفرد في الحاضر البسيط."},
+ {q:"I would appreciate ___ if you could confirm.",opts:["it","that","this","them"],a:0,why:"appreciate it if هي الصيغة الثابتة."},
+ {q:"Choose the academic alternative to get better:",opts:["boost","improve","go up","fix"],a:1,why:"improve هي المحيّدة المناسبة للسجل الأكاديمي."},
+ {q:"The results are ___ with previous studies.",opts:["consistent","similar","same","equal"],a:0,why:"consistent with هي الصيغة الأكاديمية للتوافق."},
+ {q:"He has worked here ___ 2016.",opts:["for","since","from","during"],a:1,why:"since مع نقطة بداية."},
+ {q:"We need to ___ the root cause first.",opts:["figure out","figure","figure on","figure in"],a:0,why:"figure out تعني الوصول إلى الفهم."},
+ {q:"___, readiness should be assessed before purchase.",opts:["Overall","Moreover","Whereas","Although"],a:0,why:"Overall تفتح جملة الاستنتاج."},
+ {q:"The sample ___ 240 employees.",opts:["included","was included","including","include"],a:0,why:"الفاعل sample مع فعل معلوم في الماضي."},
+ {q:"If the budget increased, we ___ two analysts.",opts:["will hire","would hire","hired","hire"],a:1,why:"الشرط الثاني يأخذ would في الجواب."},
+ {q:"Please ___ the invoice to my email.",opts:["send","sent","sending","sends"],a:0,why:"الأمر يأخذ الفعل مجرداً."},
+ {q:"The main ___ of the study concerns procurement policy.",opts:["implication","implicate","implicated","implicative"],a:0,why:"الموضع يطلب اسماً بعد أداة التعريف."},
+ {q:"Adoption reached 92% ___ one month.",opts:["in","on","at","since"],a:0,why:"in مع المدة التي حدث خلالها الفعل."}
+];
+
+/* ===== هيكل خطة 90 يوماً ===== */
+const WEEKS=[
+ {w:1,lvl:1,focus:"فعل be والأسماء والأداة",target:"ست جُمَل صحيحة عن نفسك بلا تردد",measure:"تسجيل صوتي دقيقة واحدة بلا توقف"},
+ {w:2,lvl:1,focus:"الحاضر البسيط والسؤال والنفي",target:"وصف يومك في عشر جُمَل وخمسة أسئلة",measure:"اختبار الدرس بنسبة 80% أو أعلى"},
+ {w:3,lvl:2,focus:"الماضي البسيط والشاذ",target:"سرد حدث مضى في ثماني جُمَل",measure:"كتابة قصة قصيرة ومراجعتها بقائمة الأخطاء"},
+ {w:4,lvl:2,focus:"المستقبل والمقارنة والكميات",target:"شرح خطة قادمة ومقارنة خيارين",measure:"محادثة السيناريو الثاني بلا خيارات خاطئة"},
+ {w:5,lvl:3,focus:"المضارع التام والخبرة",target:"جملة خبرة مهنية جاهزة للمقابلات",measure:"تسجيل جملة الخبرة وتصحيحها ثلاث مرات"},
+ {w:6,lvl:3,focus:"المودالات والطلب المهذب",target:"صياغة خمسة طلبات مهنية",measure:"كتابة بريد قصير بلغة مهنية"},
+ {w:7,lvl:3,focus:"الروابط والأفعال المركبة",target:"فقرة متصلة المعنى من ست جُمَل",measure:"استخدام أربعة روابط في فقرة واحدة"},
+ {w:8,lvl:4,focus:"المبني للمجهول وجُمَل الوصل",target:"وصف إجراء بصيغة تقرير",measure:"تحويل عشر جُمَل معلومة إلى مجهولة"},
+ {w:9,lvl:4,focus:"الشروط والكلام المنقول",target:"نقل نقاش اجتماع في خمس جُمَل",measure:"محادثة السيناريو الرابع بلا خيار خاطئ"},
+ {w:10,lvl:5,focus:"السجل الأكاديمي والاسمية",target:"تحويل عشر جُمَل محكية إلى أكاديمية",measure:"مراجعة ملخّص بحثي واحد أسبوعياً"},
+ {w:11,lvl:5,focus:"التحفّظ والتماسك",target:"فقرة أكاديمية من خمس جُمَل بترتيبها",measure:"كتابة فقرة تحمل ادعاءً ودليلاً وحداً"},
+ {w:12,lvl:6,focus:"القراءة تحت الوقت",target:"نص أكاديمي في تسع دقائق مع خمس أسئلة",measure:"محاكي الميدان بنسبة 70% أو أعلى"},
+ {w:13,lvl:6,focus:"عرض المشروع والمقابلة",target:"عرض ستين ثانية وجواب STAR كامل",measure:"تسجيل العرض وجواب المقابلة بلا قراءة"}
+];
+
+const DAYPLAN={
+ 30:[["مفردات",8],["قاعدة واحدة",7],["استماع وتكرار",8],["مراجعة",7]],
+ 45:[["مفردات",10],["قاعدة واحدة",10],["استماع وتكرار",10],["محادثة",8],["مراجعة",7]],
+ 60:[["مفردات",12],["قاعدة واحدة",12],["استماع وتكرار",12],["محادثة",12],["قراءة",7],["مراجعة",5]],
+ 90:[["مفردات",15],["قاعدة واحدة",15],["استماع وتكرار",15],["محادثة",15],["قراءة موقوتة",20],["مراجعة",10]],
+ 120:[["مفردات",18],["قاعدة واحدة",18],["استماع وتكرار",20],["محادثة",20],["قراءة موقوتة",25],["كتابة",12],["مراجعة",7]]
+};
+
+/* ===== محادثات مهنية إضافية تُضاف لمدرب المحادثة ===== */
+TALKS.push(
+{id:"T7",lvl:4,t:"مقابلة وظيفية سلوكية",scene:"لجنة توظيف تسأل أسئلة سلوكية عن خبرتك العملية.",
+ turns:[
+  {them:{en:"Tell me about a time you had to deliver under an unrealistic deadline.",tr:"حدّثيني عن وقت اضطررتِ فيه للتسليم في موعد غير واقعي."},
+   opts:[
+    {en:"We had four days to digitise a leave process. I cut the scope to one form and one approval path, delivered on day three, and added the rest later.",v:"good",why:"موقف ثم قرار محدد ثم ناتج ثم معالجة الباقي، وهذا هيكل STAR كامل.",n:""},
+    {en:"It happens a lot in government work, so I am used to pressure.",v:"bad",why:"جواب عام بلا واقعة، واللجنة تقيس السلوك لا الرأي.",n:"One example: we had four days to digitise a leave process, so I reduced the scope and delivered the core first."},
+    {en:"I worked extra hours until it was finished.",v:"ok",why:"يُظهر الجهد ولا يُظهر التفكير في الأولويات.",n:"I reduced the scope to the critical path rather than extending my hours."}
+   ]},
+  {them:{en:"What did you learn from that?",tr:"ماذا تعلّمتِ من ذلك؟"},
+   opts:[
+    {en:"That scope, not effort, is the variable you control under a fixed deadline.",v:"good",why:"درس مصوغ في جملة واحدة قابلة للتذكر.",n:""},
+    {en:"I learned to work faster and be more organised.",v:"bad",why:"عبارة عامة تُقال في كل مقابلة فلا تُميّز.",n:"I learned to negotiate scope early instead of absorbing the pressure."},
+    {en:"I learned that deadlines are usually flexible.",v:"bad",why:"يُقرأ استهانةً بالالتزام أمام لجنة توظيف.",n:"I learned to agree the minimum viable deliverable before the work starts."}
+   ]},
+  {them:{en:"Tell me about a disagreement with a manager.",tr:"حدّثيني عن خلاف مع مدير."},
+   opts:[
+    {en:"My manager wanted a new licence; I showed a two-week internal build with the same outcome, and we tested both before deciding.",v:"good",why:"خلاف يُحسم بالبيانات والتجربة لا بالسلطة أو المجاملة.",n:""},
+    {en:"I do not usually disagree with managers.",v:"bad",why:"تجنّب السؤال يقرأ ضعفاً في المصارحة المهنية.",n:"I disagree when the evidence differs, and I take it to a test rather than a debate."},
+    {en:"I told him he was wrong and I was right in the end.",v:"bad",why:"صياغة تفتقر للنبرة المهنية ولا تشرح كيف حُسم الخلاف.",n:"We resolved it with a short pilot rather than an argument."}
+   ]},
+  {them:{en:"Why should we choose you over a candidate with a Western degree?",tr:"لماذا نختارك على مرشح بشهادة غربية؟"},
+   opts:[
+    {en:"Because I have run these systems inside Saudi government entities for ten years, and that context is difficult to acquire from outside.",v:"good",why:"يبني الميزة على ما لا يُنقل بالشهادة وهو السياق والخبرة الداخلية.",n:""},
+    {en:"Because I work harder than most candidates.",v:"ok",why:"ادعاء غير قابل للتحقق.",n:"Because my ten years inside these entities give me context a newcomer needs years to build."},
+    {en:"I do not know, that is your decision.",v:"bad",why:"يُقرأ غياب ثقة، والسؤال فرصة لعرض الميزة.",n:"My advantage is domain context: ten years inside the entities you serve."}
+   ]}
+ ]},
+{id:"T8",lvl:5,t:"التفاوض على النطاق والسعر",scene:"عميل يطلب خصماً كبيراً ويريد النطاق نفسه.",
+ turns:[
+  {them:{en:"Your quote is 30% above our budget. Can you match it?",tr:"عرضك أعلى بثلاثين بالمئة من ميزانيتنا. هل يمكنك مطابقتها؟"},
+   opts:[
+    {en:"I can work within your budget if we reduce the scope. Which of the four deliverables matters least to you?",v:"good",why:"يحمي السعر بربطه بالنطاق ويعيد القرار للعميل.",n:""},
+    {en:"Yes, I can give you 30% off.",v:"bad",why:"تنازل فوري يُسقط قيمة العمل ويُسسّ لتفاوض لاحق أصعب.",n:"I can meet the budget at a reduced scope rather than a reduced rate."},
+    {en:"No, my price is fixed.",v:"ok",why:"يحمي السعر ويغلق الحوار بلا بديل.",n:"The rate is fixed, though the scope is negotiable."}
+   ]},
+  {them:{en:"We need all four, and we need them by October.",tr:"نحتاج الأربعة كلها، وقبل أكتوبر."},
+   opts:[
+    {en:"Then the honest answer is that the budget does not cover the timeline. I can phase it: two deliverables now, two next quarter.",v:"good",why:"صراحة مع بديل عملي بدل الرفض المجرد.",n:""},
+    {en:"I will try my best to do everything.",v:"bad",why:"وعد يفوق القدرة وهو أسرع طريق لفقد العميل لاحقاً.",n:"I would rather phase the work than promise a timeline I cannot hold."},
+    {en:"That is impossible.",v:"ok",why:"صحيح المعنى وقاسي الصياغة بلا مخرج.",n:"That is not feasible in one phase, though a two-phase plan works."}
+   ]},
+  {them:{en:"If we agree on phases, what do we get first?",tr:"إن اتفقنا على المراحل، فما نحصل عليه أولاً؟"},
+   opts:[
+    {en:"The diagnosis and the readiness report, because every later decision depends on them.",v:"good",why:"يرتّب المراحل بمنطق التبعية لا بمنطق السهولة.",n:""},
+    {en:"Whatever you prefer to start with.",v:"ok",why:"يترك القيادة المهنية للعميل في قرار فنّي.",n:"I would recommend starting with the diagnosis, since it drives the rest."},
+    {en:"The training, because it is the fastest to deliver.",v:"bad",why:"التدريب قبل التشخيص يدرّب على ما قد يتغيّر.",n:"Diagnosis first, then training built on what it reveals."}
+   ]}
+ ]},
+{id:"T9",lvl:6,t:"عرض على مجلس إدارة واعتراض حاد",scene:"عضو مجلس يعترض على نتائج مشروعك في اجتماع رسمي.",
+ turns:[
+  {them:{en:"Your report claims 92% adoption. I find that hard to believe.",tr:"تقريرك يزعم تبنّياً بنسبة اثنين وتسعين بالمئة. أجد ذلك صعب التصديق."},
+   opts:[
+    {en:"It is a system log figure, not a survey: 92% of eligible staff submitted at least one request through the platform.",v:"good",why:"يحدد مصدر الرقم وتعريفه، وهذا ما يُسكت الشك المشروع.",n:""},
+    {en:"The number is correct, I checked it myself.",v:"bad",why:"التأكيد الشخصي لا يقوم مقام تعريف المقياس.",n:"The figure comes from system logs, and here is how adoption was defined."},
+    {en:"Maybe the number is a bit optimistic.",v:"bad",why:"التراجع بلا سبب يُسقط ثقة المجلس في التقرير كله.",n:"The figure is defensible; let me show the definition and the source."}
+   ]},
+  {them:{en:"And what about the staff who never used it again after the first week?",tr:"وماذا عن الموظفين الذين لم يستخدموه بعد الأسبوع الأول؟"},
+   opts:[
+    {en:"That is the right question. Sustained use was 74%, and the drop concentrated in two departments with older devices.",v:"good",why:"يعترف بجدة السؤال ويقدّم الرقم الأضعف بنفسه مع تفسيره.",n:""},
+    {en:"Most people used it more than once.",v:"ok",why:"مبهم في موضع يحتاج رقماً.",n:"Sustained use was 74%, and I can show the breakdown by department."},
+    {en:"We did not measure that.",v:"bad",why:"غياب القياس في مؤشر جوهري يُقرأ ثغرة في التقرير.",n:"We measured it: 74% used it beyond the first week."}
+   ]},
+  {them:{en:"So what do you want from this board today?",tr:"فماذا تريدين من المجلس اليوم؟"},
+   opts:[
+    {en:"One decision: approve device replacement in those two departments, and I will report the effect in sixty days.",v:"good",why:"طلب واحد محدد مع موعد قياس، وهذا ما يستوعبه المجلس.",n:""},
+    {en:"Your support for the project in general.",v:"bad",why:"طلب فضفاض لا يمكن للمجلس التصويت عليه.",n:"A single approval: device replacement in two departments."},
+    {en:"More budget for the next phase.",v:"ok",why:"طلب مالي بلا حدّ ولا مقياس أثر.",n:"Approval of a defined amount for device replacement, measured in sixty days."}
+   ]}
+ ]},
+{id:"T10",lvl:5,t:"متابعة بعد لقاء شبكي",scene:"التقيتِ باحثاً في مؤتمر ووعدك بمقدمة لمشرف محتمل.",
+ turns:[
+  {them:{en:"Good to hear from you. Remind me what you are looking for.",tr:"يسرّني سماعك. ذكّريني بما تبحثين عنه."},
+   opts:[
+    {en:"A supervisor working on public sector digital adoption. You mentioned a colleague at your department.",v:"good",why:"يذكّر بالسياق ويحدد الطلب في جملتين.",n:""},
+    {en:"Any opportunity in your university would be great.",v:"bad",why:"الطلب المفتوح يُصعّب المساعدة ويُنسي المتلقي.",n:"A supervisor in public sector digital adoption, ideally the colleague you mentioned."},
+    {en:"I am looking for a supervisor.",v:"ok",why:"صحيح ومختزل بلا تخصص ولا ربط باللقاء.",n:"A supervisor in my area: digital adoption in public agencies."}
+   ]},
+  {them:{en:"I can introduce you. Send me something short I can forward.",tr:"أستطيع تقديمك. أرسلي شيئاً قصيراً يمكنني تمريره."},
+   opts:[
+    {en:"I will send a five-line summary today: my background, the research question, and what I am asking for.",v:"good",why:"يحدد المحتوى والموعد فيسهّل التمرير.",n:""},
+    {en:"I will send my full CV and proposal.",v:"ok",why:"الحجم الكبير يُعطّل التمرير السريع.",n:"I will send five lines now and the full proposal on request."},
+    {en:"Thank you, I will send something soon.",v:"bad",why:"بلا موعد ولا وصف، والوعد الغامض يُنسى.",n:"I will send a five-line summary before the end of today."}
+   ]},
+  {them:{en:"Good. And no pressure, but he replies faster to concrete questions.",tr:"جيد. وبلا إلحاح، لكنه يرد أسرع على أسئلة محددة."},
+   opts:[
+    {en:"Understood. I will end with one question: whether he supervises applied readiness studies.",v:"good",why:"يترجم النصيحة إلى إجراء واحد محدد.",n:""},
+    {en:"I will write a long email explaining everything about my project.",v:"bad",why:"يخالف النصيحة التي أُعطيت قبل سطر.",n:"I will keep it to one concrete question."},
+    {en:"Thanks for the tip.",v:"ok",why:"شكر بلا تطبيق للنصيحة.",n:"Thank you. I will close with a single concrete question."}
+   ]}
+ ]}
+);
+
+/* ===== بنك أسئلة المقابلات ===== */
+const INTERVIEW=[
+{cat:"أكاديمي",q:"Tell me about yourself.",test:"يقيس قدرتك على ضبط سيرتك في ستين ثانية بلا استطراد.",
+ skeleton:"من أنا الآن، ثم الخبرة بالأرقام، ثم لماذا هذا البرنامج، ثم إلى أين.",
+ model:"I am a digital transformation practitioner with ten years in government HR systems. I have built more than twenty internal systems, and I now run a consultancy that assesses institutional readiness before entities invest in technology. I am applying because I need research methods to test what I have observed in practice.",
+ phrases:["I am a ... with ten years in ...","I have built ...","I am applying because ..."]},
+{cat:"أكاديمي",q:"Why this programme and why now?",test:"يقيس معرفتك بالبرنامج تحديداً لا رغبتك في الدراسة عموماً.",
+ skeleton:"سمة محددة في البرنامج، ثم حاجتك المهنية، ثم التوقيت.",
+ model:"The programme combines public sector policy with information systems, which matches my field exactly. After ten years of applied work, my limitation is methodological rather than technical, and this is the point at which formal training adds most value.",
+ phrases:["The programme combines ... which matches ...","My limitation is methodological rather than technical."]},
+{cat:"أكاديمي",q:"What would you research, and why does it matter?",test:"يقيس تحديد سؤال بحثي قابل للتنفيذ وربطه بأثر.",
+ skeleton:"السؤال في جملة، ثم الفجوة، ثم الأثر العملي.",
+ model:"I would examine whether institutional readiness predicts the success of digital rollouts in public agencies. Most published work evaluates tools rather than the conditions that receive them. If readiness predicts outcomes, assessment becomes a funding condition rather than an optional step.",
+ phrases:["I would examine whether ...","Most published work evaluates ... rather than ...","If ... then ..."]},
+{cat:"أكاديمي",q:"Your language test score is borderline. How will you cope?",test:"يقيس استبصارك بنقطة ضعف موثقة وخطتك لمعالجتها.",
+ skeleton:"إقرار محدد، ثم منهج مكتوب، ثم مقياس.",
+ model:"The score reflects my reading speed under timed conditions rather than my comprehension. I read abstracts in a fixed order: purpose, method, findings, limitations. I now complete an academic passage with five questions in nine minutes, and I track that weekly.",
+ phrases:["The score reflects ... rather than ...","I read ... in a fixed order.","I track that weekly."]},
+{cat:"أكاديمي",q:"How will you fund your studies?",test:"يقيس واقعية خطتك المالية دون تفاصيل خاصة.",
+ skeleton:"المصدر الأساسي، ثم البديل، ثم أثر ذلك على الالتزام الزمني.",
+ model:"My consultancy income covers the tuition, and I have structured client work around the academic calendar so that term time stays protected.",
+ phrases:["... covers the tuition","I have structured ... around ..."]},
+{cat:"أكاديمي",q:"Do you have questions for us?",test:"يقيس جدّيتك بنوع السؤال لا بوجوده.",
+ skeleton:"سؤال واحد عن الإشراف أو المسار البحثي.",
+ model:"Yes, one question: how early in the programme do students choose a supervisor, and how much weight does the department place on applied research?",
+ phrases:["Yes, one question: ...","how much weight does ... place on ...?"]},
+{cat:"وظيفي",q:"Tell me about a time you failed.",test:"يقيس الصدق والقدرة على استخلاص درس قابل للتطبيق.",
+ skeleton:"فشل حقيقي محدد، ثم السبب الذي تملكينه، ثم التغيير الذي أحدثتِه.",
+ model:"I launched a form for six departments at once. Two had no reliable devices, adoption stalled at 40%, and I had to withdraw and restart. The cause was mine: I skipped the device check. Since then no rollout starts without a readiness check, and that check became a product.",
+ phrases:["The cause was mine: I skipped ...","Since then no ... starts without ..."]},
+{cat:"وظيفي",q:"What is your greatest weakness?",test:"يقيس الوعي الذاتي، ويكشف الأجوبة المحفوظة المزيفة.",
+ skeleton:"ضعف حقيقي غير قاتل للوظيفة، ثم الإجراء الذي يحدّه.",
+ model:"I take on more scope than I should when I find the problem interesting. I now cap each engagement at four deliverables in writing before it starts, which forces the conversation early.",
+ phrases:["I take on more ... than I should","I now cap ... in writing"]},
+{cat:"وظيفي",q:"Walk me through your most significant achievement.",test:"يقيس قدرتك على تقديم ناتج مرقّم لا سرد جهد.",
+ skeleton:"الموقف، المهمة، الإجراء، الناتج بالأرقام، ثم الأثر الممتد.",
+ model:"A leave process took four days on paper. I was asked to shorten it without new licences. I built a form with an automated approval flow and trained two teams. The cycle dropped to six hours, adoption reached 92% in one month, and the pattern was reused in three other departments.",
+ phrases:["I was asked to ... without ...","The cycle dropped to ...","the pattern was reused in ..."]},
+{cat:"وظيفي",q:"How do you handle a stakeholder who resists change?",test:"يقيس أسلوبك في الإقناع دون سلطة مباشرة.",
+ skeleton:"سبب المقاومة، ثم إجراء يعالج السبب، ثم دليل من واقعة.",
+ model:"Resistance is usually about workload rather than technology. I ask what the new tool removes from their day, and I start with the step they hate most. In one department that was the paper signature, and adoption followed without any mandate.",
+ phrases:["Resistance is usually about ... rather than ...","I start with the step they hate most."]},
+{cat:"وظيفي",q:"Where do you see yourself in five years?",test:"يقيس اتساق الطموح مع الدور المعروض.",
+ skeleton:"الدور، ثم القدرة التي ستُبنى، ثم الربط بالجهة.",
+ model:"Running a readiness practice that public entities use as a standard step, and publishing the instrument behind it. The research training is the missing part of that path.",
+ phrases:["Running a ... that ... use as a standard step","The ... is the missing part of that path."]},
+{cat:"وظيفي",q:"Why are you leaving your current role?",test:"يقيس نبرتك تجاه جهة سابقة، وأي سلبية تُسجَّل ضدك.",
+ skeleton:"سبب موجّه للأمام، بلا نقد لأشخاص.",
+ model:"I reached the limit of what I could change from inside a single entity. Consultancy lets me apply the same method across several, and the master's supports it with method.",
+ phrases:["I reached the limit of what I could change from ...","... lets me apply the same method across ..."]},
+{cat:"وظيفي",q:"What salary range are you expecting?",test:"يقيس استعدادك وتماسكك، والرقم المبكر يُضعف موقفك.",
+ skeleton:"تأجيل مؤدب، ثم ربط بالنطاق، ثم سؤال عن النطاق المعتمد.",
+ model:"I would rather understand the scope first. Once the deliverables are clear, I can give a range with confidence. May I ask what band this role sits in?",
+ phrases:["I would rather understand the scope first.","May I ask what band this role sits in?"]},
+{cat:"وظيفي",q:"Describe a project that failed to get approval.",test:"يقيس تعاملك مع الرفض المؤسسي.",
+ skeleton:"الطلب، سبب الرفض، ما فعلتِه بعده.",
+ model:"A dashboard proposal was rejected on cost. I rebuilt a smaller version with existing licences, ran it for one department, and the numbers made the second request straightforward.",
+ phrases:["... was rejected on cost.","the numbers made the second request straightforward."]}
+];
+
+/* ===== محاكي المحادثة المقنّنة ===== */
+const IELTS={
+ part1:[
+  {q:"Where do you live, and what do you like about it?",tip:"جملتان: المكان، ثم سبب واحد محدد."},
+  {q:"Do you work or are you a student?",tip:"العمل، ثم جملة عن مهمة يومية واحدة."},
+  {q:"What kind of technology do you use at work?",tip:"اسم الأداة، ثم ما تفعله بها."},
+  {q:"Do you prefer working alone or in a team?",tip:"موقف واضح، ثم سبب، ثم استثناء."},
+  {q:"How do you usually spend your weekends?",tip:"نشاطان بأزمنة الحاضر البسيط."},
+  {q:"Have you learned any new skills recently?",tip:"المضارع التام، ثم مثال."},
+  {q:"Do you read more on paper or on screen?",tip:"تفضيل، ثم سبب عملي."},
+  {q:"What was the last course you took?",tip:"الماضي البسيط، ثم فائدة واحدة."}
+ ],
+ part2:[
+  {card:"Describe a project you are proud of.",bullets:["what the project was","what your role was","what problems you faced","and explain why you are proud of it"],
+   model:"I would like to talk about a leave request system I built for a government department. My role covered the design and the automation, and I trained two teams myself. The main problem was resistance from staff who had used paper for years, so I started with the step they disliked most. I am proud of it because the cycle went down to six hours and other departments asked for the same pattern.",
+   tip:"دقيقة تحضير، ثم حديث متصل دقيقتان. اتبعي النقاط بالترتيب."},
+  {card:"Describe a time you had to learn something quickly.",bullets:["what you learned","why you needed it quickly","how you did it","and how it turned out"],
+   model:"I had to learn Power Automate in one week to meet a deadline. I needed it because the approval flow was the bottleneck and no licence was available for another tool. I learned by rebuilding a live process step by step rather than watching full courses. It turned out well: the flow ran without failure for a year.",
+   tip:"استخدمي الماضي البسيط، وأنهي بجملة ناتج."},
+  {card:"Describe a decision you found difficult.",bullets:["what the decision was","why it was difficult","what you decided","and what happened next"],
+   model:"The decision was whether to leave a stable government role to build a consultancy. It was difficult because the income was predictable and the timing was uncertain. I decided to start while employed and register the entity once the first clients signed. What happened next was slower but far less risky.",
+   tip:"احتفظي بالبنية الزمنية ولا تقفزي للنتيجة مبكراً."},
+  {card:"Describe a piece of technology you find useful.",bullets:["what it is","how often you use it","what you use it for","and why it is useful"],
+   model:"The tool I rely on most is a low-code app platform. I use it almost every working day, mainly to replace paper forms with automated flows. It is useful because it turns a two-week development request into a two-day build, which changes what a small team can promise.",
+   tip:"اربطي الفائدة برقم أو مقارنة."},
+  {card:"Describe an organisation you would like to work with.",bullets:["what it does","how you know about it","what you would do there","and why it appeals to you"],
+   model:"I would like to work with a public transformation office that sets standards rather than buying tools. I know about this model from projects where the office reviewed our readiness reports. I would build the assessment instrument they apply across entities. It appeals to me because the effect is systemic rather than local.",
+   tip:"استخدمي would لأن الحديث افتراضي."}
+ ],
+ part3:[
+  {topic:"Technology and public services",qs:[
+   {q:"Does technology always improve public services?",model:"Not always. It improves services only when the organisation is ready to use it, and readiness is rarely assessed before purchase."},
+   {q:"Why do some digital projects fail?",model:"Mainly because entities buy tools before assessing capability, so adoption stays low and the cost becomes visible before the benefit."},
+   {q:"How could governments reduce that risk?",model:"They could make readiness assessment a condition of funding, starting with a pilot in a few agencies rather than a national rule."}]},
+  {topic:"Work and skills",qs:[
+   {q:"Are practical skills more valuable than formal qualifications?",model:"They serve different purposes. Practical skills get work done, while qualifications give the methods to know whether it worked."},
+   {q:"Should employers pay for training?",model:"To some extent. Training that serves the role is a business cost, though the individual gains a transferable asset as well."},
+   {q:"Will automation reduce the number of jobs?",model:"It will change their content more than their number, and the risk falls unevenly on routine roles."}]},
+  {topic:"Education and research",qs:[
+   {q:"Should research always have a practical application?",model:"Not necessarily. Applied research answers current questions, while basic research creates the concepts later applications depend on."},
+   {q:"Is it better to study while working?",model:"For applied fields it usually is, because the work supplies the cases the study explains."},
+   {q:"How can universities serve the public sector better?",model:"By publishing instruments that agencies can use directly, rather than papers written mainly for other researchers."}]}
+ ],
+ phrases:{
+  "كسب وقت":["That is an interesting question.","Let me think about that for a moment.","I have not considered that before, though I would say ..."],
+  "إبداء رأي":["From my perspective, ...","I would argue that ...","My view is that ..."],
+  "تحفّظ":["To some extent, ...","It depends on the context, but broadly ...","That is often true, although ..."],
+  "توضيح":["What I mean is ...","In other words, ...","To put it differently, ..."],
+  "تصحيح النفس":["Sorry, what I meant was ...","Let me rephrase that."],
+  "طلب إعادة":["Could you repeat the question, please?","Do you mean ... or ...?"]
+ }
+};
+
+/* ===== الكتابة ===== */
+const WRITING=[
+{id:"W1",lvl:3,t:"بريد مهني: طلب تمديد موعد",brief:"اكتبي بريداً لمشرف أكاديمي تطلبين فيه تمديد موعد تسليم أسبوعاً واحداً، مع سبب واحد وخطة استدراك.",
+ words:"90 إلى 120 كلمة",
+ checklist:["سطر موضوع محدد","سبب واحد بلا تبريرات متعددة","موعد بديل مقترح بالتاريخ","التزام بما سيُسلَّم في الموعد الأصلي","خاتمة مهنية"],
+ model:"Subject: Request to extend the submission date for Assignment 2\n\nDear Dr Ahmed,\n\nI am writing to request a one-week extension for Assignment 2, currently due on 14 March. The dataset I depend on was released later than expected, and cleaning it has taken longer than planned.\n\nI can submit the literature section on the original date and the full analysis by 21 March. If that is acceptable, I will confirm the timeline in writing.\n\nThank you for considering the request.\n\nKind regards,\nHaneen Al Zakari",
+ traps:["استخدام I want بدل I am writing to request","تقديم أكثر من سبب فيقرأ اعتذاراً ضعيفاً","إغفال التاريخ البديل"]},
+{id:"W2",lvl:3,t:"بريد مهني: متابعة عميل صامت",brief:"اكتبي بريد متابعة لعميل لم يرد على عرضك منذ أسبوعين، بلا إلحاح وبقيمة مضافة.",
+ words:"70 إلى 100 كلمة",
+ checklist:["إشارة قصيرة للسياق السابق","معلومة أو قيمة جديدة في سطر","سؤال واحد يسهل الرد عليه","بديل واضح إن كان التوقيت غير مناسب"],
+ model:"Subject: Readiness assessment proposal, following up\n\nDear Mr Salem,\n\nI am following up on the proposal I sent on 3 May. Since then we have completed a similar assessment for a mid-size entity, and the readiness report took eight working days rather than twelve.\n\nWould a short call this week be useful, or should I follow up after your budget cycle closes?\n\nKind regards,\nHaneen Al Zakari",
+ traps:["Just checking in وهي عبارة بلا قيمة","تكرار العرض كاملاً","سؤال مفتوح يصعب الرد عليه"]},
+{id:"W3",lvl:5,t:"فقرة أكاديمية كاملة",brief:"اكتبي فقرة واحدة تحمل ادعاءً ودليلاً وتحفّظاً واستنتاجاً عن علاقة الجاهزية المؤسسية بنجاح التحول الرقمي.",
+ words:"110 إلى 150 كلمة",
+ checklist:["جملة موضوع تحمل الادعاء","دليل برقم أو مرجع","رابط تخصيص مثل in particular","تحفّظ يحدّ الادعاء","جملة استنتاج تبدأ بـ Overall"],
+ model:"Digital transformation in the public sector depends on organisational conditions as much as on the technology procured. In particular, staff readiness shapes the outcome of every rollout, since the same platform produces different adoption rates in different departments. A review of twelve agencies reported average adoption of 34% where procurement preceded assessment, compared with 71% where assessment came first. This finding, however, relies on self-reported figures drawn from a single administrative region, and it therefore supports an association rather than a causal claim. Overall, readiness assessment appears to be a low-cost condition for adoption, and treating it as a preparatory step rather than a funding requirement leaves the main risk unmanaged.",
+ traps:["استخدام proves بدل suggests","إغفال التحفّظ فتقرأ الفقرة دعائية","تكديس روابط بلا وظيفة دلالية"]},
+{id:"W4",lvl:5,t:"مقال رأي مقنّن",brief:"سؤال: Some people believe governments should invest in technology before training staff. Others believe training must come first. Discuss both views and give your opinion.",
+ words:"260 إلى 300 كلمة",
+ checklist:["مقدمة تعيد صياغة السؤال وتُعلن موقفك","فقرة للرأي الأول بدليل","فقرة للرأي الثاني بدليل","موقفك مع سبب لا يتكرر","خاتمة بلا معلومة جديدة"],
+ model:"It is sometimes argued that governments should acquire technology first and build staff capability afterwards, while others hold that training must precede any purchase. In my view the sequence should be decided by evidence of readiness rather than by preference.\n\nThose who favour investing first point to urgency. Public entities operate under published transformation targets, and a platform can be procured in weeks while capability takes years. On this reading, the tool creates the pressure that makes training unavoidable.\n\nThe opposing view rests on adoption data. A system that staff cannot use produces cost without benefit, and reviews of public agencies consistently report low sustained use where preparation was skipped. Training, on this account, protects the investment rather than delaying it.\n\nMy own position is that neither sequence is correct in the abstract. What matters is whether the receiving unit has the devices, the process clarity, and the incentives to change its work. Where those conditions exist, buying first is defensible. Where they do not, the purchase converts a capability problem into a visible failure, and the entity loses both the budget and the confidence of its staff.\n\nOverall, the useful question is not which comes first but whether readiness has been measured before money is committed. Making assessment a condition of funding would resolve the dispute in practice, because it would allow fast procurement where capability is present and require preparation where it is not.",
+ traps:["الانحياز لرأي واحد وإغفال الثاني","أمثلة بلا ربط بالحجة","خاتمة تُدخل حجة جديدة"]},
+{id:"W5",lvl:6,t:"وصف بيانات",brief:"وصف رسم: نسبة تبنّي منصة رقمية في أربع إدارات على مدى ستة أشهر، ارتفعت في اثنتين بحدة واستقرت في اثنتين.",
+ words:"150 إلى 190 كلمة",
+ checklist:["جملة افتتاح تعيد صياغة ما يعرضه الرسم","اتجاه عام في جملة","أعلى وأدنى قيمة","مقارنة بين المجموعتين","بلا رأي وبلا تفسير سببي"],
+ model:"The chart shows adoption rates for a digital platform across four departments over a six-month period. Overall, adoption rose in every department, although the pace differed sharply between them.\n\nThe two departments that received training in month one increased fastest, moving from around 20% to just above 70% by month six. The steepest rise occurred between months two and three, immediately after the training week.\n\nBy contrast, the remaining two departments improved more slowly, reaching approximately 40% by the end of the period. Their figures levelled off after month four and remained broadly stable thereafter.\n\nThe widest gap between the two groups appeared in month six, when it reached about thirty percentage points, compared with roughly five points at the start.",
+ traps:["تفسير الأسباب في مهمة وصفية","نقل كل الأرقام بلا انتقاء","إغفال المقارنة بين المجموعات"]},
+{id:"W6",lvl:6,t:"ملخّص بحثي",brief:"اكتبي abstract لدراسة عن أثر تقييم الجاهزية على تبنّي الأنظمة في الجهات الحكومية، بترتيب: الغرض، المنهج، النتائج، الحد، الدلالة.",
+ words:"170 إلى 220 كلمة",
+ checklist:["جملة غرض واحدة بفعل محدد","المنهج بحجم العينة والأداة","نتيجة رقمية واحدة على الأقل","حد صريح","دلالة عملية لا توصية عامة"],
+ model:"Purpose: This paper examines whether institutional readiness predicts the adoption of digital systems in public agencies. Method: A mixed-methods design combined a survey of 240 employees across eight agencies with sixteen semi-structured interviews and system log data on platform use. Readiness was measured through a six-dimension instrument covering devices, process clarity, leadership signals, training, incentives, and prior experience. Findings: Readiness explained 31% of the variance in sustained adoption, and the device and process dimensions carried the largest weight. Agencies that assessed readiness before procurement recorded higher sustained use than those that did not. Limitations: The sample was drawn from a single administrative region, and adoption beyond the log period was not observed, so the findings support an association rather than a causal claim. Implications: Readiness assessment is inexpensive relative to project cost, and treating it as a condition of funding rather than an optional preparatory step would allow agencies to direct training at measured gaps instead of assumed ones.",
+ traps:["إغفال الحد فيقرأ الملخّص دعائياً","نتائج بلا رقم","دلالة عامة مثل more research is needed وحدها"]}
+];
+
+/* ===== النطق: نقاط الخلل المتكررة عند المتحدث بالعربية ===== */
+const PRON=[
+{t:"الفرق بين p و b",why:"العربية بلا صوت p فيُنطق pen مثل Ben، والكلمة تتغير معناها.",
+ tip:"ضعي كفك أمام فمك: p تدفع نفساً محسوساً، وb لا تدفعه.",
+ pairs:[["pen","Ben"],["pat","bat"],["cap","cab"],["pull","bull"],["park","bark"]],
+ test:[{q:"أي كلمة تحتاج دفعة هواء عند أول حرف؟",opts:["bin","pin"],a:1,why:"صوت p انفجاري مهموس يخرج بدفعة نفس، وb مجهور بلا دفعة."}]},
+{t:"الفرق بين v و f",why:"يُنطق very مثل ferry، وهو أشهر خلل يميّز اللكنة العربية.",
+ tip:"v تُنطق بلمس الشفة السفلى للأسنان العليا مع اهتزاز الحبال الصوتية، وf بلا اهتزاز.",
+ pairs:[["van","fan"],["very","ferry"],["vine","fine"],["leave","leaf"],["save","safe"]],
+ test:[{q:"أي كلمة فيها اهتزاز في الحبال الصوتية عند أول حرف؟",opts:["fan","van"],a:1,why:"v مجهورة وf مهموسة، والفرق يُحسّ بوضع اليد على الحلق."}]},
+{t:"صوتا th المهموس والمجهور",why:"يُبدَّل think بـ sink وthis بـ dis، وكلاهما يغيّر الكلمة.",
+ tip:"طرف اللسان يخرج قليلاً بين الأسنان: think مهموسة، this مجهورة.",
+ pairs:[["think","sink"],["thin","sin"],["this","dis"],["breathe","breeze"],["mouth","mouse"]],
+ test:[{q:"أي كلمة تحتاج إخراج طرف اللسان بين الأسنان؟",opts:["sink","think"],a:1,why:"صوت th أسنانيّ ولا يوجد في العربية الفصحى الحديثة بنفس الموضع الإنجليزي."}]},
+{t:"الحركة القصيرة والطويلة i",why:"ship وsheep يختلفان في المعنى تماماً، والخلط يُسمع فوراً.",
+ tip:"الطويلة iː تُشد وتُبسط الشفتان، والقصيرة ɪ تُقال مسترخية وسريعة.",
+ pairs:[["ship","sheep"],["fit","feet"],["sit","seat"],["live","leave"],["bin","bean"]],
+ test:[{q:"أيهما فيه حركة طويلة؟",opts:["sit","seat"],a:1,why:"seat فيها /iː/ ممدودة، وsit فيها /ɪ/ قصيرة مسترخية."}]},
+{t:"نهاية ed بثلاثة أصوات",why:"نطقها إد في كل الأحوال يُبطئ الكلام ويشوّه الإيقاع.",
+ tip:"الفعل المنتهي بصوت مهموس يأخذ t، والمجهور يأخذ d، والمنتهي بـ t أو d يأخذ id.",
+ pairs:[["worked = t","joined = d"],["stopped = t","cleaned = d"],["needed = id","wanted = id"]],
+ test:[{q:"كيف تُنطق نهاية ed في asked؟",opts:["t","d","id"],a:0,why:"الصوت السابق k مهموس فتُنطق النهاية t."},
+   {q:"كيف تُنطق نهاية ed في decided؟",opts:["t","d","id"],a:2,why:"الفعل ينتهي بـ d فتُنطق النهاية id بمقطع إضافي."}]},
+{t:"نهاية s بثلاثة أصوات",why:"الخلط يظهر في كل جملة حاضر بسيط وفي كل جمع.",
+ tip:"بعد صوت مهموس تُنطق s، وبعد مجهور تُنطق z، وبعد أصوات الصفير تُنطق iz.",
+ pairs:[["works = s","needs = z"],["books = s","jobs = z"],["watches = iz","manages = iz"]],
+ test:[{q:"كيف تُنطق نهاية s في reports؟",opts:["s","z","iz"],a:0,why:"الصوت السابق t مهموس فتُنطق s."},
+   {q:"كيف تُنطق نهاية s في changes؟",opts:["s","z","iz"],a:2,why:"الكلمة تنتهي بصوت صفيري فتحتاج مقطعاً إضافياً iz."}]},
+{t:"التقاء السواكن في أول الكلمة",why:"العربية تُدخل حركة مساعدة فتصبح street مثل istreet.",
+ tip:"ابدئي بالصوت الأول مباشرة بلا حركة قبله، ومرّني على s مع الساكن التالي.",
+ pairs:[["street","sport"],["school","screen"],["strategy","strength"],["sixth","twelfth"]],
+ test:[{q:"الخطأ الشائع في نطق street عند المتحدث بالعربية:",opts:["إضافة حركة قبل s","حذف حرف t","تشديد r","تطويل الـ ee"],a:0,why:"الحركة المساعدة قبل السين هي أثر البنية المقطعية العربية."}]},
+{t:"موضع النبر يغيّر الوظيفة",why:"الكلمة نفسها اسم أو فعل بحسب موضع النبر، والخطأ يُربك المستمع.",
+ tip:"الاسم يُنبر أوله والفعل يُنبر آخره: a REcord مقابل to reCORD.",
+ pairs:[["REcord (اسم)","reCORD (فعل)"],["PREsent (اسم)","preSENT (فعل)"],["INcrease (اسم)","inCREASE (فعل)"],["OBject (اسم)","obJECT (فعل)"]],
+ test:[{q:"في جملة I will present the findings يقع النبر على:",opts:["المقطع الأول","المقطع الثاني"],a:1,why:"present فعل هنا فينتقل النبر إلى المقطع الثاني."}]},
+{t:"نبر الكلمات الأكاديمية الطويلة",why:"نبر المقطع الخطأ في مصطلح متكرر يُشوّش العرض كله.",
+ tip:"احفظي النبر مع الكلمة لا بعدها، والكلمات المنتهية بـ tion يقع النبر قبلها.",
+ pairs:[["impleMENtation","evaluAtion"],["parTIcipants","methoDOlogy"],["adminisTRAtion","signifiCANT"]],
+ test:[{q:"في كلمة implementation يقع النبر على:",opts:["im","ple","MEN","tion"],a:2,why:"الكلمات المنتهية بـ tion يقع نبرها على المقطع الذي يسبقها مباشرة."}]},
+{t:"الصوت الخفيف والإيقاع",why:"نطق كل كلمة بوزن متساوٍ يجعل الجملة مقطّعة وغير مفهومة للمستمع.",
+ tip:"الكلمات الوظيفية تُخفَّف: of وto وand وthe تُقال بصوت مسترخٍ، والنبر يقع على الكلمات الحاملة للمعنى.",
+ pairs:[["a lot of work","the end of the day"],["I need to go","one of the best"]],
+ test:[{q:"في جملة I need to send the file, أي كلمتين تحملان النبر؟",opts:["need وsend","to وthe","I وto","the وfile فقط"],a:0,why:"الأفعال والأسماء الحاملة للمعنى تُنبر، والحروف والأدوات تُخفَّف."}]}
+];
+
+/* ===== الإملاء المسموع: استماع مصحّح آلياً ===== */
+const DICT=[
+ {lvl:1,s:"I work in digital transformation."},
+ {lvl:1,s:"She starts work at eight in the morning."},
+ {lvl:1,s:"Do you speak English at work?"},
+ {lvl:2,s:"We built the application in three weeks."},
+ {lvl:2,s:"The flight has been delayed by two hours."},
+ {lvl:2,s:"This option is faster than the old one."},
+ {lvl:3,s:"I have worked in government human resources for ten years."},
+ {lvl:3,s:"You should review the data before the meeting."},
+ {lvl:3,s:"Although the budget was small, the results were strong."},
+ {lvl:4,s:"The data was collected through an online survey."},
+ {lvl:4,s:"The employees who joined last year received new training."},
+ {lvl:4,s:"He said that the deadline had moved to Sunday."},
+ {lvl:5,s:"The findings suggest that participation improves adoption."},
+ {lvl:5,s:"This may indicate a partial relationship rather than a cause."},
+ {lvl:5,s:"Further research is needed to confirm these results."},
+ {lvl:6,s:"Readiness explained thirty one percent of the variance in adoption."},
+ {lvl:6,s:"The study is limited by a single region sample."},
+ {lvl:6,s:"Agencies should assess readiness before procurement."}
+];
+
+/* ================= سُلَّم v2 | محرّك التطبيق =================
+   اصطلاحات go2top: بلا onclick مضمّن، بلا alert/confirm، سكربت واحد،
+   تهيئة على DOMContentLoaded، تفويض أحداث عبر data-act.            */
+const KEY="sullam.v2";
+const Store={
+  async get(){
+    try{ if(window.storage&&window.storage.get){const r=await window.storage.get(KEY); return r&&r.value?JSON.parse(r.value):null;} }catch(e){}
+    try{ const v=localStorage.getItem(KEY); return v?JSON.parse(v):null; }catch(e){}
+    return window.__mem||null;
+  },
+  async set(o){ const s=JSON.stringify(o); window.__mem=o;
+    try{ if(window.storage&&window.storage.set){await window.storage.set(KEY,s); return;} }catch(e){}
+    try{ localStorage.setItem(KEY,s); }catch(e){}
+  }
+};
+let S={done:{},vocab:{},srs:{},talk:{},scene:{},native:{},grammar:{},write:{},pron:{},dict:{},career:{},
+       minutes:60,imm:0,exam:[],errlog:[],days:[],start:null};
+const save=()=>Store.set(S);
+
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,h)=>{const n=document.createElement(t); if(c)n.className=c; if(h!=null)n.innerHTML=h; return n;};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const norm=s=>(s||"").toLowerCase().replace(/[.,!?;:"'’]/g," ").replace(/\s+/g," ").trim();
+const today=()=>new Date().toISOString().slice(0,10);
+const addDays=(d,n)=>{const x=new Date(d+"T00:00:00"); x.setDate(x.getDate()+n); return x.toISOString().slice(0,10);};
+const LBL=["عربي كامل","عربي مختزل","إنجليزي بمساعدة","إنجليزي كامل"];
+
+function say(text,rate){
+  try{ if(!window.speechSynthesis)return toast("المتصفح لا يدعم النطق الآلي");
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text); u.lang="en-GB"; u.rate=rate?+rate:0.92;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+let toastT=null;
+function toast(m){ const t=$("#toast"); $("#toastT").textContent=m; t.classList.add("on");
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),2400); }
+function xConfirm(msg,okLabel){
+  return new Promise(res=>{
+    const m=$("#modal");
+    m.innerHTML=`<h3>تأكيد</h3><p class="lead">${msg}</p>
+      <div class="row"><button class="btn" data-x="1">${okLabel||"تأكيد"}</button>
+      <button class="btn ghost" data-x="0">إلغاء</button></div>`;
+    $("#mask").classList.add("on");
+    const h=e=>{ const b=e.target.closest("[data-x]"); if(!b)return;
+      m.removeEventListener("click",h); $("#mask").classList.remove("on"); res(b.dataset.x==="1"); };
+    m.addEventListener("click",h);
+  });
+}
+function applyImm(){
+  $$(".ar-gloss").forEach(n=>{
+    n.classList.toggle("hidden",S.imm>=3||(S.imm>=1&&n.dataset.opt==="1"));
+    if(S.imm===2&&!n.dataset.rev){ n.dataset.rev="1"; n.classList.add("dim"); n.title="اضغطي للكشف";
+      n.style.cursor="pointer"; n.addEventListener("click",()=>n.classList.remove("dim")); }
+    if(S.imm!==2&&n.dataset.rev){ n.classList.remove("dim"); }
+  });
+}
+function setImm(v){ S.imm=+v; $("#dialLbl").textContent=LBL[S.imm]; applyImm(); save(); }
+
+/* ===== الدرجات وبوابة الإتقان ===== */
+const lessonsOf=l=>LESSONS.filter(x=>x.lvl===l);
+const lvlDone=l=>lessonsOf(l).every(x=>S.done[x.id]);
+const unlocked=l=>l===1||lvlDone(l-1);
+const nextLesson=()=>LESSONS.find(x=>!S.done[x.id])||null;
+const curLevel=()=>{const n=nextLesson(); return n?n.lvl:6;};
+const pct=()=>Math.round(100*LESSONS.filter(x=>S.done[x.id]).length/LESSONS.length);
+
+const NAV1=[["lesson","المعلّم المتسلسل","١"],["vocab","مطوّر المفردات","٤"],["grammar","النحو المبسّط","٥"],
+  ["native","مثل أهل اللغة","٦"],["listen","الإملاء المسموع","٦ب"],["pron","مخارج ونبر","٦ج"],["immerse","وضع الانغماس","٧"]];
+const NAV2=[["talk","مدرب المحادثة","٣"],["career","المقابلات والمحادثة المقنّنة","٣ب"],["write","الكتابة المهنية","٣ج"]];
+const NAV3=[["plan","خطة ٩٠ يوماً","٢"],["field","الميدان الموقوت","٨"],["review","المراجعة الذكية","٩"],["progress","تقدّمي","١٠"]];
+
+function renderRail(){
+  const L=$("#ladder"); L.innerHTML="";
+  LEVELS.forEach(v=>{
+    const d=lvlDone(v.id), open=unlocked(v.id), now=curLevel()===v.id&&!d;
+    const b=el("button","rung "+(d?"done":now?"now":open?"":"lock"));
+    b.dataset.act="lvl"; b.dataset.l=v.id;
+    b.innerHTML=`<span class="ring">${d?"✓":open?v.id:"🔒"}</span><span><b>${v.t}</b>
+      <small>${v.code} · ${lessonsOf(v.id).filter(x=>S.done[x.id]).length}/${lessonsOf(v.id).length}</small></span>`;
+    L.appendChild(b);
+  });
+  [["#nav1",NAV1],["#nav2",NAV2],["#nav3",NAV3]].forEach(([sel,arr])=>{
+    const host=$(sel); host.innerHTML="";
+    arr.forEach(([id,t,n])=>{ const b=el("button",null,`<span>${t}</span><span class="n">${n}</span>`);
+      b.dataset.act="go"; b.dataset.p=id; host.appendChild(b); });
+  });
+  $("#barLvl").textContent=LEVELS[curLevel()-1].code;
+  $("#barFill").style.width=pct()+"%";
+}
+
+const PAGES={home:renderHome,lesson:renderLesson,plan:renderPlan,vocab:renderVocab,grammar:renderGrammar,
+  native:renderNativeList,listen:renderListen,pron:renderPron,write:renderWrite,talk:renderTalkList,
+  career:renderCareer,immerse:renderSceneList,field:renderField,review:renderReview,progress:renderProgress};
+function go(p){
+  if(p==="lesson"&&(!CUR||S.done[CUR])){ const n=nextLesson(); if(n)CUR=n.id; }
+  $$(".page").forEach(x=>x.classList.remove("active"));
+  $("#p-"+p).classList.add("active");
+  $$("#nav1 button, #nav2 button, #nav3 button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+  PAGES[p]();
+  $("#rail").classList.remove("open");
+  window.scrollTo(0,0); applyImm(); renderRail();
+}
+
+/* ===== الرئيسة ===== */
+const WAVES=`<svg class="waves" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+ <path d="M0 120 L0 58 Q150 22 320 50 T640 34 T980 52 T1200 40 L1200 120Z" fill="#CBC1D8" opacity=".32"/>
+ <path d="M0 120 L0 70 Q150 20 320 60 T640 40 T980 62 T1200 45 L1200 120Z" fill="#A796BE" opacity=".42"/>
+ <path d="M0 120 L0 92 Q200 55 430 82 T860 70 T1200 85 L1200 120Z" fill="#7D8167" opacity=".45"/></svg>`;
+function renderHome(){
+  const n=nextLesson(), lv=LEVELS[curLevel()-1];
+  $("#p-home").innerHTML=`
+  <div class="hero">
+    <div class="tagline">go2top · ممكّن التحول الرقمي والتميّز المؤسسي</div>
+    <h1>سُلَّم الإنجليزية</h1>
+    <p class="lead">ست درجات تبدأ من الجملة الأولى وتنتهي بقراءة الدراسات والمقابلة الأكاديمية. الدرجة التالية مغلقة حتى إتقان الحالية كاملة، لأن الفهم الجزئي هو ما يصنع التجمّد لاحقاً.</p>
+    <div class="row">
+      <button class="btn gold" data-act="go" data-p="${n?"lesson":"review"}">${n?"افتحي الدرس التالي":"جلسة المراجعة"}</button>
+      <button class="btn ghost" data-act="go" data-p="career">تدريب المقابلات</button>
+      <button class="btn ghost" data-act="go" data-p="plan">خطة ٩٠ يوماً</button>
+    </div>
+    ${WAVES}
+  </div>
+  <div class="card lav">
+    <div class="eyebrow">موضعك الآن</div>
+    <h2 style="margin:4px 0">${lv.t} · ${lv.code}</h2>
+    <p class="lead">${lv.d}</p>
+    ${n?`<div class="line"><div class="s en">${n.id}</div><div class="g">الدرس التالي: ${n.t}</div></div>`
+      :`<p class="ok-check">كل الدروس مكتملة. الصيانة الأسبوعية في الميدان الموقوت والمراجعة الذكية.</p>`}
+    <div class="row"><button class="btn ghost" data-act="place" data-l="${curLevel()}">اختبار تخطّي ${lv.t}</button></div>
+    <div id="pl"></div>
+  </div>
+  <h2>المهارات الست ومواضع تدريبها</h2>
+  <table><tr><th>المهارة</th><th>الوحدة</th><th>كيف تُقاس</th></tr>
+   <tr><td>القراءة</td><td>الميدان الموقوت · الدرجة السادسة</td><td>نص وخمسة أسئلة في تسع دقائق</td></tr>
+   <tr><td>الاستماع</td><td>مثل أهل اللغة · الإملاء المسموع</td><td>نسبة الكلمات المطابقة في الإملاء</td></tr>
+   <tr><td>المحادثة</td><td>مدرب المحادثة · المقابلات</td><td>نسبة الردود السليمة وزمن الجملة الأولى</td></tr>
+   <tr><td>الكتابة</td><td>الكتابة المهنية</td><td>قائمة تحقق لكل مهمة ومقارنة بالنموذج</td></tr>
+   <tr><td>المفردات</td><td>مطوّر المفردات</td><td>مراجعة متباعدة بخمس صناديق</td></tr>
+   <tr><td>النطق</td><td>مخارج ونبر</td><td>تسجيل ذاتي ومقارنة بالنموذج</td></tr>
+  </table>
+  <h2>وحدات المسار</h2>
+  <div class="grid">
+    ${[["lesson","١","المعلّم المتسلسل","درس واحد في كل مرة، أمثلة واقعية ونصيحة نطق، وبوابة إتقان تمنع الانتقال."],
+      ["plan","٢","خطة ٩٠ يوماً","جدول أسبوعي يُبنى على وقتك اليومي، مع هدف ومقياس لكل أسبوع."],
+      ["talk","٣","مدرب المحادثة","عشرة حوارات متصاعدة، وتصحيح كل خطأ مع صياغة أهل اللغة."],
+      ["career","٣ب","المقابلات والمحادثة المقنّنة","بنك أسئلة المقابلات، ومحاكي محادثة بثلاثة أقسام ومؤقّت وتسجيل."],
+      ["write","٣ج","الكتابة المهنية","ست مهام: بريد، فقرة أكاديمية، مقال رأي، وصف بيانات، ملخّص بحثي."],
+      ["vocab","٤","مطوّر المفردات","الأكثر نفعاً أولاً بالمواقف، مع مراجعة متباعدة."],
+      ["grammar","٥","النحو المبسّط","عشرون قاعدة، واحدة في كل بطاقة، بمقارنة بالعربية."],
+      ["native","٦","مثل أهل اللغة","استماع ثم تكرار خلف الصوت ثم استرجاع قبل القواعد."],
+      ["listen","٦ب","الإملاء المسموع","ثمانية عشر نصاً مسموعاً يُصحَّح كلمة بكلمة."],
+      ["pron","٦ج","مخارج ونبر","عشر نقاط خلل متكررة عند المتحدث بالعربية، مع تسجيل ذاتي."],
+      ["immerse","٧","وضع الانغماس","مواقف حياة واقعية، والعربية تتراجع بمقياس الانغماس."],
+      ["field","٨","الميدان الموقوت","محاكي متتالٍ بلا رجوع، مصمم لاختبار محوسب."],
+      ["review","٩","المراجعة الذكية","جلسة تُبنى من أخطائك الفعلية ومن المفردات المستحقة اليوم."]
+    ].map(([p,k,t,d])=>`<button class="mod" data-act="go" data-p="${p}"><span class="k">${k}</span><b>${t}</b><p>${d}</p></button>`).join("")}
+  </div>
+  <div class="card sage"><div class="eyebrow">مقياس الانغماس</div>
+   <p class="lead">المقياس أعلى الشاشة يحكم العربية في كل الوحدات: صفر يُظهر الترجمة، واثنان يُخفيها ويكشفها بالضغط، وثلاثة يُلغيها. تحريكه درجة كل أسبوعين هو الإيقاع الذي يمنع الاعتماد على الترجمة.</p></div>
+  <div style="height:26px"></div>`;
+}
+
+/* ===== ١. المعلّم ===== */
+let CUR=null;
+function renderLesson(){
+  const n=nextLesson();
+  if(!CUR||!LESSONS.find(x=>x.id===CUR)) CUR=(n||LESSONS[0]).id;
+  const L=LESSONS.find(x=>x.id===CUR);
+  if(!unlocked(L.lvl)){ CUR=(n||LESSONS[0]).id; return renderLesson(); }
+  const idx=LESSONS.indexOf(L), lv=LEVELS[L.lvl-1];
+  $("#p-lesson").innerHTML=`
+  <div class="eyebrow">${lv.t} · ${lv.code} · درس ${idx+1} من ${LESSONS.length}</div>
+  <h1>${L.t}</h1><p class="lead">${L.goal}</p>
+  <div class="card"><div class="eyebrow">أمثلة واقعية</div>
+    ${L.lines.map(x=>`<div class="line"><div class="s en">${x.s}</div><div class="g ar-gloss" data-opt="1">${x.g}</div>
+      <button class="speak" data-act="say" data-t="${esc(x.s)}">▶ استماع</button></div>`).join("")}
+  </div>
+  <div class="say"><b>نصيحة نطق:</b> <span class="ar-gloss">${L.say}</span></div>
+  <h2>بوابة الإتقان</h2>
+  <p class="lead">الانتقال يحتاج الإجابات الثلاث صحيحة. الخطأ يُشرح سببه ويُعاد، والدرس التالي يبقى مغلقاً حتى ذلك.</p>
+  <div id="qz"></div>
+  <div class="gate" id="gate"></div>
+  <div class="row">
+    <button class="btn ghost" data-act="jump" data-d="-1" ${idx===0?"disabled":""}>الدرس السابق</button>
+    <button class="btn ghost" data-act="jump" data-d="1" ${idx===LESSONS.length-1?"disabled":""}>الدرس التالي</button>
+  </div><div style="height:26px"></div>`;
+  buildQuiz($("#qz"),L.checks,ok=>{
+    const g=$("#gate");
+    if(ok){
+      if(!S.done[L.id]){S.done[L.id]=true; save(); renderRail(); toast("فُتحت بوابة الدرس");}
+      const nx=LESSONS[idx+1];
+      g.innerHTML=`<b>أُتقن الدرس.</b> ${nx?`الدرس التالي مفتوح: ${nx.t}.`:"اكتمل المسار."}
+        ${nx?`<div class="row"><button class="btn gold" data-act="open" data-id="${nx.id}">افتحي ${nx.t}</button></div>`:""}`;
+    }else g.innerHTML=`<b>البوابة مغلقة.</b> صحّحي الإجابات المعلَّمة ثم أعيدي المحاولة.`;
+  });
+  $("#gate").innerHTML=S.done[L.id]?`<b>هذا الدرس مُتقن.</b> المراجعة بلا أثر على تقدّمك.`
+    :`<b>البوابة مغلقة.</b> أجيبي عن الأسئلة الثلاثة لفتح الدرس التالي.`;
+}
+function jump(d){
+  const cur=LESSONS.find(x=>x.id===CUR), L=LESSONS[LESSONS.indexOf(cur)+d];
+  if(!L)return;
+  if(!unlocked(L.lvl))return toast("الدرجة التالية مغلقة حتى إتقان الحالية كاملة");
+  if(d>0&&!S.done[cur.id]&&!S.done[L.id])return toast("بوابة هذا الدرس مغلقة، أجيبي عن أسئلته أولاً");
+  CUR=L.id; renderLesson(); window.scrollTo(0,0);
+}
+function placement(l){
+  const pool=lessonsOf(l).flatMap(x=>x.checks.filter(c=>c.type==="mcq"));
+  const set=[...pool].sort(()=>Math.random()-.5).slice(0,6);
+  $("#pl").innerHTML=`<div class="hr"></div><div class="eyebrow">${LEVELS[l-1].t} · ${set.length} أسئلة</div>
+    <div id="plq"></div><div class="gate" id="plg"><b>الاختبار قائم.</b> الإجابات كلها صحيحة تُثبّت الدرجة.</div>`;
+  buildQuiz($("#plq"),set,ok=>{
+    if(ok){ lessonsOf(l).forEach(x=>S.done[x.id]=true); save(); renderRail();
+      $("#plg").innerHTML=`<b>الدرجة مُثبَّتة.</b> ${l<6?"الدرجة التالية مفتوحة الآن.":"اكتمل المسار."}
+        <div class="row"><button class="btn gold" data-act="go" data-p="lesson">افتحي الدرس التالي</button></div>`;
+    }else $("#plg").innerHTML=`<b>التخطّي غير مُتاح.</b> الأخطاء أعلاه تعني وجود فجوة، والمسار الطبيعي يعالجها في أربعة دروس.`;
+  });
+}
+
+/* ===== محرّك الأسئلة ===== */
+function buildQuiz(host,checks,onDone){
+  host.innerHTML=""; const state=checks.map(()=>false);
+  checks.forEach((c,i)=>{
+    const box=el("div","q"); box.appendChild(el("div","qt",(i+1)+". "+c.q));
+    const fb=el("div","fb"); fb.setAttribute("aria-live","polite");
+    if(c.type==="mcq"){
+      c.opts.forEach((o,j)=>{
+        const b=el("button","opt",/[A-Za-z]/.test(o)?`<span class="en">${o}</span>`:o);
+        b.addEventListener("click",()=>{
+          box.querySelectorAll(".opt").forEach(x=>x.classList.remove("ok","no"));
+          const good=j===c.a; b.classList.add(good?"ok":"no");
+          if(!good) box.querySelectorAll(".opt")[c.a].classList.add("ok");
+          fb.className="fb show "+(good?"good":"bad"); fb.innerHTML=(good?"صحيح. ":"غير صحيح. ")+c.why;
+          state[i]=good; if(!good)logErr(c); onDone(state.every(Boolean));
+        });
+        box.appendChild(b);
+      });
+    }else{
+      const inp=el("input","txt en"); inp.dir="ltr"; inp.placeholder="اكتبي الجواب بالإنجليزية";
+      const btn=el("button","btn ghost","تحقّق"); btn.style.marginTop="8px";
+      const run=()=>{
+        const v=norm(inp.value); let good=false;
+        if(c.mode==="startswith") good=v.startsWith(norm(c.a[0]))&&v.split(" ").length>=norm(c.a[0]).split(" ").length+2;
+        else if(c.mode==="contains") good=c.a.some(a=>v.includes(norm(a)))&&v.split(" ").length>=3;
+        else if(c.type==="order") good=v===norm(c.a);
+        else good=c.a.some(a=>norm(a)===v);
+        fb.className="fb show "+(good?"good":"bad");
+        fb.innerHTML=(good?"صحيح. ":"غير مطابق. ")+c.why+(good?"":`<br><span class="en">${c.type==="order"?c.a:c.a[0]}</span>`);
+        state[i]=good; if(!good)logErr(c); onDone(state.every(Boolean));
+      };
+      btn.addEventListener("click",run);
+      inp.addEventListener("keydown",e=>{if(e.key==="Enter")run();});
+      if(c.type==="order") box.appendChild(el("div","tag",c.words.join(" / ")));
+      box.appendChild(inp); box.appendChild(btn);
+    }
+    box.appendChild(fb); host.appendChild(box);
+  });
+  onDone(false);
+}
+function logErr(c){
+  if(!c||!c.q)return;
+  if(S.errlog.some(x=>x.q===c.q))return;
+  S.errlog.unshift({q:c.q,opts:c.opts||null,a:c.a!=null?c.a:null,ans:c.a==null?c.a:null,why:c.why,type:c.type||"mcq",ansTxt:c.a&&Array.isArray(c.a)?c.a[0]:null,d:today()});
+  S.errlog=S.errlog.slice(0,60); save();
+}
+
+/* ===== ٢. الخطة ===== */
+function renderPlan(){
+  const m=S.minutes;
+  $("#p-plan").innerHTML=`<div class="eyebrow">وحدة ٢</div><h1>خطة ٩٠ يوماً</h1>
+  <p class="lead">الخطة تُبنى على وقتك اليومي الفعلي: ثلاثة عشر أسبوعاً، لكل أسبوع محور وهدف ومقياس واحد يُقاس بلا تأويل.</p>
+  <div class="card"><div class="eyebrow">وقت الدراسة اليومي</div>
+    <div class="row">${[30,45,60,90,120].map(x=>`<button class="btn ${x===m?"gold":"ghost"}" data-act="min" data-m="${x}">${x} دقيقة</button>`).join("")}</div>
+    <h3>توزيع الجلسة اليومية</h3>
+    <table><tr><th>المكوّن</th><th>الدقائق</th><th>مكان التنفيذ</th></tr>
+    ${DAYPLAN[m].map(([k,v])=>`<tr><td>${k}</td><td class="wk">${v}</td><td>${
+      k.includes("مفردات")?"وحدة ٤":k.includes("قاعدة")?"وحدة ٥":k.includes("استماع")?"وحدة ٦ و٦ب":
+      k.includes("محادثة")?"وحدة ٣ و٣ب":k.includes("قراءة")?"وحدة ٨":k.includes("كتابة")?"وحدة ٣ج":"وحدة ٩"}</td></tr>`).join("")}</table>
+    <p class="lead" style="margin-top:8px">المجموع ${DAYPLAN[m].reduce((a,b)=>a+b[1],0)} دقيقة، ستة أيام أسبوعياً، ويوم واحد للمراجعة الموقوتة.</p>
+  </div>
+  <h2>الأسابيع الثلاثة عشر</h2>
+  <table><tr><th>الأسبوع</th><th>المحور</th><th>الهدف</th><th>المقياس</th></tr>
+  ${WEEKS.map(w=>`<tr><td class="wk">${w.w}<br><small>${LEVELS[w.lvl-1].code}</small></td><td>${w.focus}</td><td>${w.target}</td><td>${w.measure}</td></tr>`).join("")}</table>
+  <div class="card gold"><div class="eyebrow">قياس التقدم</div>
+  <p class="lead">ثلاثة مقاييس تُسجَّل أسبوعياً: نسبة بوابات الإتقان، ونتيجة الميدان الموقوت، وعدد الثواني حتى الجملة الأولى في تسجيل المقابلة. الثالث هو الأصدق في قياس الطلاقة.</p>
+  <div class="metric"><div><b>${pct()}%</b><small>بوابات</small></div>
+   <div><b>${S.exam.length?Math.max(...S.exam):0}%</b><small>أفضل ميدان</small></div>
+   <div><b>${Object.keys(S.vocab).length}</b><small>مفردات</small></div>
+   <div><b>${streak()}</b><small>أيام متصلة</small></div></div></div>
+  <div style="height:26px"></div>`;
+}
+
+/* ===== ٣. مدرب المحادثة ===== */
+function renderTalkList(){
+  $("#p-talk").innerHTML=`<div class="eyebrow">وحدة ٣</div><h1>مدرب المحادثة</h1>
+  <p class="lead">عشرة حوارات تتصاعد صعوبتها: تعريف بالنفس، مطار، اجتماع عمل، مقابلة قبول، نقاش أكاديمي، عرض على مستثمر، مقابلة سلوكية، تفاوض، مجلس إدارة، متابعة شبكية. كل خيار يُقيَّم ويُشرح.</p>
+  <div class="grid">${TALKS.map(t=>`<button class="mod" data-act="talk" data-id="${t.id}"><span class="k">${LEVELS[t.lvl-1].code}</span>
+   <b>${t.t}</b><p>${t.scene}</p><span class="tag ${S.talk[t.id]?"gold":""}">${S.talk[t.id]?"مكتمل · "+S.talk[t.id]+"%":"جديد"}</span></button>`).join("")}</div>
+  <div style="height:26px"></div>`;
+}
+function openTalk(id){
+  const T=TALKS.find(x=>x.id===id); let turn=0,score=0;
+  $("#p-talk").innerHTML=`<button class="btn ghost" data-act="go" data-p="talk">رجوع</button>
+   <h1 style="margin-top:12px">${T.t}</h1><p class="lead ar-gloss">${T.scene}</p>
+   <div id="chat"></div><div id="opts"></div><div style="height:26px"></div>`;
+  const chat=$("#chat"), opts=$("#opts");
+  (function step(){
+    if(turn>=T.turns.length){
+      const v=Math.round(100*score/T.turns.length); S.talk[T.id]=v; save();
+      opts.innerHTML=`<div class="card gold"><div class="eyebrow">نهاية الحوار</div><h3>النتيجة ${v}%</h3>
+      <p class="lead">${v===100?"كل الردود بصياغة أهل اللغة. ارفعي مقياس الانغماس درجة."
+        :"أعيدي الحوار واختاري الردود التي تحمل تحديداً ورقماً ونبرة مهنية."}</p>
+      <div class="row"><button class="btn" data-act="talk" data-id="${T.id}">إعادة</button>
+      <button class="btn ghost" data-act="go" data-p="talk">حوار آخر</button></div></div>`; return;
+    }
+    const t=T.turns[turn];
+    chat.appendChild(el("div","msg them",`<span class="en">${t.them.en}</span><div class="tr ar-gloss" data-opt="1">${t.them.tr}</div>`));
+    say(t.them.en); applyImm(); opts.innerHTML="";
+    t.opts.forEach(o=>{
+      const b=el("button","opt",`<span class="en">${o.en}</span>`);
+      b.addEventListener("click",()=>{
+        chat.appendChild(el("div","msg me",`<span class="en">${o.en}</span>`));
+        chat.appendChild(el("div","coach"+(o.v==="good"?" good":""),
+          `<b>${o.v==="good"?"ردّ سليم:":o.v==="ok"?"مقبول:":"يحتاج تصحيح:"}</b> <span class="ar-gloss">${o.why}</span>
+           ${o.n?`<br><b>صياغة أهل اللغة:</b> <span class="en">${o.n}</span>`:""}`));
+        if(o.v==="good")score++;
+        turn++; opts.innerHTML=""; applyImm(); setTimeout(step,320);
+        window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+      });
+      opts.appendChild(b);
+    });
+  })();
+}
+
+/* ===== ٣ب. المقابلات والمحادثة المقنّنة ===== */
+let CTAB="int";
+function renderCareer(){
+  const tabs=[["int","بنك المقابلات"],["p1","محادثة · قسم ١"],["p2","محادثة · قسم ٢"],["p3","محادثة · قسم ٣"],["ph","عبارات جاهزة"]];
+  $("#p-career").innerHTML=`<div class="eyebrow">وحدة ٣ب</div><h1>المقابلات والمحادثة المقنّنة</h1>
+  <p class="lead">أربعة عشر سؤالاً من مقابلات القبول والوظيفة، ومحاكي محادثة بثلاثة أقسام مع مؤقّت وتسجيل صوتي. النموذج يُخفى حتى تجيبي، لأن القراءة قبل المحاولة تُلغي فائدة التدريب.</p>
+  <div class="tabs">${tabs.map(([k,t])=>`<button class="tab ${CTAB===k?"on":""}" data-act="ctab" data-k="${k}">${t}</button>`).join("")}</div>
+  <div id="cbody"></div><div style="height:26px"></div>`;
+  const b=$("#cbody");
+  if(CTAB==="int"){
+    const cats=[...new Set(INTERVIEW.map(x=>x.cat))];
+    b.innerHTML=cats.map(c=>`<h2>${c==="أكاديمي"?"مقابلات القبول الأكاديمي":"المقابلات الوظيفية"}</h2>
+      ${INTERVIEW.filter(x=>x.cat===c).map(q=>{const i=INTERVIEW.indexOf(q); return `
+      <div class="card"><div class="eyebrow">ما يقيسه السؤال</div>
+        <h3 class="en" style="font-size:19px">${q.q}</h3>
+        <p class="lead ar-gloss">${q.test}</p>
+        <div class="say"><b>هيكل الجواب:</b> <span class="ar-gloss">${q.skeleton}</span></div>
+        <div class="row"><button class="speak" data-act="say" data-t="${esc(q.q)}">▶ استماع للسؤال</button>
+          <button class="btn ghost" data-act="model" data-i="${i}">أظهري النموذج</button></div>
+        <div id="mi${i}"></div>
+        <div class="row">${q.phrases.map(p=>`<span class="chip" data-act="say" data-t="${esc(p)}">${p}</span>`).join("")}</div>
+        <div id="rec${i}"></div>
+      </div>`}).join("")}`).join("");
+    INTERVIEW.forEach((q,i)=>recorder($("#rec"+i),90,"سجّلي جوابك في تسعين ثانية"));
+  }
+  if(CTAB==="p1"){
+    b.innerHTML=`<div class="card sage"><div class="eyebrow">قسم ١</div><p class="lead">أسئلة قصيرة عن حياتك وعملك. الجواب المثالي جملتان أو ثلاث، بلا كلمة واحدة وبلا استطراد. سجّلي وأعيدي الاستماع لقياس زمن الجملة الأولى.</p></div>
+    ${IELTS.part1.map((x,i)=>`<div class="card"><h3 class="en" style="font-size:18px">${x.q}</h3>
+      <div class="tag ar-gloss">${x.tip}</div>
+      <div class="row"><button class="speak" data-act="say" data-t="${esc(x.q)}">▶ استماع</button></div>
+      <div id="r1${i}"></div></div>`).join("")}`;
+    IELTS.part1.forEach((x,i)=>recorder($("#r1"+i),40,"سجّلي في أربعين ثانية"));
+  }
+  if(CTAB==="p2"){
+    b.innerHTML=`<div class="card sage"><div class="eyebrow">قسم ٢</div><p class="lead">بطاقة موضوع: دقيقة تحضير ثم حديث متصل دقيقتان. اتبعي النقاط بترتيبها، ولا تتوقفي قبل انتهاء المؤقّت.</p></div>
+    ${IELTS.part2.map((c,i)=>`<div class="card"><h3 class="en" style="font-size:18px">${c.card}</h3>
+      <ul class="en" style="direction:ltr">${c.bullets.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <div class="tag ar-gloss">${c.tip}</div>
+      <div class="row"><button class="btn ghost" data-act="prep" data-i="${i}">مؤقّت التحضير ٦٠ ثانية</button>
+        <button class="btn ghost" data-act="model2" data-i="${i}">أظهري النموذج</button></div>
+      <div id="pt${i}"></div><div id="m2${i}"></div><div id="r2${i}"></div></div>`).join("")}`;
+    IELTS.part2.forEach((c,i)=>recorder($("#r2"+i),120,"سجّلي دقيقتين متصلتين"));
+  }
+  if(CTAB==="p3"){
+    b.innerHTML=`<div class="card sage"><div class="eyebrow">قسم ٣</div><p class="lead">أسئلة مجردة تقيس القدرة على الموقف المتحفّظ: ابدئي بموقف واضح، ثم قيّديه بشرط، ثم أعطي مثالاً واحداً.</p></div>
+    ${IELTS.part3.map((s,si)=>`<div class="card"><div class="eyebrow">${s.topic}</div>
+      ${s.qs.map((q,qi)=>`<div class="line"><div class="s en">${q.q}</div>
+        <div class="row"><button class="speak" data-act="say" data-t="${esc(q.q)}">▶</button>
+        <button class="btn ghost" data-act="model3" data-s="${si}" data-q="${qi}">النموذج</button></div>
+        <div id="m3${si}_${qi}"></div></div>`).join("")}
+      <div id="r3${si}"></div></div>`).join("")}`;
+    IELTS.part3.forEach((s,si)=>recorder($("#r3"+si),120,"سجّلي إجاباتك الثلاث"));
+  }
+  if(CTAB==="ph"){
+    b.innerHTML=`<div class="card sage"><div class="eyebrow">عبارات وظيفية</div><p class="lead">العبارات المحفوظة تشتري وقت تفكير بلا صمت وبلا تلعثم. اضغطي أي عبارة لسماعها، والهدف حفظ عبارة واحدة من كل مجموعة.</p></div>
+    ${Object.entries(IELTS.phrases).map(([k,v])=>`<div class="card"><h3>${k}</h3>
+      <div>${v.map(p=>`<span class="chip" data-act="say" data-t="${esc(p)}">${p}</span>`).join("")}</div></div>`).join("")}`;
+  }
+  applyImm();
+}
+function recorder(host,limit,label){
+  if(!host)return;
+  host.innerHTML=`<div class="rec"><span class="tag ar-gloss">${label}</span>
+    <button class="btn ghost" data-r="start">● تسجيل</button>
+    <button class="btn ghost" data-r="stop" disabled>■ إيقاف</button>
+    <span class="mono" data-r="t">00:00</span><span data-r="out"></span></div>`;
+  const box=host.querySelector(".rec"), bS=box.querySelector('[data-r="start"]'), bE=box.querySelector('[data-r="stop"]'),
+        tm=box.querySelector('[data-r="t"]'), out=box.querySelector('[data-r="out"]');
+  let mr=null,chunks=[],iv=null,sec=0;
+  bS.addEventListener("click",async()=>{
+    if(!navigator.mediaDevices||!window.MediaRecorder)return toast("التسجيل غير مدعوم في هذا المتصفح");
+    try{
+      const st=await navigator.mediaDevices.getUserMedia({audio:true});
+      mr=new MediaRecorder(st); chunks=[]; sec=0;
+      mr.ondataavailable=e=>chunks.push(e.data);
+      mr.onstop=()=>{ st.getTracks().forEach(t=>t.stop()); clearInterval(iv);
+        const url=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));
+        out.innerHTML=`<audio controls src="${url}"></audio>`;
+        bS.disabled=false; bE.disabled=true; };
+      mr.start(); bS.disabled=true; bE.disabled=false;
+      iv=setInterval(()=>{ sec++; tm.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+        if(limit&&sec>=limit)mr.stop(); },1000);
+    }catch(e){ toast("تعذّر الوصول للميكروفون"); }
+  });
+  bE.addEventListener("click",()=>{ if(mr&&mr.state!=="inactive")mr.stop(); });
+}
+
+/* ===== ٣ج. الكتابة ===== */
+function renderWrite(){
+  $("#p-write").innerHTML=`<div class="eyebrow">وحدة ٣ج</div><h1>الكتابة المهنية والأكاديمية</h1>
+  <p class="lead">ست مهام مرتبة بالصعوبة: بريدان مهنيان، فقرة أكاديمية، مقال رأي مقنّن، وصف بيانات، وملخّص بحثي. لكل مهمة قائمة تحقق ومصائد شائعة ونموذج يُخفى حتى تكتبي.</p>
+  <div class="grid">${WRITING.map(w=>`<button class="mod" data-act="wopen" data-id="${w.id}"><span class="k">${LEVELS[w.lvl-1].code}</span>
+   <b>${w.t}</b><p>${w.words}</p><span class="tag ${S.write[w.id]?"gold":""}">${S.write[w.id]?"مُسلَّمة":"جديدة"}</span></button>`).join("")}</div>
+  <div style="height:26px"></div>`;
+}
+function openWrite(id){
+  const W=WRITING.find(x=>x.id===id);
+  $("#p-write").innerHTML=`<button class="btn ghost" data-act="go" data-p="write">رجوع</button>
+  <h1 style="margin-top:12px">${W.t}</h1>
+  <div class="card lav"><div class="eyebrow">المهمة</div><p>${W.brief}</p><span class="tag">الطول: ${W.words}</span></div>
+  <div class="card"><div class="eyebrow">قائمة التحقق</div>
+    ${W.checklist.map((c,i)=>`<label style="display:block"><input type="checkbox" data-ck="${i}"> ${c}</label>`).join("")}
+  </div>
+  <div class="card"><div class="eyebrow">مسوّدتك</div>
+    <textarea class="txt en" id="wt" dir="ltr" rows="10" placeholder="اكتبي هنا بالإنجليزية"></textarea>
+    <div class="row"><span class="tag" id="wc">0 كلمة</span>
+      <button class="btn ghost" data-act="wmodel" data-id="${W.id}">أظهري النموذج بعد الكتابة</button>
+      <button class="btn gold" data-act="wdone" data-id="${W.id}">اعتمدي المهمة</button></div>
+    <div id="wm"></div>
+  </div>
+  <div class="card terra"><div class="eyebrow">مصائد شائعة</div>
+    ${W.traps.map(t=>`<div class="line"><div class="g">${t}</div></div>`).join("")}</div>
+  <div style="height:26px"></div>`;
+  const ta=$("#wt");
+  ta.addEventListener("input",()=>{ const n=ta.value.trim().split(/\s+/).filter(Boolean).length;
+    $("#wc").textContent=n+" كلمة"; });
+}
+
+/* ===== ٤. المفردات مع مراجعة متباعدة ===== */
+let VT=0,VI=0;
+const BOXES=[1,2,4,8,16];
+function srsMark(w,good){
+  const cur=S.srs[w]||{b:0};
+  const b=good?Math.min(5,cur.b+1):1;
+  S.srs[w]={b,due:addDays(today(),BOXES[b-1])};
+  if(good)S.vocab[w]=1; else delete S.vocab[w];
+}
+const dueWords=()=>VOCAB.flatMap(v=>v.items).filter(it=>{const r=S.srs[it.w]; return r&&r.due<=today();});
+function renderVocab(){
+  const due=dueWords().length;
+  $("#p-vocab").innerHTML=`<div class="eyebrow">وحدة ٤</div><h1>مطوّر المفردات</h1>
+  <p class="lead">عشرة مواقف والأكثر نفعاً أولاً: نطق ومعنى وجملة نموذجية وتقنية تذكّر، ثم اختبار الموقف. ما تُتقنينه يعود بمواعيد متباعدة على خمس صناديق.</p>
+  ${due?`<div class="card gold"><b>${due} مفردة مستحقة اليوم.</b><div class="row"><button class="btn gold" data-act="go" data-p="review">افتحي جلسة المراجعة</button></div></div>`:""}
+  <div class="grid">${VOCAB.map((v,i)=>{const k=v.items.filter(x=>S.vocab[x.w]).length;
+    return `<button class="mod" data-act="theme" data-i="${i}"><span class="k">${LEVELS[v.lvl-1].code}</span><b>${v.th}</b>
+    <p>${v.items.length} مدخلاً</p><span class="tag ${k===v.items.length?"gold":""}">${k}/${v.items.length} مُتقن</span></button>`}).join("")}</div>
+  <div style="height:26px"></div>`;
+}
+function card(){
+  const T=VOCAB[VT], it=T.items[VI];
+  $("#p-vocab").innerHTML=`<button class="btn ghost" data-act="go" data-p="vocab">رجوع</button>
+  <div class="eyebrow" style="margin-top:12px">${T.th} · ${VI+1} من ${T.items.length}</div>
+  <div class="entry"><div class="w">${it.w}</div><div class="ipa">/${it.ipa}/</div>
+    <div class="m ar-gloss">${it.m}</div><div class="ex">${it.ex}</div>
+    <div class="hook ar-gloss">${it.hook}</div>
+    <div class="row"><button class="speak" data-act="say" data-t="${esc(it.w)}">▶ الكلمة</button>
+      <button class="speak" data-act="say" data-t="${esc(it.ex)}" data-rate="0.85">▶ الجملة</button></div></div>
+  <div class="row"><button class="btn gold" data-act="mark" data-k="1">أتقنتها</button>
+    <button class="btn ghost" data-act="mark" data-k="0">أعيدي غداً</button>
+    ${VI===T.items.length-1?`<button class="btn ghost" data-act="vtest">اختبار الموقف</button>`:""}</div>
+  <div style="height:26px"></div>`;
+  applyImm();
+}
+function mark(k){ const T=VOCAB[VT]; srsMark(T.items[VI].w,k==="1"||k===1); save();
+  if(VI<T.items.length-1){VI++;card();}else themeTest(); }
+function vocabChecks(items,n){
+  return [...items].sort(()=>Math.random()-.5).slice(0,n).map(it=>{
+    const wrong=VOCAB.flatMap(v=>v.items).filter(x=>x.w!==it.w).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.m);
+    const opts=[it.m,...wrong].sort(()=>Math.random()-.5);
+    return {type:"mcq",q:it.w,opts,a:opts.indexOf(it.m),why:it.hook,_w:it.w};
+  });
+}
+function themeTest(){
+  const T=VOCAB[VT], checks=vocabChecks(T.items,5);
+  $("#p-vocab").innerHTML=`<button class="btn ghost" data-act="go" data-p="vocab">رجوع</button>
+  <h1 style="margin-top:12px">اختبار: ${T.th}</h1><p class="lead">خمسة مداخل مختارة عشوائياً.</p><div id="vq"></div>
+  <div class="gate" id="vg"><b>الاختبار قائم.</b> خمس إجابات صحيحة تُثبّت الموقف.</div><div style="height:26px"></div>`;
+  buildQuiz($("#vq"),checks,ok=>{ if(ok){ T.items.forEach(x=>srsMark(x.w,true)); save(); renderRail();
+    $("#vg").innerHTML=`<b>الموقف مُثبَّت.</b> ستعود مفرداته تدريجياً في جلسات المراجعة.`; } });
+}
+
+/* ===== ٥. النحو ===== */
+function renderGrammar(){
+  $("#p-grammar").innerHTML=`<div class="eyebrow">وحدة ٥</div><h1>النحو المبسّط</h1>
+  <p class="lead">قاعدة واحدة في كل بطاقة، بلغة واضحة ومقارنة بالعربية عند الحاجة، وتمرين يشرح سبب الخطأ لا صوابه فقط.</p>
+  ${LEVELS.map(lv=>{const g=GRAMMAR.filter(x=>x.lvl===lv.id); if(!g.length)return "";
+    return `<h2>${lv.t} · ${lv.code}</h2>${g.map(r=>`<div class="card">
+      <div class="eyebrow">${S.grammar[r.t]?"مُتقنة":"قاعدة"}</div><h3 style="margin-top:2px">${r.t}</h3><p>${r.r}</p>
+      <div class="say"><b>مقارنة بالعربية:</b> <span class="ar-gloss">${r.c}</span></div>
+      <div id="gr${GRAMMAR.indexOf(r)}"></div></div>`).join("")}`}).join("")}
+  <div style="height:26px"></div>`;
+  GRAMMAR.forEach((r,gi)=>{ const host=$("#gr"+gi); if(!host)return;
+    buildQuiz(host,r.ex.map(e=>({type:"fill",q:e.q,a:e.a,why:e.why})),ok=>{ if(ok&&!S.grammar[r.t]){S.grammar[r.t]=1;save();} }); });
+}
+
+/* ===== ٦. مثل أهل اللغة ===== */
+function renderNativeList(){
+  $("#p-native").innerHTML=`<div class="eyebrow">وحدة ٦</div><h1>تعلّم مثل أهل اللغة</h1>
+  <p class="lead">الترتيب الطبيعي: استماع، ثم تكرار خلف الصوت، ثم استرجاع من الذاكرة. القواعد تأتي بعد الاستخدام لا قبله.</p>
+  <div class="grid">${NATIVE.map(n=>`<button class="mod" data-act="nat" data-id="${n.id}"><span class="k">${LEVELS[n.lvl-1].code}</span>
+   <b>${n.t}</b><p>${n.story.length} جُمَل · ${n.shadow.length} عبارة تكرار</p>
+   <span class="tag ${S.native[n.id]?"gold":""}">${S.native[n.id]?"مكتملة":"جديدة"}</span></button>`).join("")}</div>
+  <div style="height:26px"></div>`;
+}
+function openNative(id){
+  const N=NATIVE.find(x=>x.id===id), full=N.story.map(s=>s.s).join(" ");
+  $("#p-native").innerHTML=`<button class="btn ghost" data-act="go" data-p="native">رجوع</button>
+  <h1 style="margin-top:12px">${N.t}</h1>
+  <div class="card"><div class="eyebrow">١. استماع</div>
+    ${N.story.map(s=>`<div class="line"><div class="s en">${s.s}</div><div class="g ar-gloss" data-opt="1">${s.g}</div>
+      <button class="speak" data-act="say" data-t="${esc(s.s)}" data-rate="0.85">▶</button></div>`).join("")}
+    <div class="row"><button class="btn" data-act="say" data-t="${esc(full)}" data-rate="0.9">القصة كاملة</button>
+      <button class="btn ghost" data-act="say" data-t="${esc(full)}" data-rate="0.7">بسرعة أبطأ</button></div></div>
+  <div class="card sage"><div class="eyebrow">٢. تكرار خلف الصوت</div>
+    <p class="lead">اسمعي العبارة ثم أعيديها بالإيقاع نفسه خمس مرات قبل الانتقال.</p>
+    ${N.shadow.map(s=>`<div class="line"><div class="s en">${s}</div>
+      <button class="speak" data-act="say" data-t="${esc(s)}" data-rate="0.8">▶ استماع</button></div>`).join("")}
+    <div id="nrec"></div></div>
+  <div class="card"><div class="eyebrow">٣. استرجاع</div>
+    ${N.recall.map((r,i)=>`<div class="q"><div class="qt en" style="font-size:18px">${r.q}</div>
+      <div class="tag ar-gloss">${r.hint}</div><textarea class="txt en" dir="ltr" rows="2"></textarea></div>`).join("")}
+    <div class="row"><button class="btn gold" data-act="natdone" data-id="${N.id}">أنهيت الوحدة</button></div></div>
+  <div style="height:26px"></div>`;
+  recorder($("#nrec"),60,"سجّلي تكرارك وقارنيه بالنموذج");
+  applyImm();
+}
+
+/* ===== ٦ب. الإملاء المسموع ===== */
+function renderListen(){
+  const done=Object.keys(S.dict).length;
+  $("#p-listen").innerHTML=`<div class="eyebrow">وحدة ٦ب</div><h1>الإملاء المسموع</h1>
+  <p class="lead">اسمعي النص واكتبي ما سمعتِ. التصحيح يقع كلمة بكلمة، فيكشف ما تسمعينه خطأ لا ما تفهمينه فقط. النهايات الصوتية وأدوات الربط هي أول ما يسقط عند المتحدث بالعربية.</p>
+  <div class="card gold"><div class="metric"><div><b>${done}/${DICT.length}</b><small>نصوص مكتملة</small></div>
+   <div><b>${done?Math.round(Object.values(S.dict).reduce((a,b)=>a+b,0)/done):0}%</b><small>متوسط الدقة</small></div></div></div>
+  ${LEVELS.map(lv=>{const d=DICT.filter(x=>x.lvl===lv.id); if(!d.length)return "";
+    return `<h2>${lv.t} · ${lv.code}</h2>${d.map(x=>{const i=DICT.indexOf(x);
+      return `<div class="card"><div class="row" style="margin:0">
+        <button class="btn ghost" data-act="say" data-t="${esc(x.s)}" data-rate="0.85">▶ استماع</button>
+        <button class="btn ghost" data-act="say" data-t="${esc(x.s)}" data-rate="0.6">▶ أبطأ</button>
+        ${S.dict[i]!=null?`<span class="tag gold">${S.dict[i]}% دقة</span>`:`<span class="tag">لم يُكتب بعد</span>`}</div>
+        <textarea class="txt en" dir="ltr" rows="2" id="d${i}" placeholder="اكتبي ما سمعتِ"></textarea>
+        <div class="row"><button class="btn" data-act="dcheck" data-i="${i}">تحقّق</button></div>
+        <div id="df${i}"></div></div>`}).join("")}`}).join("")}
+  <div style="height:26px"></div>`;
+}
+function dictCheck(i){
+  const target=DICT[i].s, got=$("#d"+i).value;
+  const A=norm(target).split(" "), B=norm(got).split(" ").filter(Boolean);
+  let hit=0; const marks=A.map((w,j)=>{ if(B[j]===w){hit++; return `<span class="diffok">${w}</span>`; }
+    return `<span class="diffno">${B[j]||"__"}</span> <span class="diffok">${w}</span>`; });
+  const acc=Math.round(100*hit/A.length);
+  S.dict[i]=Math.max(S.dict[i]||0,acc); save();
+  $("#df"+i).innerHTML=`<div class="fb show ${acc>=90?"good":"bad"}">الدقة ${acc}%.
+    ${acc>=90?"الاستماع مطابق.":"الكلمات الناقصة أو المختلفة معلَّمة أدناه."}
+    <div class="en" style="margin-top:6px">${marks.join(" ")}</div>
+    <div class="line" style="margin-top:8px"><div class="s en">${target}</div></div></div>`;
+}
+
+/* ===== ٦ج. مخارج ونبر ===== */
+function renderPron(){
+  $("#p-pron").innerHTML=`<div class="eyebrow">وحدة ٦ج</div><h1>مخارج ونبر</h1>
+  <p class="lead">عشر نقاط خلل تتكرر عند المتحدث بالعربية تحديداً: أصوات لا توجد في العربية، ونهايات تُنطق خطأ، ونبر يغيّر وظيفة الكلمة. اضغطي أي كلمة لسماعها، ثم سجّلي نفسك وقارني.</p>
+  ${PRON.map((p,i)=>`<div class="card"><div class="eyebrow">نقطة ${i+1}</div><h3 style="margin-top:2px">${p.t}</h3>
+    <p class="ar-gloss">${p.why}</p>
+    <div class="say"><b>الإجراء:</b> <span class="ar-gloss">${p.tip}</span></div>
+    <div style="margin-top:8px">${p.pairs.map(pr=>pr.map(w=>`<span class="chip" data-act="say" data-t="${esc(w.replace(/ *\(.*?\)/g,"").replace(/ *=.*/,""))}" data-rate="0.75">${w}</span>`).join("")).join(" ")}</div>
+    <div id="pq${i}"></div><div id="pr${i}"></div></div>`).join("")}
+  <div style="height:26px"></div>`;
+  PRON.forEach((p,i)=>{ buildQuiz($("#pq"+i),p.test.map(t=>({type:"mcq",q:t.q,opts:t.opts,a:t.a,why:t.why})),
+    ok=>{ if(ok&&!S.pron[p.t]){S.pron[p.t]=1;save();} });
+    recorder($("#pr"+i),30,"سجّلي الأزواج وقارني"); });
+  applyImm();
+}
+
+/* ===== ٧. الانغماس ===== */
+function renderSceneList(){
+  $("#p-immerse").innerHTML=`<div class="eyebrow">وحدة ٧</div><h1>وضع الانغماس</h1>
+  <p class="lead">محاكاة مواقف واقعية بلا سفر: تكتبين ردك بالإنجليزية فيُقارَن بالنموذج ويُشرح الفرق. ارفعي مقياس الانغماس أعلى الشاشة ليتراجع السند العربي تدريجياً.</p>
+  <div class="grid">${SCENES.map(s=>`<button class="mod" data-act="scene" data-id="${s.id}"><span class="k">${LEVELS[s.lvl-1].code}</span>
+   <b class="en">${s.t}</b><p>${s.setting}</p>
+   <span class="tag ${S.scene[s.id]?"gold":""}">${S.scene[s.id]?"مكتمل · "+S.scene[s.id]+"%":"جديد"}</span></button>`).join("")}</div>
+  <div style="height:26px"></div>`;
+}
+function openScene(id){
+  const SC=SCENES.find(x=>x.id===id); let i=0,hit=0;
+  $("#p-immerse").innerHTML=`<button class="btn ghost" data-act="go" data-p="immerse">رجوع</button>
+  <h1 style="margin-top:12px" class="en">${SC.t}</h1><p class="lead ar-gloss">${SC.setting}</p>
+  <div id="sc"></div><div id="sin"></div><div style="height:26px"></div>`;
+  const box=$("#sc"), inb=$("#sin");
+  (function step(){
+    if(i>=SC.steps.length){
+      const v=Math.round(100*hit/SC.steps.length); S.scene[SC.id]=v; save();
+      inb.innerHTML=`<div class="card gold"><h3>النتيجة ${v}%</h3>
+        <p class="lead">${v>=75?"ردودك حملت المفردة الوظيفية في معظم المواقف."
+          :"راجعي مفردات الموقف في وحدة ٤ ثم أعيدي."}</p>
+        <div class="row"><button class="btn" data-act="scene" data-id="${SC.id}">إعادة</button>
+        <button class="btn ghost" data-act="go" data-p="immerse">موقف آخر</button></div></div>`; return;
+    }
+    const s=SC.steps[i];
+    box.appendChild(el("div","msg them",`<span class="en">${s.them}</span>`)); say(s.them);
+    const ta=el("textarea","txt en"); ta.dir="ltr"; ta.rows=2; ta.placeholder="اكتبي ردك بالإنجليزية";
+    const btn=el("button","btn","إرسال"); btn.style.marginTop="8px";
+    inb.innerHTML=""; inb.appendChild(ta); inb.appendChild(btn);
+    btn.addEventListener("click",()=>{
+      const v=norm(ta.value); if(!v)return;
+      const good=s.keys.some(k=>v.includes(norm(k)))&&v.split(" ").length>=3;
+      if(good)hit++;
+      box.appendChild(el("div","msg me",`<span class="en">${esc(ta.value)}</span>`));
+      box.appendChild(el("div","coach"+(good?" good":""),
+        `<b>${good?"الردّ يؤدي الوظيفة.":"الردّ ينقصه العنصر الوظيفي."}</b> <span class="ar-gloss">${s.tip}</span>
+         <br><b>نموذج:</b> <span class="en">${s.model}</span>`));
+      i++; applyImm(); setTimeout(step,300);
+      window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+    });
+    applyImm();
+  })();
+}
+
+/* ===== ٨. الميدان الموقوت ===== */
+let EX=null;
+function renderField(){
+  $("#p-field").innerHTML=`<div class="eyebrow">وحدة ٨</div><h1>الميدان الموقوت</h1>
+  <p class="lead">محاكي مصمم لاختبار محوسب متتالٍ: السؤال يُعرض مرة واحدة، بلا رجوع للسابق، وسقف تسعين ثانية. الهدف الأول تثبيت الإيقاع ومنع تجمّد القراءة، والدرجة تأتي تبعاً.</p>
+  <div class="card"><div class="eyebrow">بنية المحاكي</div>
+   <table><tr><th>القسم</th><th>العدد</th><th>الوقت</th></tr>
+   <tr><td>نص قراءة أكاديمي</td><td>٥ أسئلة</td><td>٩ دقائق</td></tr>
+   <tr><td>نص قراءة ثانٍ</td><td>٥ أسئلة</td><td>٩ دقائق</td></tr>
+   <tr><td>بنك تركيب ومفردات</td><td>١٠ أسئلة</td><td>٧ دقائق</td></tr></table>
+   <div class="row"><button class="btn gold" data-act="exam">ابدئي المحاكي</button></div></div>
+  ${S.exam.length?`<div class="card"><div class="eyebrow">سجل المحاولات</div><div class="metric">
+   <div><b>${S.exam.length}</b><small>محاولة</small></div><div><b>${Math.max(...S.exam)}%</b><small>الأفضل</small></div>
+   <div><b>${Math.round(S.exam.reduce((a,b)=>a+b,0)/S.exam.length)}%</b><small>المتوسط</small></div>
+   <div><b>${S.exam[S.exam.length-1]}%</b><small>الأخيرة</small></div></div></div>`:""}
+  <div class="card terra"><div class="eyebrow">بروتوكول التجمّد</div>
+   <p class="lead">عند توقف الاستيعاب: أغمضي العين ثانيتين، اقرئي السؤال وحده، ابحثي عن الكلمة أو الرقم في النص، اختاري الأقرب وانتقلي. تجاوز التسعين ثانية يكلّف سؤالين لاحقين ولا يُنقذ الحالي.</p></div>
+  <div style="height:26px"></div>`;
+}
+function startExam(){
+  const items=[];
+  PASSAGES.forEach(p=>p.qs.forEach(q=>items.push({...q,pid:p.id})));
+  [...BANK].sort(()=>Math.random()-.5).slice(0,10).forEach(q=>items.push({...q,pid:null}));
+  EX={items,i:0,right:0,t:90,timer:null,log:[]}; tick(); paint();
+}
+function tick(){
+  clearInterval(EX.timer);
+  EX.timer=setInterval(()=>{
+    EX.t--; const n=$("#tm");
+    if(n){ n.textContent=String(Math.floor(EX.t/60)).padStart(2,"0")+":"+String(EX.t%60).padStart(2,"0");
+      n.classList.toggle("warn",EX.t<=20); }
+    if(EX.t<=0){ EX.log.push({q:EX.items[EX.i],ok:false,to:true}); logErr(EX.items[EX.i]); adv(); }
+  },1000);
+}
+function paint(){
+  if(EX.i>=EX.items.length){ clearInterval(EX.timer); return examResult(); }
+  const q=EX.items[EX.i], ps=q.pid?PASSAGES.find(x=>x.id===q.pid):null;
+  $("#p-field").innerHTML=`<div class="row" style="justify-content:space-between;margin:0">
+    <span class="tag">سؤال ${EX.i+1} من ${EX.items.length}</span><span class="timer" id="tm">01:30</span></div>
+   ${ps?`<div class="passage" style="margin-top:12px">${ps.text}</div>`:""}
+   <div class="card"><div class="qt en" style="font-size:19px">${q.q}</div><div id="eo"></div></div>
+   <p class="lead" style="font-size:13.5px">لا رجوع للسؤال السابق. الاختيار يُثبَّت ويُنتقل فوراً.</p><div style="height:26px"></div>`;
+  const eo=$("#eo");
+  q.opts.forEach((o,j)=>{
+    const b=el("button","opt",`<span class="en">${o}</span>`);
+    b.addEventListener("click",()=>{ const ok=j===q.a; if(ok)EX.right++; else logErr(q);
+      EX.log.push({q,ok,pick:j}); adv(); });
+    eo.appendChild(b);
+  });
+}
+function adv(){ EX.i++; EX.t=90; if(EX.i<EX.items.length)tick(); paint(); window.scrollTo(0,0); }
+function examResult(){
+  const v=Math.round(100*EX.right/EX.items.length); S.exam.push(v); save();
+  const wrong=EX.log.filter(x=>!x.ok);
+  $("#p-field").innerHTML=`<div class="eyebrow">نتيجة المحاكي</div><h1>${v}%</h1>
+  <div class="metric"><div><b>${EX.right}</b><small>صحيحة</small></div>
+   <div><b>${wrong.length}</b><small>خاطئة</small></div>
+   <div><b>${wrong.filter(x=>x.to).length}</b><small>انتهى وقتها</small></div></div>
+  <div class="card"><div class="eyebrow">مراجعة الأخطاء</div>
+   ${wrong.length?wrong.map(x=>`<div class="line"><div class="s en">${x.q.q}</div>
+     <div class="g">الصحيح: <span class="en">${x.q.opts[x.q.a]}</span></div>
+     <div class="g ar-gloss">${x.q.why}</div></div>`).join(""):`<p class="ok-check">بلا أخطاء.</p>`}</div>
+  <div class="row"><button class="btn" data-act="exam">إعادة</button>
+   <button class="btn ghost" data-act="go" data-p="review">أضيفي الأخطاء لجلسة المراجعة</button></div>
+  <div style="height:26px"></div>`;
+  applyImm();
+}
+
+/* ===== ٩. المراجعة الذكية ===== */
+function reviewPool(){
+  const items=[];
+  const due=dueWords(); if(due.length) items.push(...vocabChecks(due,Math.min(6,due.length)));
+  S.errlog.slice(0,6).forEach(e=>{ if(e.opts&&e.a!=null) items.push({type:"mcq",q:e.q,opts:e.opts,a:e.a,why:e.why}); });
+  GRAMMAR.filter(r=>!S.grammar[r.t]).slice(0,3).forEach(r=>
+    items.push({type:"fill",q:r.ex[0].q,a:r.ex[0].a,why:r.ex[0].why}));
+  LESSONS.filter(x=>S.done[x.id]).slice(-3).forEach(L=>{
+    const c=L.checks.find(x=>x.type==="mcq"); if(c) items.push(c); });
+  return items.sort(()=>Math.random()-.5).slice(0,12);
+}
+function renderReview(){
+  const due=dueWords().length, errs=S.errlog.length, gaps=GRAMMAR.filter(r=>!S.grammar[r.t]).length;
+  $("#p-review").innerHTML=`<div class="eyebrow">وحدة ٩</div><h1>المراجعة الذكية</h1>
+  <p class="lead">الجلسة لا تُبنى عشوائياً: تُجمع من المفردات المستحقة اليوم، ومن أخطائك المسجّلة، ومن القواعد التي لم تُثبَّت، ومن آخر دروس أتقنتِها لقياس الاحتفاظ.</p>
+  <div class="metric"><div><b>${due}</b><small>مفردة مستحقة</small></div>
+   <div><b>${errs}</b><small>خطأ مسجّل</small></div>
+   <div><b>${gaps}</b><small>قاعدة غير مثبَّتة</small></div>
+   <div><b>${streak()}</b><small>أيام متصلة</small></div></div>
+  <div class="row"><button class="btn gold" data-act="rev">ابدئي جلسة اليوم</button>
+   ${errs?`<button class="btn ghost" data-act="clrerr">تفريغ سجل الأخطاء</button>`:""}</div>
+  <div id="rv"></div>
+  ${errs?`<h2>سجل الأخطاء</h2>${S.errlog.slice(0,12).map(e=>`<div class="line"><div class="s en">${e.q}</div>
+    <div class="g ar-gloss">${e.why}</div><div class="tag">${e.d}</div></div>`).join("")}`:""}
+  <div style="height:26px"></div>`;
+  applyImm();
+}
+function startReview(){
+  const items=reviewPool();
+  if(!items.length){ $("#rv").innerHTML=`<div class="card sage"><b>لا مستحقات اليوم.</b>
+    <p class="lead">أكملي درساً أو موقف مفردات، وستمتلئ الجلسة تلقائياً بمواعيدها.</p></div>`; return; }
+  const nn=items.length, unit=nn===1?"عنصر واحد":nn===2?"عنصران":nn<11?nn+" عناصر":nn+" عنصراً";
+  $("#rv").innerHTML=`<div class="hr"></div><div class="eyebrow">جلسة اليوم: ${unit}</div>
+   <div id="rvq"></div><div class="gate" id="rvg"><b>الجلسة قائمة.</b> إتمامها بالكامل يرفع صناديق المفردات.</div>`;
+  buildQuiz($("#rvq"),items,ok=>{ if(ok){ items.forEach(x=>{ if(x._w)srsMark(x._w,true); }); save();
+    $("#rvg").innerHTML=`<b>اكتملت الجلسة.</b> رُفعت صناديق المفردات ومواعيدها التالية أبعد.`; } });
+  applyImm();
+}
+function streak(){
+  if(!S.days.length)return 0;
+  const d=[...new Set(S.days)].sort().reverse(); let n=0, cur=today();
+  for(const x of d){ if(x===cur){n++; cur=addDays(cur,-1);} else break; }
+  return n;
+}
+
+/* ===== ١٠. التقدّم ===== */
+function renderProgress(){
+  const gates=LESSONS.filter(x=>S.done[x.id]).length;
+  const vk=Object.keys(S.vocab).length, allv=VOCAB.reduce((a,b)=>a+b.items.length,0);
+  const dk=Object.keys(S.dict).length;
+  $("#p-progress").innerHTML=`<div class="eyebrow">وحدة ١٠</div><h1>تقدّمي</h1>
+  <div class="metric">
+   <div><b>${gates}/${LESSONS.length}</b><small>بوابات إتقان</small></div>
+   <div><b>${vk}/${allv}</b><small>مفردات</small></div>
+   <div><b>${Object.keys(S.grammar).length}/${GRAMMAR.length}</b><small>قواعد</small></div>
+   <div><b>${Object.keys(S.talk).length}/${TALKS.length}</b><small>حوارات</small></div>
+   <div><b>${Object.keys(S.scene).length}/${SCENES.length}</b><small>مواقف انغماس</small></div>
+   <div><b>${Object.keys(S.native).length}/${NATIVE.length}</b><small>وحدات استماع</small></div>
+   <div><b>${dk}/${DICT.length}</b><small>إملاء</small></div>
+   <div><b>${Object.keys(S.write).length}/${WRITING.length}</b><small>مهام كتابة</small></div>
+   <div><b>${Object.keys(S.pron).length}/${PRON.length}</b><small>نقاط نطق</small></div>
+   <div><b>${S.exam.length?Math.max(...S.exam):0}%</b><small>أفضل ميدان</small></div>
+   <div><b>${streak()}</b><small>أيام متصلة</small></div>
+   <div><b>${LBL[S.imm]}</b><small>الانغماس</small></div>
+  </div>
+  <h2>الدرجات الست</h2>
+  <table><tr><th>الدرجة</th><th>الحالة</th><th>الدروس</th></tr>
+  ${LEVELS.map(v=>{const d=lessonsOf(v.id).filter(x=>S.done[x.id]).length,n=lessonsOf(v.id).length;
+    return `<tr><td>${v.t} · ${v.code}</td><td>${d===n?'<span class="ok-check">مُتقنة</span>':unlocked(v.id)?"مفتوحة":"مغلقة"}</td>
+    <td class="wk">${d}/${n}</td></tr>`}).join("")}</table>
+  <h2>شرط الانتقال الحقيقي</h2>
+  <div class="card"><p class="lead">الانتقال للدرجة التالية يحتاج ثلاثة أمور معاً: بوابات الدرجة كلها مفتوحة، ومفردات مواقفها مُثبَّتة، وحوار واحد من مستواها بنسبة كاملة. البوابة تقيس الفهم، والحوار يقيس الاسترجاع تحت الضغط، والإملاء يقيس السمع.</p>
+   <div class="row"><button class="btn ghost" data-act="print">طباعة التقرير</button>
+    <button class="btn ghost" data-act="reset">حذف التقدم</button></div></div>
+  <div class="card sage"><div class="eyebrow">go2top · إلى القمة</div>
+   <p class="lead">ممكّن التحول الرقمي والتميّز المؤسسي · go2top@go2-top.com · in/haneen-al-zakari</p></div>
+  <div style="height:26px"></div>`;
+}
+
+/* ===== تفويض الأحداث ===== */
+function bind(){
+  document.addEventListener("click",async e=>{
+    const b=e.target.closest("[data-act]"); if(!b)return;
+    const d=b.dataset;
+    switch(d.act){
+      case "rail": $("#rail").classList.toggle("open"); break;
+      case "go": go(d.p); break;
+      case "say": say(b.getAttribute("data-t"),d.rate); break;
+      case "lvl": {
+        const l=+d.l;
+        if(!unlocked(l))return toast("تُفتح هذه الدرجة بعد إتقان الدرجة السابقة كاملة");
+        const f=lessonsOf(l).find(x=>!S.done[x.id])||lessonsOf(l)[0]; CUR=f.id; go("lesson"); break; }
+      case "jump": jump(+d.d); break;
+      case "open": CUR=d.id; renderLesson(); window.scrollTo(0,0); break;
+      case "place": placement(+d.l); break;
+      case "min": S.minutes=+d.m; save(); renderPlan(); break;
+      case "talk": openTalk(d.id); break;
+      case "theme": VT=+d.i; VI=0; card(); break;
+      case "mark": mark(d.k); break;
+      case "vtest": themeTest(); break;
+      case "nat": openNative(d.id); break;
+      case "natdone": S.native[d.id]=1; save(); toast("سُجّلت الوحدة"); go("native"); break;
+      case "scene": openScene(d.id); break;
+      case "exam": startExam(); break;
+      case "rev": startReview(); break;
+      case "clrerr": if(await xConfirm("تفريغ سجل الأخطاء كاملاً؟","تفريغ")){S.errlog=[];save();renderReview();} break;
+      case "ctab": CTAB=d.k; renderCareer(); break;
+      case "dcheck": dictCheck(+d.i); break;
+      case "wopen": openWrite(d.id); break;
+      case "wdone": S.write[d.id]=1; save(); toast("اعتُمدت المهمة"); go("write"); break;
+      case "wmodel": {
+        const W=WRITING.find(x=>x.id===d.id);
+        $("#wm").innerHTML=`<div class="hr"></div><div class="eyebrow">نموذج مقارنة</div>
+          <div class="passage" style="white-space:pre-wrap">${esc(W.model)}</div>
+          <p class="lead" style="font-size:14px">قارني بنية النموذج لا كلماته: ترتيب الجُمَل، وموضع الرقم، وطول الجملة الأخيرة.</p>`;
+        break; }
+      case "model": {
+        const q=INTERVIEW[+d.i];
+        $("#mi"+d.i).innerHTML=`<div class="line"><div class="s en">${q.model}</div>
+          <button class="speak" data-act="say" data-t="${esc(q.model)}" data-rate="0.85">▶ استماع للنموذج</button></div>`;
+        break; }
+      case "model2": {
+        const c=IELTS.part2[+d.i];
+        $("#m2"+d.i).innerHTML=`<div class="line"><div class="s en">${c.model}</div>
+          <button class="speak" data-act="say" data-t="${esc(c.model)}" data-rate="0.85">▶ استماع</button></div>`;
+        break; }
+      case "model3": {
+        const q=IELTS.part3[+d.s].qs[+d.q];
+        $("#m3"+d.s+"_"+d.q).innerHTML=`<div class="g en" style="direction:ltr;color:#61654E">${q.model}</div>`;
+        break; }
+      case "prep": {
+        const host=$("#pt"+d.i); let s=60;
+        host.innerHTML=`<span class="timer">01:00</span> <span class="tag">تحضير</span>`;
+        const t=host.querySelector(".timer");
+        const iv=setInterval(()=>{ s--; t.textContent="00:"+String(s).padStart(2,"0");
+          t.classList.toggle("warn",s<=10);
+          if(s<=0){clearInterval(iv); t.textContent="ابدئي الحديث"; say("Please begin speaking now.");} },1000);
+        break; }
+      case "print": window.print(); break;
+      case "reset": if(await xConfirm("حذف كل التقدم بلا رجعة؟","حذف")){
+          S={done:{},vocab:{},srs:{},talk:{},scene:{},native:{},grammar:{},write:{},pron:{},dict:{},career:{},
+             minutes:60,imm:0,exam:[],errlog:[],days:[today()],start:today()};
+          await save(); toast("حُذف التقدم"); go("home"); }
+        break;
+    }
+  });
+  $("#dial").addEventListener("input",e=>setImm(e.target.value));
+  $("#mask").addEventListener("click",e=>{ if(e.target.id==="mask")$("#mask").classList.remove("on"); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape")$("#mask").classList.remove("on"); });
+}
+
+/* ===== إقلاع ===== */
+document.addEventListener("DOMContentLoaded",async()=>{
+  const s=await Store.get(); if(s)S=Object.assign(S,s);
+  if(!S.start)S.start=today();
+  if(!S.days.includes(today()))S.days.push(today());
+  S.days=S.days.slice(-120); save();
+  $("#dial").value=S.imm; $("#dialLbl").textContent=LBL[S.imm];
+  bind(); renderRail(); go("home");
+});
+</script></body></html>
